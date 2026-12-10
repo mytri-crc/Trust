@@ -8,6 +8,7 @@ import {
   LEGACY_MILESTONES,
   MEDIA_ARCHIVE_PILLARS,
   MINISTRY_GALLERY_SLOTS,
+  VERIFIED_UPLOADED_PHOTOS,
   TRUST_REGISTRY,
   HERO_MEDIA,
   HOME_WELCOME_CONTENT,
@@ -22,6 +23,7 @@ import {
 import {
   filterProgramsByPillar,
   getMilestoneById,
+  getGalleryDisplayItems,
   isValidEmail,
   isValidPhone,
   isValidContactInfo,
@@ -214,6 +216,14 @@ test('resolveRouteFromHash maps navigation hashes and archive/gallery anchors ac
     page: 'legacy',
     anchorId: 'gallery',
   });
+  assert.deepEqual(resolveRouteFromHash('#videos'), {
+    page: 'legacy',
+    anchorId: 'videos',
+  });
+  assert.deepEqual(resolveRouteFromHash('#youtube'), {
+    page: 'legacy',
+    anchorId: 'videos',
+  });
   assert.deepEqual(resolveRouteFromHash('#leadership'), { page: 'leadership' });
   assert.deepEqual(resolveRouteFromHash('#vision-mission'), { page: 'vision-mission' });
   assert.deepEqual(resolveRouteFromHash('#counselling'), { page: 'counselling' });
@@ -307,14 +317,32 @@ test('Official write-up updates (Rabbi 312 eps, Divya Ashirvada 750 eps, St. Tho
   assert.match(voiceRole.description, /WhatsApp to \+91 96111 28551/);
 
   assert.equal(HERO_MEDIA.imageSrc, '');
-  assert.equal(SIGNATURE_MEGA_EVENT.imageSrc, '');
+  assert.equal(
+    SIGNATURE_MEGA_EVENT.imageSrc,
+    'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.42__2__2633b3e6.jpeg'
+  );
   assert.equal(COUNSELLING_SECTION_DATA.imageSrc, '');
-  for (const m of LEGACY_MILESTONES) {
-    assert.equal(m.imageSrc, '');
-  }
-  for (const p of MINISTRY_PROGRAMS) {
-    assert.equal(p.imageSrc, '');
-  }
+  assert.equal(
+    EXECUTIVE_OFFICE_BEARERS[0].imageSrc,
+    'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.34__2__c824ef2e.jpeg'
+  );
+  const dramaProgram = MINISTRY_PROGRAMS.find((p) => p.pillar === 'drama');
+  const culturalProgram = MINISTRY_PROGRAMS.find((p) => p.pillar === 'cultural');
+  const tvProgram = MINISTRY_PROGRAMS.find((p) => p.pillar === 'television');
+  const counsellingProgram = MINISTRY_PROGRAMS.find((p) => p.pillar === 'counselling');
+  assert.equal(
+    dramaProgram?.imageSrc,
+    'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.08_57307f33.jpeg'
+  );
+  assert.equal(
+    culturalProgram?.imageSrc,
+    'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.02_d6336cc4.jpeg'
+  );
+  assert.equal(
+    tvProgram?.imageSrc,
+    'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.19__1__9ab1bd55.jpeg'
+  );
+  assert.equal(counsellingProgram?.imageSrc, '');
 });
 
 test('resolveAssetPath resolves relative and root paths cleanly for root, relative ./, and /Trust/ GitHub Pages base URLs', () => {
@@ -369,9 +397,10 @@ test('All referenced logo, photo, and favicon paths exist as non-empty files ins
     ...EXECUTIVE_OFFICE_BEARERS.map((m) => m.imageSrc),
     ...BOARD_OF_TRUSTEES.map((t) => t.imageSrc),
     ...MINISTRY_GALLERY_SLOTS.map((s) => s.imageSrc),
+    ...VERIFIED_UPLOADED_PHOTOS.map((u) => u.imageSrc),
   ].filter((src) => src.trim().length > 0);
 
-  assert.ok(referencedPaths.length >= 1, 'Expected at least TRUST_REGISTRY.logoSrc to be set');
+  assert.ok(referencedPaths.length >= 28, 'Expected Trust logo, showcase photos, and gallery uploads');
 
   for (const relPath of referencedPaths) {
     assert.ok(!relPath.startsWith('/'), `Asset path should be relative, got: ${relPath}`);
@@ -389,6 +418,87 @@ test('All referenced logo, photo, and favicon paths exist as non-empty files ins
   assert.equal(fs.existsSync(faviconPath), true, `Missing favicon in public/: ${iconHref}`);
   assert.ok(fs.statSync(faviconPath).size > 0, `Empty favicon in public/: ${iconHref}`);
 });
+
+test('VERIFIED_UPLOADED_PHOTOS has unique, curated Trust photographs across supported categories without duplicates', async () => {
+  const crypto = await import('node:crypto');
+  const {
+    getGalleryCategoryFilters,
+    filterGalleryItemsByCategory,
+  } = await import('./trustLogic');
+
+  const displayItems = getGalleryDisplayItems(MINISTRY_GALLERY_SLOTS, VERIFIED_UPLOADED_PHOTOS);
+  assert.equal(displayItems.length, VERIFIED_UPLOADED_PHOTOS.length);
+  assert.equal(displayItems.length, 27);
+
+  // Verify no duplicate paths or duplicate file content hashes in the gallery
+  const seenSrc = new Set<string>();
+  const seenHashes = new Set<string>();
+  const publicDir = path.join(process.cwd(), 'public');
+
+  for (const item of displayItems) {
+    assert.equal(seenSrc.has(item.imageSrc), false, `Duplicate imageSrc: ${item.imageSrc}`);
+    seenSrc.add(item.imageSrc);
+
+    const fileBytes = fs.readFileSync(path.join(publicDir, item.imageSrc));
+    const hash = crypto.createHash('sha256').update(fileBytes).digest('hex');
+    assert.equal(seenHashes.has(hash), false, `Duplicate image bytes: ${item.imageSrc}`);
+    seenHashes.add(hash);
+  }
+
+  const categoryTabs = getGalleryCategoryFilters(displayItems);
+  assert.deepEqual(
+    categoryTabs.map((t) => t.category),
+    [
+      'All',
+      'History',
+      'Stage Programmes',
+      'Sound & Light Shows',
+      'Television Productions',
+      'Drama',
+      'Leadership',
+      'Events',
+      'Church Activities',
+      'Behind the Scenes',
+    ]
+  );
+  assert.equal(filterGalleryItemsByCategory(displayItems, 'All').length, 27);
+  assert.equal(filterGalleryItemsByCategory(displayItems, 'Events').length, 4);
+  assert.equal(filterGalleryItemsByCategory(displayItems, 'Leadership').length, 4);
+
+  // Verify deduplication and unverified filtering behavior
+  const dedupeCheck = getGalleryDisplayItems(MINISTRY_GALLERY_SLOTS, [
+    {
+      id: 'unverified-1',
+      category: 'Stage Programmes',
+      title: 'Should Be Ignored Until Verified',
+      imageSrc: 'assets/example.jpg',
+      imageAlt: 'Ignored',
+      verified: false,
+    },
+    {
+      id: 'verified-1',
+      category: 'Stage Programmes',
+      title: 'First Copy',
+      imageSrc: 'assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg',
+      imageAlt: 'Original Trust Photograph',
+      objectPosition: 'top',
+      verified: true,
+    },
+    {
+      id: 'verified-dup',
+      category: 'Stage Programmes',
+      title: 'Duplicate Copy',
+      imageSrc: 'assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg',
+      imageAlt: 'Duplicate',
+      verified: true,
+    },
+  ]);
+
+  assert.equal(dedupeCheck.length, 1);
+  assert.equal(dedupeCheck[0].id, 'verified-1');
+  assert.equal(dedupeCheck[0].objectPosition, 'top');
+});
+
 
 
 

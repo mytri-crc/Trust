@@ -1,9 +1,11 @@
 import {
   CONTACT_REQUEST_TYPES,
   type ContactRequestTypeKey,
+  type MinistryGallerySlot,
   type MinistryPillarKey,
   type MinistryProgram,
   type TimelineMilestone,
+  type UploadedGalleryPhoto,
 } from '../data/trustContent';
 
 export type InquiryMode = ContactRequestTypeKey;
@@ -32,6 +34,9 @@ export function resolveRouteFromHash(hash: string): { page: PageRoute; anchorId?
   }
   if (normalized === 'gallery') {
     return { page: 'legacy', anchorId: 'gallery' };
+  }
+  if (normalized === 'videos' || normalized === 'youtube') {
+    return { page: 'legacy', anchorId: 'videos' };
   }
   if (normalized === 'partnership') {
     return { page: 'vision-mission', anchorId: 'partnership' };
@@ -207,4 +212,108 @@ export function resolveAssetPath(src: string | undefined, baseUrl: string = '/')
 
   const cleanPath = trimmed.replace(/^(?:\.\/|\/)+/, '');
   return `${normalizedBase}${cleanPath}`;
+}
+
+export interface GalleryDisplayItem {
+  id: string;
+  slotNumber: string;
+  category: string;
+  title: string;
+  caption: string;
+  aspectHint: string;
+  imageSrc: string;
+  imageAlt: string;
+  objectPosition: 'center' | 'top';
+  objectFit: 'cover' | 'contain';
+}
+
+export interface GalleryCategoryFilter {
+  category: string;
+  label: string;
+  count: number;
+}
+
+export function getGalleryDisplayItems(
+  slots: readonly MinistryGallerySlot[],
+  uploadedPhotos: readonly UploadedGalleryPhoto[]
+): GalleryDisplayItem[] {
+  const verifiedUploads = uploadedPhotos.filter(
+    (photo) => photo.verified && photo.imageSrc.trim().length > 0
+  );
+
+  if (verifiedUploads.length > 0) {
+    const seenSources = new Set<string>();
+    const deduped: GalleryDisplayItem[] = [];
+
+    for (const photo of verifiedUploads) {
+      const normalizedSrc = photo.imageSrc.trim();
+      const dedupeKey = normalizedSrc.toLowerCase();
+      if (seenSources.has(dedupeKey)) {
+        continue;
+      }
+      seenSources.add(dedupeKey);
+
+      deduped.push({
+        id: photo.id,
+        slotNumber: String(deduped.length + 1).padStart(2, '0'),
+        category: photo.category,
+        title: photo.title,
+        caption: photo.caption?.trim() ?? '',
+        aspectHint: 'Original Trust Photograph',
+        imageSrc: normalizedSrc,
+        imageAlt: photo.imageAlt.trim() || photo.title,
+        objectPosition: photo.objectPosition ?? 'center',
+        objectFit: photo.objectFit ?? 'cover',
+      });
+    }
+
+    return deduped;
+  }
+
+  return slots.map((slot) => ({
+    id: slot.id,
+    slotNumber: slot.slotNumber,
+    category: slot.category,
+    title: slot.title,
+    caption: slot.description,
+    aspectHint: slot.aspectHint,
+    imageSrc: slot.imageSrc.trim(),
+    imageAlt: slot.imageAlt,
+    objectPosition: slot.objectPosition ?? 'center',
+    objectFit: 'cover',
+  }));
+}
+
+export function getGalleryCategoryFilters(
+  items: readonly GalleryDisplayItem[]
+): GalleryCategoryFilter[] {
+  const counts = new Map<string, number>();
+  for (const item of items) {
+    counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
+  }
+
+  const categories = Array.from(counts.entries()).map(([category, count]) => ({
+    category,
+    label: category,
+    count,
+  }));
+
+  return [
+    {
+      category: 'All',
+      label: 'All Photos',
+      count: items.length,
+    },
+    ...categories,
+  ];
+}
+
+export function filterGalleryItemsByCategory(
+  items: readonly GalleryDisplayItem[],
+  selectedCategory: string
+): GalleryDisplayItem[] {
+  if (!selectedCategory || selectedCategory === 'All') {
+    return [...items];
+  }
+  return items.filter((item) => item.category === selectedCategory);
 }

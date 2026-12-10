@@ -16,6 +16,7 @@ import { VisionMissionSection } from './components/VisionMissionSection';
 import { ChurchPartnershipSection } from './components/ChurchPartnershipSection';
 import { CounsellingSection } from './components/CounsellingSection';
 import { MinistryGallerySection } from './components/MinistryGallerySection';
+import { YouTubeProgramArchiveSection } from './components/YouTubeProgramArchiveSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import {
@@ -148,6 +149,7 @@ export default function App() {
                 onInquireArchive={(mode, subject) => navigateToContact(mode, subject)}
               />
               <MinistryGallerySection />
+              <YouTubeProgramArchiveSection />
             </>
           )}
 

@@ -70,12 +70,13 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
         <Reveal delay={0.08}>
         <article className="bg-white border border-[#E6E0D3] rounded-lg overflow-hidden mb-14 shadow-[0_10px_30px_-12px_rgba(15,35,66,0.1)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-5 bg-[#0F2342] min-h-[260px]">
+            <div className="lg:col-span-5 bg-[#09172d] min-h-[260px] flex items-center justify-center p-3">
               <EditorialImage
                 src={SIGNATURE_MEGA_EVENT.imageSrc}
                 alt={SIGNATURE_MEGA_EVENT.imageAlt}
                 fallbackTitle={SIGNATURE_MEGA_EVENT.title}
-                className="w-full h-full object-cover"
+                objectFit="contain"
+                className="w-full h-full max-h-[520px]"
               />
             </div>
 

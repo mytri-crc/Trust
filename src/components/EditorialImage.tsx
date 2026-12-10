@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Camera } from 'lucide-react';
 import { resolveAssetPath } from '../utils/trustLogic';
 
@@ -7,19 +7,29 @@ interface EditorialImageProps {
   alt: string;
   className?: string;
   fallbackTitle?: string;
+  objectPosition?: 'center' | 'top';
+  objectFit?: 'cover' | 'contain';
+  loading?: 'lazy' | 'eager';
 }
 
 export function EditorialImage({
   src,
   alt,
-  className = 'w-full h-full object-cover',
+  className = 'w-full h-full',
   fallbackTitle = 'Mytri Creations Trust Archive',
+  objectPosition = 'center',
+  objectFit = 'cover',
+  loading = 'lazy',
 }: EditorialImageProps) {
   const [hasError, setHasError] = useState(false);
   const baseUrl =
     typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/';
   const resolvedSrc = resolveAssetPath(src, baseUrl);
   const hasSrc = resolvedSrc.length > 0;
+
+  useEffect(() => {
+    setHasError(false);
+  }, [resolvedSrc]);
 
   if (!hasSrc || hasError) {
     return (
@@ -41,13 +51,17 @@ export function EditorialImage({
     );
   }
 
+  const positionClass = objectPosition === 'top' ? 'object-top' : 'object-center';
+  const fitClass = objectFit === 'contain' ? 'object-contain' : 'object-cover';
+
   return (
     <img
       src={resolvedSrc}
       alt={alt}
+      loading={loading}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
-      className={className}
+      className={`${className} ${fitClass} ${positionClass}`}
     />
   );
 }

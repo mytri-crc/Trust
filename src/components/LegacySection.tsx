@@ -94,6 +94,7 @@ export function LegacySection() {
             >
               <div className="aspect-[4/3] overflow-hidden rounded-sm bg-[#0F2342]">
                 <EditorialImage
+                  key={activeMilestone.id}
                   src={activeMilestone.imageSrc}
                   alt={activeMilestone.imageAlt}
                   fallbackTitle={activeMilestone.title}

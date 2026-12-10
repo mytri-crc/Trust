@@ -135,8 +135,8 @@ export const LEGACY_MILESTONES: TimelineMilestone[] = [
       'Staged impactful Christian plays at the Kalamandira auditoriums in Mysuru and Mandya, and produced large-scale "Sound and Light" shows in Bengaluru—uniting dramatic storytelling, music, and stage craft to present the Gospel to thousands.',
     impactFigure: '1996',
     impactContext: 'Mysuru & Mandya Kalamandira Auditoriums · Large-scale Sound & Light shows in Bengaluru',
-    imageSrc: '',
-    imageAlt: 'Archival frame for Kalamandira stage plays and Bengaluru Sound-and-Light outreach',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.23.59_0fd8f3a8.jpeg',
+    imageAlt: 'Archival stage drama production by Mytri Creations Trust',
     figureCaption: 'Fig. 1 — Stage plays at Kalamandira auditoriums and Sound-and-Light outreach in Bengaluru.',
   },
   {
@@ -161,8 +161,8 @@ export const LEGACY_MILESTONES: TimelineMilestone[] = [
       'Aired on Doordarshan (DD-1) and Chandana channels for approximately 4 years (312 episodes), broadcast Saturdays and Sundays from 7:30 PM to 8:00 PM. This Bible-based social drama serial frequently ranked in the top spot among Doordarshan’s popular programs.',
     impactFigure: '312 Episodes',
     impactContext: 'Doordarshan (DD-1) & Chandana · ~4 Years · Sat & Sun, 7:30 PM – 8:00 PM',
-    imageSrc: '',
-    imageAlt: 'Archival frame for Rabbi Bible-based social drama serial on Doordarshan DD-1 and Chandana',
+    imageSrc: 'assets/aistudio/With_our_Associate_Director_Moses_def48d66.jpeg',
+    imageAlt: 'Television production set with multi-camera rig and Associate Director Moses',
     figureCaption: 'Fig. 3 — "Rabbi" aired 312 episodes on Doordarshan (DD-1) & Chandana (Sat & Sun, 7:30–8:00 PM).',
   },
   {
@@ -174,8 +174,8 @@ export const LEGACY_MILESTONES: TimelineMilestone[] = [
       'Aired on Janata Kannada News Channel for 750 episodes, broadcast daily from 6:30 AM to 7:00 AM, offering early-morning Christian reflection, biblical discussion, and spiritual encouragement to households across Karnataka.',
     impactFigure: '750 Episodes',
     impactContext: 'Janata Kannada News Channel · Daily, 6:30 AM – 7:00 AM',
-    imageSrc: '',
-    imageAlt: 'Archival frame for Divya Ashirvada daily television broadcast on Janata Kannada News Channel',
+    imageSrc: 'assets/aistudio/Voice_recording_d95b4d65.jpeg',
+    imageAlt: 'Mr. Edward Sham Prasad leading script direction and broadcast preparation',
     figureCaption: 'Fig. 4 — "Divya Ashirvada" aired 750 episodes on Janata Kannada News Channel (Daily, 6:30–7:00 AM).',
   },
 ];
@@ -248,8 +248,8 @@ export const EXECUTIVE_OFFICE_BEARERS: OfficeBearerMember[] = [
     name: 'Mr. Edward Sham Prasad',
     role: 'President',
     phone: '+91 96111 28551',
-    imageSrc: '',
-    imageAlt: 'Portrait of Mr. Edward Sham Prasad, President',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.34__2__c824ef2e.jpeg',
+    imageAlt: 'Mr. Edward Sham Prasad reading Scripture at studio dedication',
     credentials: 'M.A. in Drama and Arts · University of Mysore',
     bio: 'Founder & visionary leader with an M.A. in Drama and Arts from the prestigious University of Mysore. Spearheaded mega stage productions including "Yeradu Savira Varshagala Hinde" (the story of Jesus Christ staged as a mega event) and 312 episodes of the acclaimed "Rabbi" Bible-based social drama serial.',
     highlights: [
@@ -343,9 +343,10 @@ export const SIGNATURE_MEGA_EVENT = {
     'Currently in dialogue / voice-over recording and actor rehearsals',
     'Launched in prayerful faith after overcoming health challenges during the COVID period',
   ],
-  imageSrc: '',
-  imageAlt: 'Vijayavantharu (Victorious Ones) multi-media stage production frame',
-  imageCaption: 'Upcoming Live Venture — Vijayavantharu (Victorious Ones)',
+  imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.42__2__2633b3e6.jpeg',
+  imageAlt:
+    'Official invitation for Mytri Creations Sound and Light Program The Victorious and studio dedication',
+  imageCaption: 'Official Announcement — Sound & Light Program "THE VICTORIOUS" (Vijayavantharu)',
 };
 
 export const CORE_OUTREACH_CARDS: OutreachMissionCard[] = [
@@ -398,8 +399,8 @@ export const MINISTRY_PROGRAMS: MinistryProgram[] = [
       'Touring ensemble available for parish anniversaries & conventions',
       'Youth dramatic workshops cultivating reverent storytelling',
     ],
-    imageSrc: '',
-    imageAlt: 'Archival frame for Biblical & Contemporary Stage Dramas',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.08_57307f33.jpeg',
+    imageAlt: 'Archival biblical stage drama tableau performed by Mytri Creations Trust',
     figureCaption: 'Stage Repertoire · Touring & Parish Productions',
   },
   {
@@ -417,8 +418,8 @@ export const MINISTRY_PROGRAMS: MinistryProgram[] = [
       'Inter-generational music and literary heritage programs',
       'Creating and sharing Reels, short dramas, and meaningful creative content on social media platforms',
     ],
-    imageSrc: '',
-    imageAlt: 'Archival frame for Cultural Harmony & Heritage Gatherings',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.02_d6336cc4.jpeg',
+    imageAlt: 'Synchronized cultural ensemble presentation on stage by Mytri Creations Trust',
     figureCaption: 'Cultural Assemblies · Regional & Campus Outreach',
   },
   {
@@ -435,8 +436,8 @@ export const MINISTRY_PROGRAMS: MinistryProgram[] = [
       'Scripted tele-dramas addressing contemporary spiritual struggles',
       'Archival broadcast library for church study groups',
     ],
-    imageSrc: '',
-    imageAlt: 'Archival frame for Television Broadcasts & Tele-Dramas',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.19__1__9ab1bd55.jpeg',
+    imageAlt: 'On-set television camera crew and cast filming indoor serial scenes',
     figureCaption: 'Broadcast Wing · Studio & Narrative Tele-Films',
   },
   {
@@ -625,13 +626,26 @@ export interface MinistryGallerySlot {
   aspectHint: string;
   imageSrc: string;
   imageAlt: string;
+  objectPosition?: 'center' | 'top';
+}
+
+export interface UploadedGalleryPhoto {
+  id: string;
+  category: string;
+  title: string;
+  caption?: string;
+  imageSrc: string;
+  imageAlt: string;
+  objectPosition?: 'center' | 'top';
+  objectFit?: 'cover' | 'contain';
+  verified: boolean;
 }
 
 export const MINISTRY_GALLERY_DATA = {
   eyebrow: 'Ministry in Pictures',
   heading: 'Ministry in Pictures',
   subheading:
-    'Archival frames reserved for stage productions, Trust leadership, and church & institutional outreach photographs.',
+    'Curated original photographs documenting the Trust’s stage history, Sound & Light ministry, television & drama productions, leadership, dedication events, and studio team.',
 };
 
 export const MINISTRY_GALLERY_SLOTS: MinistryGallerySlot[] = [
@@ -667,6 +681,288 @@ export const MINISTRY_GALLERY_SLOTS: MinistryGallerySlot[] = [
     aspectHint: '4:3 Archival Landscape Frame',
     imageSrc: '',
     imageAlt: 'Churches & Institutional Outreach photograph placeholder',
+  },
+];
+
+/**
+ * Curated, non-duplicate original photographs of MYTRI CREATIONS C R C TRUST (R),
+ * grouped only into categories directly supported by the uploaded photographs.
+ */
+export const VERIFIED_UPLOADED_PHOTOS: UploadedGalleryPhoto[] = [
+  // History
+  {
+    id: 'history-nativity-shepherds-stage',
+    category: 'History',
+    title: 'Early Nativity & Shepherd Gospel Stage Play',
+    caption: 'Archival stage presentation depicting shepherds, angels, and villagers.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.23.59_0fd8f3a8.jpeg',
+    imageAlt: 'Archival photograph of an early Nativity and Shepherd stage drama',
+    verified: true,
+  },
+  {
+    id: 'history-nativity-manger-tableau',
+    category: 'History',
+    title: 'Archival Biblical Nativity Tableau on Stage',
+    caption: 'Historic stage portrayal featuring Mary, Joseph, wise men, and shepherd costumes.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.08_57307f33.jpeg',
+    imageAlt: 'Archival stage photograph of a Biblical Nativity tableau',
+    verified: true,
+  },
+
+  // Stage Programmes
+  {
+    id: 'stage-cultural-dance-ensemble',
+    category: 'Stage Programmes',
+    title: 'Cultural Stage Ensemble Presentation',
+    caption: 'Traditional stage choreography and cultural outreach presentation in auditorium.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.02_d6336cc4.jpeg',
+    imageAlt: 'Nine women performing a synchronized cultural presentation on stage',
+    verified: true,
+  },
+
+  // Sound & Light Shows
+  {
+    id: 'sound-light-victorious-invitation',
+    category: 'Sound & Light Shows',
+    title: 'Sound & Light Program "THE VICTORIOUS" Invitation',
+    caption: 'Studio opening & dedication invitation (10th September 2026, Kuvempu Nagar, Mysuru).',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.42__2__2633b3e6.jpeg',
+    imageAlt: 'Official Mytri Creations Sound and Light Program The Victorious invitation poster',
+    objectFit: 'contain',
+    verified: true,
+  },
+  {
+    id: 'sound-light-brochure-worship',
+    category: 'Sound & Light Shows',
+    title: 'Presenting "THE VICTORIOUS" Programme Brochure',
+    caption: 'Sharing the Sound & Light vision alongside worship music accompaniment.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.29__1__6cc4bb52.jpeg',
+    imageAlt: 'Pastor presenting The Victorious programme brochure next to worship keyboardist',
+    objectPosition: 'top',
+    verified: true,
+  },
+
+  // Television Productions
+  {
+    id: 'tv-studio-associate-director-moses',
+    category: 'Television Productions',
+    title: 'Multi-Camera Indoor Studio Shoot with Associate Director Moses',
+    caption: 'Diffused studio lighting rig and dual camera setup filming a panel discussion.',
+    imageSrc: 'assets/aistudio/With_our_Associate_Director_Moses_def48d66.jpeg',
+    imageAlt: 'Indoor television production with diffused studio lights and Associate Director Moses',
+    verified: true,
+  },
+  {
+    id: 'tv-indoor-dialogue-filming',
+    category: 'Television Productions',
+    title: 'On-Set Camera Crew & Cast Dialogue Filming',
+    caption: 'Camera operator and lighting technicians recording an indoor household scene.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.19__1__9ab1bd55.jpeg',
+    imageAlt: 'Indoor television set showing camera operator and cast during dialogue recording',
+    verified: true,
+  },
+  {
+    id: 'tv-outdoor-lighting-tripod-rig',
+    category: 'Television Productions',
+    title: 'Outdoor Serial Shoot — Camera & Halogen Lighting Setup',
+    caption: 'Production crew operating camera tripod and outdoor lighting before cast ensemble.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.16__1__b7d3d759.jpeg',
+    imageAlt: 'Outdoor television shoot with tripod camera, studio light, and cast',
+    verified: true,
+  },
+
+  // Drama
+  {
+    id: 'drama-outdoor-social-ensemble',
+    category: 'Drama',
+    title: 'Outdoor Social Drama Ensemble Scene',
+    caption: 'Cast members performing a contemporary social-issue dramatic scene.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.10__1__62dc771e.jpeg',
+    imageAlt: 'Drama cast performing an outdoor social ensemble scene',
+    verified: true,
+  },
+  {
+    id: 'drama-outdoor-dialogue-action',
+    category: 'Drama',
+    title: 'Dramatic Scene Recording on Outdoor Location',
+    caption: 'Performers enacting a central dramatic confrontation during serial production.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.10_e593a07d.jpeg',
+    imageAlt: 'Cast acting out an outdoor dramatic confrontation scene',
+    verified: true,
+  },
+  {
+    id: 'drama-courtyard-location-scene',
+    category: 'Drama',
+    title: 'Outdoor Courtyard Dramatic Production',
+    caption: 'Cast gathered around courtyard tree with camera framing and scene lighting.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.07_16658a40.jpeg',
+    imageAlt: 'Outdoor courtyard filming of a drama sequence with lighting and tripods',
+    verified: true,
+  },
+
+  // Leadership
+  {
+    id: 'leadership-edward-voice-direction',
+    category: 'Leadership',
+    title: 'Mr. Edward Sham Prasad Directing Script & Voice Session',
+    caption: 'President Mr. Edward Sham Prasad reviewing dramatic script delivery with lapel microphone.',
+    imageSrc: 'assets/aistudio/Voice_recording_d95b4d65.jpeg',
+    imageAlt: 'Mr. Edward Sham Prasad directing a script and voice recording session indoors',
+    objectPosition: 'top',
+    verified: true,
+  },
+  {
+    id: 'leadership-edward-associate-moses',
+    category: 'Leadership',
+    title: 'Mr. Edward Sham Prasad with Associate Director Moses',
+    caption: 'Leadership collaboration during studio production planning.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.23__1__30320410.jpeg',
+    imageAlt: 'Associate Director Moses and President Mr. Edward Sham Prasad seated at studio desk',
+    objectPosition: 'top',
+    verified: true,
+  },
+  {
+    id: 'leadership-edward-scripture-reading',
+    category: 'Leadership',
+    title: 'Mr. Edward Sham Prasad Reading Scripture at Studio Dedication',
+    caption: 'Opening Scripture reading during the dedication of the new recording studio.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.34__2__c824ef2e.jpeg',
+    imageAlt: 'Mr. Edward Sham Prasad reading from the Bible during the studio dedication service',
+    objectPosition: 'top',
+    verified: true,
+  },
+  {
+    id: 'leadership-trust-leaders-front-table',
+    category: 'Leadership',
+    title: 'Trust Leaders & Pastors Standing in Fellowship',
+    caption: 'President, pastors, and ministry leaders gathered together at the dedication table.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.36_6114d5cc.jpeg',
+    imageAlt: 'Trust President and pastors standing together at the front table during dedication',
+    objectPosition: 'top',
+    verified: true,
+  },
+
+  // Events
+  {
+    id: 'events-studio-ribbon-readiness',
+    category: 'Events',
+    title: 'Studio Opening & Ribbon-Cutting Readiness (Sept 10, 2026)',
+    caption: 'Pastors and family gathered at the decorated studio doorway prior to dedication.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.25__1__ed44dc5e.jpeg',
+    imageAlt: 'Leaders and guests waiting outside the studio ribbon-cutting entrance',
+    objectPosition: 'top',
+    verified: true,
+  },
+  {
+    id: 'events-ribbon-cutting-moment',
+    category: 'Events',
+    title: 'Recording Studio Entrance Dedication & Ribbon Ceremony',
+    caption: 'Dedicating the new Mytri Creations recording studio with prayer and Scripture.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.28_d762fc5e.jpeg',
+    imageAlt: 'Dedication ribbon-cutting ceremony outside the blue Mytri Creations studio entrance',
+    objectPosition: 'top',
+    verified: true,
+  },
+  {
+    id: 'events-inauguration-address',
+    category: 'Events',
+    title: 'Studio Inauguration Address & Ministry Sharing',
+    caption: 'Leaders seated at the front table as the studio inauguration message is shared.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.29__2__bb392e8d.jpeg',
+    imageAlt: 'Studio inauguration gathering with Trust leaders seated at front table',
+    objectPosition: 'top',
+    verified: true,
+  },
+  {
+    id: 'events-dedication-worship-keyboard',
+    category: 'Events',
+    title: 'Praise & Worship Music During Studio Dedication',
+    caption: 'Trust leaders standing in prayer alongside worship keyboard accompaniment.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.35__2__12ad3de1.jpeg',
+    imageAlt: 'Leaders standing in prayer with keyboardist leading worship in the studio',
+    objectPosition: 'top',
+    verified: true,
+  },
+
+  // Church Activities
+  {
+    id: 'church-intercessory-prayer-circle',
+    category: 'Church Activities',
+    title: 'Intercessory Prayer Fellowship',
+    caption: 'Believers bowed together in earnest prayer for the Gospel and media outreach.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.27__1__67fdb616.jpeg',
+    imageAlt: 'Gathering bowed in prayer inside the studio hall',
+    objectPosition: 'top',
+    verified: true,
+  },
+  {
+    id: 'church-responsive-reading-fellowship',
+    category: 'Church Activities',
+    title: 'Congregational Prayer & Scripture Fellowship',
+    caption: 'Pastors and believers united in responsive prayer during the dedication gathering.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.36__1__9abb01f0.jpeg',
+    imageAlt: 'Congregation standing in prayer with programme sheets',
+    objectPosition: 'top',
+    verified: true,
+  },
+  {
+    id: 'church-worship-hymn-singing',
+    category: 'Church Activities',
+    title: 'Congregational Worship & Hymn Singing',
+    caption: 'Believers singing hymns of praise and thanksgiving together.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.37__1__d67930c8.jpeg',
+    imageAlt: 'Worshippers singing together with hymn sheets',
+    objectPosition: 'top',
+    verified: true,
+  },
+
+  // Behind the Scenes
+  {
+    id: 'bts-technical-team-laptops',
+    category: 'Behind the Scenes',
+    title: 'Our Technical Team Preparing Production Systems',
+    caption: 'Media and audio engineering team working on laptops inside the Mytri Creations hall.',
+    imageSrc: 'assets/aistudio/Our_technical_team_fe4a80c1.jpeg',
+    imageAlt: 'Two technical team members working on laptops inside the studio',
+    objectPosition: 'top',
+    verified: true,
+  },
+  {
+    id: 'bts-pre-production-planning',
+    category: 'Behind the Scenes',
+    title: 'Pre-Production Coordination with Associate Director Moses',
+    caption: 'Technical and creative coordination prior to recording inside the studio.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.24_213b4199.jpeg',
+    imageAlt: 'Associate Director Moses discussing production plans with technical team member',
+    objectPosition: 'top',
+    verified: true,
+  },
+  {
+    id: 'bts-outdoor-camera-crew-umbrella',
+    category: 'Behind the Scenes',
+    title: 'Production Crew & Cast on Location Shoot',
+    caption: 'Camera operator, assistant holding umbrella shade, and performers preparing a take.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.22_dc23bda3.jpeg',
+    imageAlt: 'Outdoor filming crew working with camera tripod and umbrella shade beside cast',
+    verified: true,
+  },
+  {
+    id: 'bts-crew-and-cast-between-takes',
+    category: 'Behind the Scenes',
+    title: 'Camera Crew, Director & Cast Between Outdoor Takes',
+    caption: 'Director, camera technician, and cast preparing lines around courtyard lighting.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.18_b51ce531.jpeg',
+    imageAlt: 'Crew and cast smiling between takes at outdoor filming location',
+    verified: true,
+  },
+  {
+    id: 'bts-completed-recording-studio-interior',
+    category: 'Behind the Scenes',
+    title: 'Newly Prepared Recording Studio Hall Interior',
+    caption: 'Completed studio interior decorated ahead of the September 2026 dedication.',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.38__2__b4fe256f.jpeg',
+    imageAlt: 'Interior view of the newly completed Mytri Creations recording studio hall',
+    verified: true,
   },
 ];
 

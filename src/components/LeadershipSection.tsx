@@ -49,7 +49,8 @@ function PortraitPlaceholder({
           src={imageSrc}
           alt={imageAlt}
           fallbackTitle={name}
-          className="w-full h-full object-cover object-top"
+          objectPosition="top"
+          className="w-full h-full"
         />
       </div>
     );
