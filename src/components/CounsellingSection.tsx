@@ -54,7 +54,7 @@ export function CounsellingSection({ onRequestCounselling }: CounsellingSectionP
               {COUNSELLING_SECTION_DATA.counsellingCentreGoal}
             </p>
 
-            <div className="bg-[#FAF9F6] border border-[#E6E0D3] rounded-md p-5 sm:p-6 flex items-start gap-3.5">
+            <div className="bg-white border border-[#E6E0D3] rounded-lg p-5 sm:p-6 flex items-start gap-3.5 shadow-[0_6px_20px_-10px_rgba(15,35,66,0.07)]">
               <div className="w-10 h-10 rounded border border-[#E6E0D3] bg-[#F3F0E8] flex items-center justify-center shrink-0">
                 <Lock className="w-4 h-4 text-[#C59B27]" aria-hidden="true" />
               </div>
@@ -82,7 +82,7 @@ export function CounsellingSection({ onRequestCounselling }: CounsellingSectionP
             </div>
           </div>
 
-          <figure className="lg:col-span-5 bg-[#FAF9F6] border border-[#E6E0D3] rounded-md overflow-hidden">
+          <figure className="lg:col-span-5 bg-white border border-[#E6E0D3] rounded-lg overflow-hidden shadow-[0_10px_28px_-12px_rgba(15,35,66,0.1)]">
             <div className="aspect-[4/3] bg-[#0F2342]">
               <EditorialImage
                 src={COUNSELLING_SECTION_DATA.imageSrc}
@@ -114,7 +114,7 @@ export function CounsellingSection({ onRequestCounselling }: CounsellingSectionP
             {COUNSELLING_SECTION_DATA.focusAreas.map((area) => (
               <article
                 key={area.id}
-                className="bg-[#FAF9F6] border border-[#E6E0D3] rounded-md p-6 sm:p-7 flex flex-col justify-between gap-4"
+                className="bg-white border border-[#E6E0D3] rounded-lg p-6 sm:p-7 flex flex-col justify-between gap-4 shadow-[0_8px_24px_-12px_rgba(15,35,66,0.08)]"
               >
                 <div className="space-y-4">
                   <div className="flex items-center gap-3.5">

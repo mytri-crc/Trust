@@ -137,7 +137,7 @@ export default function App() {
                 onExploreMission={(page) => navigateToPage(page)}
                 onRequestCounselling={(mode) => navigateToContact(mode)}
               />
-              <HomeOverviewSection onNavigatePage={(page) => navigateToPage(page)} />
+              <HomeOverviewSection onNavigateHref={navigateToHref} />
             </>
           )}
 

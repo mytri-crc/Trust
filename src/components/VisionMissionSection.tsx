@@ -68,7 +68,7 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
 
         {/* 2. Signature Mega Event Spotlight */}
         <Reveal delay={0.08}>
-        <article className="bg-[#F3F0E8] border border-[#E6E0D3] rounded-md overflow-hidden mb-14">
+        <article className="bg-white border border-[#E6E0D3] rounded-lg overflow-hidden mb-14 shadow-[0_10px_30px_-12px_rgba(15,35,66,0.1)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             <div className="lg:col-span-5 bg-[#0F2342] min-h-[260px]">
               <EditorialImage
@@ -144,7 +144,7 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
             {CORE_OUTREACH_CARDS.map((card) => (
               <article
                 key={card.id}
-                className="bg-[#F3F0E8] border border-[#E6E0D3] rounded-md p-6 sm:p-7 flex flex-col justify-between gap-4"
+                className="bg-white border border-[#E6E0D3] rounded-lg p-6 sm:p-7 flex flex-col justify-between gap-4 shadow-[0_8px_24px_-12px_rgba(15,35,66,0.08)]"
               >
                 <div className="space-y-3">
                   <div className="flex items-center gap-2 text-xs text-[#4B5563]">
@@ -216,7 +216,7 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
             return (
               <article
                 key={program.id}
-                className="bg-[#F3F0E8] border border-[#E6E0D3] rounded-md overflow-hidden flex flex-col"
+                className="bg-white border border-[#E6E0D3] rounded-lg overflow-hidden flex flex-col shadow-[0_8px_26px_-12px_rgba(15,35,66,0.08)]"
               >
                 <div className="aspect-[4/3] bg-[#0F2342] overflow-hidden">
                   <EditorialImage
@@ -278,7 +278,7 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
 
         {/* Religious Activities (Kannada Christian Audio Literature) */}
         <Reveal delay={0.06}>
-          <article className="mt-10 bg-[#F3F0E8] border border-[#E6E0D3] rounded-md p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <article className="mt-10 bg-white border border-[#E6E0D3] rounded-lg p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[0_8px_26px_-12px_rgba(15,35,66,0.08)]">
             <div className="flex items-start gap-4 max-w-3xl">
               <div className="w-11 h-11 rounded border border-[#E6E0D3] bg-[#FAF9F6] flex items-center justify-center shrink-0 mt-0.5">
                 <Headphones className="w-5 h-5 text-[#0F2342]" aria-hidden="true" />

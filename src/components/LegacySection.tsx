@@ -47,10 +47,10 @@ export function LegacySection() {
                 <article
                   key={milestone.id}
                   role="listitem"
-                  className={`rounded-md border transition-colors ${
+                  className={`rounded-lg border transition-all ${
                     isSelected
-                      ? 'bg-[#F3F0E8] border-[#C59B27]'
-                      : 'bg-[#FAF9F6] border-[#E6E0D3] hover:border-[#C59B27]/70'
+                      ? 'bg-white border-[#C59B27] shadow-[0_10px_28px_-12px_rgba(15,35,66,0.12)]'
+                      : 'bg-white/80 border-[#E6E0D3] hover:bg-white hover:border-[#C59B27]/70 shadow-[0_4px_16px_-10px_rgba(15,35,66,0.06)]'
                   }`}
                 >
                   <button
@@ -90,7 +90,7 @@ export function LegacySection() {
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <figure
               aria-live="polite"
-              className="bg-[#F3F0E8] border border-[#E6E0D3] rounded-md p-4 sm:p-5 space-y-4"
+              className="bg-white border border-[#E6E0D3] rounded-lg p-5 sm:p-6 space-y-4 shadow-[0_10px_30px_-12px_rgba(15,35,66,0.1)]"
             >
               <div className="aspect-[4/3] overflow-hidden rounded-sm bg-[#0F2342]">
                 <EditorialImage

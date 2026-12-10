@@ -29,7 +29,7 @@ export function ChurchPartnershipSection({ onJoinMission }: ChurchPartnershipSec
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Church Partnership Note */}
         <Reveal>
-          <div className="bg-[#FAF9F6] border border-[#E6E0D3] rounded-md p-6 sm:p-10 mb-14">
+          <div className="bg-white border border-[#E6E0D3] rounded-lg p-6 sm:p-10 mb-14 shadow-[0_8px_26px_-12px_rgba(15,35,66,0.08)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
               <div className="lg:col-span-8 space-y-3">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#856108]">
@@ -80,7 +80,7 @@ export function ChurchPartnershipSection({ onJoinMission }: ChurchPartnershipSec
               {CHURCH_PARTNERSHIP_JOIN_DATA.roles.map((role, index) => (
                 <article
                   key={role.id}
-                  className="bg-[#FAF9F6] border border-[#E6E0D3] rounded-md p-6 flex flex-col justify-between gap-4"
+                  className="bg-white border border-[#E6E0D3] rounded-lg p-6 flex flex-col justify-between gap-4 shadow-[0_8px_24px_-12px_rgba(15,35,66,0.08)]"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-3">

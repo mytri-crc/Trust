@@ -129,7 +129,7 @@ export function LeadershipSection() {
                 return (
                   <article
                     key={bearer.id}
-                    className="bg-[#FAF9F6] border border-[#E6E0D3] rounded-md overflow-hidden flex flex-col h-full"
+                    className="bg-white border border-[#E6E0D3] rounded-lg overflow-hidden flex flex-col h-full shadow-[0_8px_26px_-12px_rgba(15,35,66,0.08)]"
                   >
                     <PortraitPlaceholder
                       imageSrc={bearer.imageSrc}
@@ -210,7 +210,7 @@ export function LeadershipSection() {
               {BOARD_OF_TRUSTEES.map((trustee) => (
                 <article
                   key={trustee.id}
-                  className="bg-[#FAF9F6] border border-[#E6E0D3] rounded-md overflow-hidden flex flex-col h-full"
+                  className="bg-white border border-[#E6E0D3] rounded-lg overflow-hidden flex flex-col h-full shadow-[0_8px_26px_-12px_rgba(15,35,66,0.08)]"
                 >
                   <PortraitPlaceholder
                     imageSrc={trustee.imageSrc}
@@ -242,7 +242,7 @@ export function LeadershipSection() {
 
         {/* Trust Stewardship Charter */}
         <Reveal delay={0.1}>
-          <div className="bg-[#FAF9F6] border border-[#E6E0D3] rounded-md p-6 sm:p-8">
+          <div className="bg-white border border-[#E6E0D3] rounded-lg p-6 sm:p-8 shadow-[0_8px_26px_-12px_rgba(15,35,66,0.08)]">
             <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-[#E6E0D3]">
               <ShieldCheck className="w-5 h-5 text-[#C59B27] shrink-0" aria-hidden="true" />
               <h3 className="font-serif text-xl font-semibold text-[#0F2342]">

@@ -173,6 +173,7 @@ test('TRUST_REGISTRY matches official letterhead branding, scripture motto, and 
   );
   assert.equal(TRUST_REGISTRY.phone, '+91 96111 28551');
   assert.equal(TRUST_REGISTRY.email, 'mytricreations@gmail.com');
+  assert.equal(TRUST_REGISTRY.registrationNumber, '');
 });
 
 test('EXECUTIVE_OFFICE_BEARERS and BOARD_OF_TRUSTEES list all 7 members with roles and photo slots', () => {
@@ -220,10 +221,15 @@ test('resolveRouteFromHash maps navigation hashes and archive/gallery anchors ac
   assert.deepEqual(resolveRouteFromHash('#unknown'), { page: 'home' });
 });
 
-test('HOME_WELCOME_CONTENT links to all 5 dedicated sub-pages', () => {
+test('HOME_WELCOME_CONTENT links to 6 balanced grid cards covering all dedicated sections and Media & Gallery', () => {
+  assert.equal(HOME_WELCOME_CONTENT.cards.length, 6);
   assert.deepEqual(
-    HOME_WELCOME_CONTENT.cards.map((c) => c.route),
-    ['legacy', 'leadership', 'vision-mission', 'counselling', 'contact']
+    HOME_WELCOME_CONTENT.cards.map((c) => c.id),
+    ['legacy', 'leadership', 'vision-mission', 'counselling', 'media-gallery', 'contact']
+  );
+  assert.deepEqual(
+    HOME_WELCOME_CONTENT.cards.map((c) => c.href),
+    ['#legacy', '#leadership', '#vision-mission', '#counselling', '#gallery', '#contact']
   );
 });
 

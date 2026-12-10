@@ -75,7 +75,7 @@ export const TRUST_REGISTRY: TrustRegistryDetails = {
   },
   logoSrc: 'assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg',
   registrationLabel: 'Registered Public Charitable Trust',
-  registrationNumber: '[Trust Deed Registration No. Placeholder]',
+  registrationNumber: '',
   officialAddress: '#E 150, 2nd Stage, KHB, Kuvempu Nagar, Mysore, Karnataka 570023',
   phone: '+91 96111 28551',
   email: 'mytricreations@gmail.com',
@@ -671,7 +671,9 @@ export const MINISTRY_GALLERY_SLOTS: MinistryGallerySlot[] = [
 ];
 
 export interface HomeQuickLinkCard {
+  id: 'legacy' | 'leadership' | 'vision-mission' | 'counselling' | 'media-gallery' | 'contact';
   route: 'legacy' | 'leadership' | 'vision-mission' | 'counselling' | 'contact';
+  href: string;
   title: string;
   kicker: string;
   summary: string;
@@ -685,15 +687,19 @@ export const HOME_WELCOME_CONTENT = {
     'Mytri Creations Cultural, Religious and Counselling Trust is a registered Christian charitable trust dedicated to proclaiming the holistic Gospel through stage drama, Sound and Light programs, television ministry, and compassionate counselling for families and youth.',
   cards: [
     {
+      id: 'legacy',
       route: 'legacy',
+      href: '#legacy',
       kicker: 'Since 1996',
       title: 'Legacy & Archive',
       summary:
-        'Explore our 30-year journey across Kalamandira stage plays, the "Rabbi" television serial, feature tele-film, and archival gallery.',
+        'Explore our 30-year journey across Kalamandira stage plays, the "Rabbi" and "Divya Ashirvada" broadcasts, and our feature tele-film.',
       actionLabel: 'View Legacy',
     },
     {
+      id: 'leadership',
       route: 'leadership',
+      href: '#leadership',
       kicker: 'Governance',
       title: 'Leadership',
       summary:
@@ -701,15 +707,19 @@ export const HOME_WELCOME_CONTENT = {
       actionLabel: 'View Leadership',
     },
     {
+      id: 'vision-mission',
       route: 'vision-mission',
+      href: '#vision-mission',
       kicker: 'Outreach',
       title: 'Vision & Mission',
       summary:
-        'Read our Gospel vision, the upcoming "Vijayavantharu (Victorious Ones)" Kannada Sound and Light production, and our active ministry wings.',
+        'Read our Gospel vision, the upcoming "Vijayavantharu (Victorious Ones)" Kannada Sound and Light production, and active ministry wings.',
       actionLabel: 'Explore Vision & Mission',
     },
     {
+      id: 'counselling',
       route: 'counselling',
+      href: '#counselling',
       kicker: 'Pastoral Care',
       title: 'Counselling',
       summary:
@@ -717,11 +727,23 @@ export const HOME_WELCOME_CONTENT = {
       actionLabel: 'Explore Counselling',
     },
     {
+      id: 'media-gallery',
+      route: 'legacy',
+      href: '#gallery',
+      kicker: 'Archive & Visuals',
+      title: 'Media & Gallery',
+      summary:
+        'View our three-pillar stage, broadcast, and tele-film archive alongside curated archival frames of Trust outreach.',
+      actionLabel: 'View Media & Gallery',
+    },
+    {
+      id: 'contact',
       route: 'contact',
+      href: '#contact',
       kicker: 'Get in Touch',
       title: 'Contact & Bookings',
       summary:
-        'Invite our Sound and Light or Drama team, request confidential counselling, or view Trust registration and contact details.',
+        'Invite our Sound and Light or Drama team, request confidential counselling, or partner with us in ministry.',
       actionLabel: 'Contact Us',
     },
   ] as HomeQuickLinkCard[],

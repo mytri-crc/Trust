@@ -38,7 +38,7 @@ export function MinistryGallerySection() {
               return (
                 <figure
                   key={slot.id}
-                  className="bg-[#F3F0E8] border border-[#E6E0D3] rounded-md overflow-hidden flex flex-col h-full"
+                  className="bg-white border border-[#E6E0D3] rounded-lg overflow-hidden flex flex-col h-full shadow-[0_8px_26px_-12px_rgba(15,35,66,0.08)]"
                 >
                   <div className="aspect-[4/3] w-full bg-gradient-to-b from-[#EAE4D7] to-[#DDD5C2] border-b border-[#E6E0D3] overflow-hidden shrink-0">
                     {hasPhoto ? (

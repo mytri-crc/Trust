@@ -1,14 +1,22 @@
-import { ArrowRight, BookOpen, Compass, HeartHandshake, History, Mail, Users } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Compass,
+  HeartHandshake,
+  History,
+  Images,
+  Mail,
+  Users,
+} from 'lucide-react';
 import { HOME_WELCOME_CONTENT, type HomeQuickLinkCard } from '../data/trustContent';
-import type { PageRoute } from '../utils/trustLogic';
 import { Reveal } from './Reveal';
 
 interface HomeOverviewSectionProps {
-  onNavigatePage: (page: PageRoute) => void;
+  onNavigateHref: (href: string) => void;
 }
 
-function renderCardIcon(route: HomeQuickLinkCard['route']) {
-  switch (route) {
+function renderCardIcon(id: HomeQuickLinkCard['id']) {
+  switch (id) {
     case 'legacy':
       return <History className="w-5 h-5 text-[#0F2342]" aria-hidden="true" />;
     case 'leadership':
@@ -17,21 +25,23 @@ function renderCardIcon(route: HomeQuickLinkCard['route']) {
       return <Compass className="w-5 h-5 text-[#0F2342]" aria-hidden="true" />;
     case 'counselling':
       return <HeartHandshake className="w-5 h-5 text-[#0F2342]" aria-hidden="true" />;
+    case 'media-gallery':
+      return <Images className="w-5 h-5 text-[#0F2342]" aria-hidden="true" />;
     case 'contact':
       return <Mail className="w-5 h-5 text-[#0F2342]" aria-hidden="true" />;
   }
 }
 
-export function HomeOverviewSection({ onNavigatePage }: HomeOverviewSectionProps) {
+export function HomeOverviewSection({ onNavigateHref }: HomeOverviewSectionProps) {
   return (
     <section
       aria-labelledby="home-welcome-heading"
       className="py-16 sm:py-24 bg-[#FAF9F6]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Short 2-3 Line Welcome Overview */}
+        {/* Refined Executive Welcome Overview */}
         <Reveal>
-          <div className="max-w-3xl mb-12 pb-8 border-b border-[#E6E0D3]">
+          <div className="max-w-3xl mb-14 pb-8 border-b border-[#E6E0D3]">
             <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#856108] mb-3">
               <BookOpen className="w-3.5 h-3.5 text-[#C59B27]" aria-hidden="true" />
               <span>{HOME_WELCOME_CONTENT.eyebrow}</span>
@@ -48,32 +58,35 @@ export function HomeOverviewSection({ onNavigatePage }: HomeOverviewSectionProps
           </div>
         </Reveal>
 
-        {/* Clean Quick-Navigation Cards */}
+        {/* Balanced 6-Card (2 x 3) Quick-Navigation Grid */}
         <Reveal delay={0.06}>
           <div>
-            <div className="mb-7">
-              <h3 className="font-serif text-2xl font-semibold text-[#0F2342]">
-                Explore Sections of the Trust
-              </h3>
-              <p className="text-sm sm:text-base text-[#4B5563] mt-1">
-                Select any section below to view detailed history, leadership profiles, outreach
-                programs, counselling guidance, or contact details.
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F2342]">
+                  Explore Sections of the Trust
+                </h3>
+                <p className="text-sm sm:text-base text-[#4B5563] mt-1">
+                  Select any section below to view detailed history, leadership profiles, outreach
+                  programs, counselling guidance, or archival media.
+                </p>
+              </div>
+              <div className="hidden sm:block w-20 h-0.5 bg-[#C59B27]/80 shrink-0 mb-2" aria-hidden="true" />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
               {HOME_WELCOME_CONTENT.cards.map((card) => (
                 <article
-                  key={card.route}
-                  className="bg-[#F3F0E8] border border-[#E6E0D3] rounded-md p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors hover:border-[#C59B27]"
+                  key={card.id}
+                  className="bg-white border border-[#E6E0D3] rounded-lg p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-[0_8px_26px_-12px_rgba(15,35,66,0.08)] hover:border-[#C59B27]/85 hover:shadow-[0_14px_34px_-14px_rgba(15,35,66,0.14)] transition-all duration-200"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center gap-3.5">
-                      <span className="w-11 h-11 rounded border border-[#E6E0D3] bg-[#FAF9F6] flex items-center justify-center shrink-0">
-                        {renderCardIcon(card.route)}
+                      <span className="w-11 h-11 rounded-md border border-[#E6E0D3] bg-[#FAF9F6] flex items-center justify-center shrink-0">
+                        {renderCardIcon(card.id)}
                       </span>
                       <div>
-                        <p className="text-xs font-semibold tracking-wide uppercase text-[#856108]">
+                        <p className="text-xs font-semibold tracking-wider uppercase text-[#856108]">
                           {card.kicker}
                         </p>
                         <h4 className="font-serif text-xl font-semibold text-[#0F2342]">
@@ -87,10 +100,10 @@ export function HomeOverviewSection({ onNavigatePage }: HomeOverviewSectionProps
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#E6E0D3]">
+                  <div className="pt-4 border-t border-[#E6E0D3]/80">
                     <button
                       type="button"
-                      onClick={() => onNavigatePage(card.route)}
+                      onClick={() => onNavigateHref(card.href)}
                       className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F2342] hover:text-[#856108] transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
                     >
                       <span>{card.actionLabel}</span>

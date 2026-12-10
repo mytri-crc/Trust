@@ -18,15 +18,15 @@ const QUICK_LINKS = [
 
 export function Footer({ onNavigateHref }: FooterProps) {
   return (
-    <footer className="bg-[#0F2342] text-[#FAF9F6] border-t border-[#17325C]">
+    <footer className="bg-gradient-to-b from-[#0B1931] to-[#071122] text-[#FAF9F6] border-t border-[#C59B27]/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#FAF9F6]/15">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-[#FAF9F6]/15 items-start">
           {/* Trust Identity with Logo Slot */}
           <div className="md:col-span-5 space-y-4">
             <p className="text-xs font-semibold tracking-widest uppercase text-[#D8B142]">
               {TRUST_REGISTRY.registrationLabel}
             </p>
-            <div className="flex items-start gap-3.5">
+            <div className="flex items-start gap-4">
               <TrustLogoSlot
                 src={TRUST_REGISTRY.logoSrc}
                 alt="Trust Logo"
@@ -46,7 +46,7 @@ export function Footer({ onNavigateHref }: FooterProps) {
             <p className="font-serif italic text-sm text-[#D8B142]">
               {TRUST_REGISTRY.subtitle}
             </p>
-            <p className="text-sm leading-relaxed text-[#FAF9F6]/85 max-w-md">
+            <p className="text-sm leading-relaxed text-[#E6E0D3]/85 max-w-md">
               Proclaiming the holistic Gospel through Drama, Cultural Programs, Television, and
               Counselling — preparing the Church and the world for purposeful living and the Second
               Coming of Lord Jesus Christ.
@@ -54,9 +54,11 @@ export function Footer({ onNavigateHref }: FooterProps) {
           </div>
 
           {/* Quick Navigation */}
-          <div className="md:col-span-3 space-y-3">
-            <h3 className="font-serif text-base font-semibold text-[#D8B142]">Quick Navigation</h3>
-            <ul className="space-y-2 text-sm text-[#FAF9F6]/90">
+          <div className="md:col-span-3 space-y-4">
+            <h3 className="font-serif text-base font-semibold text-[#D8B142] pb-2 border-b border-[#FAF9F6]/10">
+              Quick Navigation
+            </h3>
+            <ul className="grid grid-cols-2 md:grid-cols-1 gap-x-4 gap-y-2 text-sm text-[#FAF9F6]/90">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
@@ -74,22 +76,30 @@ export function Footer({ onNavigateHref }: FooterProps) {
             </ul>
           </div>
 
-          {/* Additional Trust Information Block */}
-          <div className="md:col-span-4 space-y-3">
-            <h3 className="font-serif text-base font-semibold text-[#D8B142]">
+          {/* Clean Trust Information Block */}
+          <div className="md:col-span-4 space-y-4">
+            <h3 className="font-serif text-base font-semibold text-[#D8B142] pb-2 border-b border-[#FAF9F6]/10">
               Trust Information
             </h3>
-            <dl className="space-y-3 text-sm text-[#FAF9F6]/90">
-              <div className="pb-2 border-b border-[#FAF9F6]/10">
-                <dt className="text-xs text-[#FAF9F6]/75">Trust Registration No.</dt>
-                <dd className="tabular-nums mt-0.5">{TRUST_REGISTRY.registrationNumber}</dd>
+            <dl className="space-y-3.5 text-sm text-[#FAF9F6]/90">
+              {TRUST_REGISTRY.registrationNumber && (
+                <div className="pb-3 border-b border-[#FAF9F6]/10">
+                  <dt className="text-xs text-[#FAF9F6]/70">Trust Registration No.</dt>
+                  <dd className="tabular-nums mt-0.5">{TRUST_REGISTRY.registrationNumber}</dd>
+                </div>
+              )}
+              <div className="pb-3 border-b border-[#FAF9F6]/10">
+                <dt className="text-xs text-[#FAF9F6]/70">Registered Title</dt>
+                <dd className="mt-0.5 font-medium text-[#FAF9F6]">
+                  {TRUST_REGISTRY.registeredShortTitle}
+                </dd>
               </div>
-              <div className="pb-2 border-b border-[#FAF9F6]/10">
-                <dt className="text-xs text-[#FAF9F6]/75">Office Address</dt>
+              <div className="pb-3 border-b border-[#FAF9F6]/10">
+                <dt className="text-xs text-[#FAF9F6]/70">Office Address</dt>
                 <dd className="mt-0.5 leading-relaxed">{TRUST_REGISTRY.officialAddress}</dd>
               </div>
-              <div className="pb-2 border-b border-[#FAF9F6]/10">
-                <dt className="text-xs text-[#FAF9F6]/75">Official Email</dt>
+              <div className="pb-3 border-b border-[#FAF9F6]/10">
+                <dt className="text-xs text-[#FAF9F6]/70">Official Email</dt>
                 <dd className="mt-0.5">
                   <a
                     href={`mailto:${TRUST_REGISTRY.email}`}
@@ -100,7 +110,7 @@ export function Footer({ onNavigateHref }: FooterProps) {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#FAF9F6]/75">Contact Number</dt>
+                <dt className="text-xs text-[#FAF9F6]/70">Contact Number</dt>
                 <dd className="tabular-nums mt-0.5">
                   <a
                     href={`tel:${TRUST_REGISTRY.phone.replace(/\s+/g, '')}`}
@@ -114,7 +124,7 @@ export function Footer({ onNavigateHref }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#FAF9F6]/80">
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#E6E0D3]/75">
           <p>
             © {new Date().getFullYear()} {TRUST_REGISTRY.fullName}. All rights reserved.
           </p>

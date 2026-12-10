@@ -139,7 +139,7 @@ export function ContactSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* Left Column: Trust Information & Contact Details */}
           <div className="lg:col-span-5">
-            <div className="bg-[#F3F0E8] border border-[#E6E0D3] rounded-md p-6 sm:p-8 h-full flex flex-col justify-between gap-8">
+            <div className="bg-white border border-[#E6E0D3] rounded-lg p-6 sm:p-8 h-full flex flex-col justify-between gap-8 shadow-[0_8px_28px_-12px_rgba(15,35,66,0.08)]">
               <div className="space-y-6">
                 <div>
                   <h3 className="font-serif text-2xl font-semibold text-[#0F2342]">
@@ -152,14 +152,26 @@ export function ContactSection({
 
                 <dl className="space-y-4 text-sm text-[#1F2937] pt-4 border-t border-[#E6E0D3]">
                   <div className="flex items-start gap-3 pb-3 border-b border-[#E6E0D3]/80">
-                    <ShieldCheck className="w-4 h-4 text-[#0F2342] mt-1 shrink-0" aria-hidden="true" />
+                    <ShieldCheck className="w-4 h-4 text-[#C59B27] mt-1 shrink-0" aria-hidden="true" />
                     <div>
-                      <dt className="font-semibold text-[#0F2342]">Trust Registration No.</dt>
-                      <dd className="text-[#4B5563] tabular-nums mt-0.5 leading-relaxed">
-                        {TRUST_REGISTRY.registrationNumber}
+                      <dt className="font-semibold text-[#0F2342]">Registered Title</dt>
+                      <dd className="text-[#4B5563] mt-0.5 leading-relaxed">
+                        {TRUST_REGISTRY.registeredShortTitle}
                       </dd>
                     </div>
                   </div>
+
+                  {TRUST_REGISTRY.registrationNumber && (
+                    <div className="flex items-start gap-3 pb-3 border-b border-[#E6E0D3]/80">
+                      <ShieldCheck className="w-4 h-4 text-[#0F2342] mt-1 shrink-0" aria-hidden="true" />
+                      <div>
+                        <dt className="font-semibold text-[#0F2342]">Trust Registration No.</dt>
+                        <dd className="text-[#4B5563] tabular-nums mt-0.5 leading-relaxed">
+                          {TRUST_REGISTRY.registrationNumber}
+                        </dd>
+                      </div>
+                    </div>
+                  )}
 
                   <div className="flex items-start gap-3 pb-3 border-b border-[#E6E0D3]/80">
                     <MapPin className="w-4 h-4 text-[#0F2342] mt-1 shrink-0" aria-hidden="true" />
@@ -250,7 +262,7 @@ export function ContactSection({
 
           {/* Right Column: Interactive Request & Booking Form */}
           <div className="lg:col-span-7">
-            <div className="bg-[#F3F0E8] border border-[#E6E0D3] rounded-md p-6 sm:p-8 h-full flex flex-col justify-between">
+            <div className="bg-white border border-[#E6E0D3] rounded-lg p-6 sm:p-8 h-full flex flex-col justify-between shadow-[0_8px_28px_-12px_rgba(15,35,66,0.08)]">
               <div>
                 {submittedRecord ? (
                   <div

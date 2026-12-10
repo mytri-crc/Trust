@@ -47,7 +47,7 @@ export function Navbar({ activePage, onSelectPage, onNavigateContact }: NavbarPr
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-[#E6E0D3]">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E6E0D3] shadow-[0_2px_14px_-6px_rgba(15,35,66,0.08)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 xl:gap-8">
         {/* Zone 1: Trust Logo Slot + Single-line Trust wordmark */}
         <a
