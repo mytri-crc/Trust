@@ -1,0 +1,6 @@
+{
+  "name": "Mytri Creations Cultural, Religious and Counselling Trust",
+  "description": "Official website of Mytri Creations Cultural, Religious and Counselling Trust — proclaiming the holistic Gospel through Drama, Cultural Programs, Television, and Counselling for nearly 30 years.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

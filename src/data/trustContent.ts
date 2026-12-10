@@ -1,0 +1,729 @@
+export type MinistryPillarKey = 'all' | 'drama' | 'cultural' | 'television' | 'counselling';
+
+export interface TimelineMilestone {
+  id: string;
+  year: string;
+  eraLabel: string;
+  title: string;
+  summary: string;
+  impactFigure: string;
+  impactContext: string;
+  imageSrc: string;
+  imageAlt: string;
+  figureCaption: string;
+}
+
+export interface LeadershipMember {
+  id: string;
+  initials: string;
+  name: string;
+  role: string;
+  tenure: string;
+  credentials: string;
+  bio: string;
+}
+
+export interface MinistryProgram {
+  id: string;
+  pillar: Exclude<MinistryPillarKey, 'all'>;
+  pillarLabel: string;
+  editorialIndex: string;
+  title: string;
+  audience: string;
+  description: string;
+  highlights: string[];
+  imageSrc: string;
+  imageAlt: string;
+  figureCaption: string;
+}
+
+export interface SocialChannelPlaceholder {
+  id: 'youtube' | 'social';
+  platform: string;
+  label: string;
+  handle: string;
+  href: string;
+}
+
+export interface TrustRegistryDetails {
+  fullName: string;
+  registeredShortTitle: string;
+  shortName: string;
+  subtitle: string;
+  scriptureMotto: {
+    verse: string;
+    reference: string;
+  };
+  logoSrc: string;
+  registrationLabel: string;
+  registrationNumber: string;
+  officialAddress: string;
+  phone: string;
+  email: string;
+  officeHours: string;
+  socialChannels: SocialChannelPlaceholder[];
+}
+
+export const TRUST_REGISTRY: TrustRegistryDetails = {
+  fullName: 'Mytri Creations Cultural, Religious and Counselling Trust',
+  registeredShortTitle: 'MYTRI CREATIONS C R C TRUST (R)',
+  shortName: 'Mytri Creations Trust',
+  subtitle: 'Producers of RABBI, a long-running Christian Kannada Teleserial',
+  scriptureMotto: {
+    verse: 'Behold, I am coming soon.',
+    reference: 'Revelation 22:12',
+  },
+  logoSrc: '/assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg',
+  registrationLabel: 'Registered Public Charitable Trust',
+  registrationNumber: '[Trust Deed Registration No. Placeholder]',
+  officialAddress: '#E 150, 2nd Stage, KHB, Kuvempu Nagar, Mysore, Karnataka 570023',
+  phone: '+91 96111 28551',
+  email: 'mytricreations@gmail.com',
+  officeHours: 'Monday – Saturday · 9:30 AM to 6:00 PM IST',
+  socialChannels: [
+    {
+      id: 'youtube',
+      platform: 'YouTube',
+      label: 'YouTube Channel',
+      handle: '@MytriCreationsTrust [YouTube Channel Link Placeholder]',
+      href: '#contact',
+    },
+    {
+      id: 'social',
+      platform: 'Social',
+      label: 'Social Updates',
+      handle: 'fb.com/MytriCreationsTrust [Social Page Link Placeholder]',
+      href: '#contact',
+    },
+  ],
+};
+
+export const HERO_MEDIA = {
+  imageSrc: '',
+  imageAlt: 'Mytri Creations Cultural, Religious and Counselling Trust banner',
+};
+
+export interface FounderSpotlight {
+  initials: string;
+  name: string;
+  role: string;
+  credentials: string;
+  tenure: string;
+  portraitCaption: string;
+  bio: string;
+  highlights: string[];
+}
+
+export const LEGACY_INTRO = {
+  eyebrow: '01 · Our 30-Year Legacy (Inception)',
+  heading: 'Nearly 30 Years of Christian Media, Theatre & Gospel Witness',
+  heritageNote:
+    'Rooted in India’s Christian heritage since the arrival of St. Thomas in 52 AD, Mytri Creations Trust carries a steadfast mission to encourage genuine, practical biblical living beyond nominal faith.',
+  leadParagraph:
+    'For nearly 30 years, Mytri Creations Cultural, Religious and Counselling Trust has served as a dedicated Christian media house propagating the Gospel through theatre, music, dance, storytelling performances, and television.',
+  supportingParagraph:
+    'From regional auditoriums and large-scale Sound-and-Light productions to full-length tele-films and daily television broadcasts, every production is crafted with artistic discipline to point hearts toward purposeful living and Lord Jesus Christ.',
+};
+
+export const LEGACY_MILESTONES: TimelineMilestone[] = [
+  {
+    id: 'stage-outreach-1996',
+    year: '1996',
+    eraLabel: 'Stage & Sound-and-Light Outreach',
+    title: 'Kalamandira Auditoriums & Bengaluru Sound-and-Light Productions',
+    summary:
+      'Staged impactful Christian plays at the Kalamandira auditoriums in Mysuru and Mandya, and produced large-scale "Sound and Light" shows in Bengaluru—uniting dramatic storytelling, music, and stage craft to present the Gospel to thousands.',
+    impactFigure: '1996',
+    impactContext: 'Mysuru & Mandya Kalamandira Auditoriums · Large-scale Sound & Light shows in Bengaluru',
+    imageSrc: '',
+    imageAlt: 'Archival frame for Kalamandira stage plays and Bengaluru Sound-and-Light outreach',
+    figureCaption: 'Fig. 1 — Stage plays at Kalamandira auditoriums and Sound-and-Light outreach in Bengaluru.',
+  },
+  {
+    id: 'telefilm-2008-2009',
+    year: '2008–2009',
+    eraLabel: 'Feature Tele-Film',
+    title: 'Eradu Savira Varshagala Hinde (Two Thousand Years Ago)',
+    summary:
+      'Produced a full-length, 165-minute Bible-based tele-film titled "Eradu Savira Varshagala Hinde" (Two Thousand Years Ago), bringing the life and message of Lord Jesus Christ to television audiences across the region in 2009.',
+    impactFigure: '165 Min',
+    impactContext: 'Full-length Bible-based feature tele-film broadcast on television in 2009',
+    imageSrc: '',
+    imageAlt: 'Archival frame for Eradu Savira Varshagala Hinde feature tele-film',
+    figureCaption: 'Fig. 2 — Feature-length 165-minute biblical tele-film broadcast on television in 2009.',
+  },
+  {
+    id: 'rabbi-television',
+    year: 'Television Ministry',
+    eraLabel: 'Bible-Based Social Drama Serial "RABBI"',
+    title: '"Rabbi" — 312 Episodes on Doordarshan (DD-1) & Chandana',
+    summary:
+      'Aired on Doordarshan (DD-1) and Chandana channels for approximately 4 years (312 episodes), broadcast Saturdays and Sundays from 7:30 PM to 8:00 PM. This Bible-based social drama serial frequently ranked in the top spot among Doordarshan’s popular programs.',
+    impactFigure: '312 Episodes',
+    impactContext: 'Doordarshan (DD-1) & Chandana · ~4 Years · Sat & Sun, 7:30 PM – 8:00 PM',
+    imageSrc: '',
+    imageAlt: 'Archival frame for Rabbi Bible-based social drama serial on Doordarshan DD-1 and Chandana',
+    figureCaption: 'Fig. 3 — "Rabbi" aired 312 episodes on Doordarshan (DD-1) & Chandana (Sat & Sun, 7:30–8:00 PM).',
+  },
+  {
+    id: 'divya-ashirvada-television',
+    year: 'Daily Broadcast',
+    eraLabel: 'Christian Reflection & Discussion Series',
+    title: '"Divya Ashirvada" — 750 Episodes on Janata Kannada News Channel',
+    summary:
+      'Aired on Janata Kannada News Channel for 750 episodes, broadcast daily from 6:30 AM to 7:00 AM, offering early-morning Christian reflection, biblical discussion, and spiritual encouragement to households across Karnataka.',
+    impactFigure: '750 Episodes',
+    impactContext: 'Janata Kannada News Channel · Daily, 6:30 AM – 7:00 AM',
+    imageSrc: '',
+    imageAlt: 'Archival frame for Divya Ashirvada daily television broadcast on Janata Kannada News Channel',
+    figureCaption: 'Fig. 4 — "Divya Ashirvada" aired 750 episodes on Janata Kannada News Channel (Daily, 6:30–7:00 AM).',
+  },
+];
+
+export interface MediaArchivePillar {
+  id: 'stage' | 'television' | 'telefilm';
+  pillarLabel: string;
+  title: string;
+  metric: string;
+  venuesOrNetwork: string;
+  description: string;
+}
+
+export const MEDIA_ARCHIVE_PILLARS: MediaArchivePillar[] = [
+  {
+    id: 'stage',
+    pillarLabel: '01 · Stage Mega-Events',
+    title: 'Kalamandira Mysuru / Mandya & Bengaluru',
+    metric: '1996 Onward',
+    venuesOrNetwork: 'Auditorium Plays & Sound-and-Light',
+    description:
+      'Large-scale Gospel plays staged at the Kalamandira auditoriums in Mysuru and Mandya alongside landmark Sound-and-Light productions in Bengaluru.',
+  },
+  {
+    id: 'television',
+    pillarLabel: '02 · Television',
+    title: '"Rabbi" & "Divya Ashirvada"',
+    metric: '312 & 750 Eps',
+    venuesOrNetwork: 'Doordarshan (DD-1), Chandana & Janata Kannada',
+    description:
+      '"Rabbi" aired 312 episodes (~4 years, Sat–Sun 7:30–8:00 PM) on DD-1 & Chandana; "Divya Ashirvada" aired 750 daily episodes (6:30–7:00 AM) on Janata Kannada News Channel.',
+  },
+  {
+    id: 'telefilm',
+    pillarLabel: '03 · Tele-Film',
+    title: '"Eradu Savira Varshagala Hinde"',
+    metric: '165 Mins',
+    venuesOrNetwork: 'Full-Length Bible Tele-Film · 2008–2009',
+    description:
+      'A 165-minute feature-length biblical tele-film ("Two Thousand Years Ago") depicting the life and redemptive message of Lord Jesus Christ.',
+  },
+];
+
+export interface OfficeBearerMember {
+  id: string;
+  initials: string;
+  name: string;
+  role: string;
+  phone: string;
+  imageSrc: string;
+  imageAlt: string;
+  credentials?: string;
+  bio: string;
+  highlights?: string[];
+}
+
+export interface TrusteeMember {
+  id: string;
+  initials: string;
+  name: string;
+  role: string;
+  imageSrc: string;
+  imageAlt: string;
+}
+
+export const EXECUTIVE_OFFICE_BEARERS: OfficeBearerMember[] = [
+  {
+    id: 'president-edward-sham-prasad',
+    initials: 'ESP',
+    name: 'Mr. Edward Sham Prasad',
+    role: 'President',
+    phone: '+91 96111 28551',
+    imageSrc: '',
+    imageAlt: 'Portrait of Mr. Edward Sham Prasad, President',
+    credentials: 'M.A. in Drama and Arts · University of Mysore',
+    bio: 'Founder & visionary leader with an M.A. in Drama and Arts from the prestigious University of Mysore. Spearheaded mega stage productions including "Yeradu Savira Varshagala Hinde" (the story of Jesus Christ staged as a mega event) and 312 episodes of the acclaimed "Rabbi" Bible-based social drama serial.',
+    highlights: [
+      'M.A. in Drama and Arts, University of Mysore',
+      'Directed mega event "Yeradu Savira Varshagala Hinde" & 312 episodes of "Rabbi"',
+    ],
+  },
+  {
+    id: 'secretary-sunil-samuel',
+    initials: 'SS',
+    name: 'Rev. Dr. Sunil Samuel',
+    role: 'Secretary',
+    phone: '+91 87100 49094',
+    imageSrc: '',
+    imageAlt: 'Portrait of Rev. Dr. Sunil Samuel, Secretary',
+    credentials: 'Trust Administration & Pastoral Outreach',
+    bio: 'Stewards Trust correspondence, program scheduling with churches and educational institutions, statutory governance records, and ministry coordination across Karnataka.',
+  },
+  {
+    id: 'treasurer-manual-karunakara',
+    initials: 'MK',
+    name: 'Sri. Manual Karunakara',
+    role: 'Treasurer',
+    phone: '+91 97401 24240',
+    imageSrc: '',
+    imageAlt: 'Portrait of Sri. Manual Karunakara, Treasurer',
+    credentials: 'Financial Stewardship & Trust Accounts',
+    bio: 'Oversees charitable Trust financial governance, annual accounting compliance, production stewardship, and transparent stewardship of ministry resources.',
+  },
+];
+
+export const BOARD_OF_TRUSTEES: TrusteeMember[] = [
+  {
+    id: 'trustee-augustin-jai-kumar',
+    initials: 'AJ',
+    name: 'Ps. Augustin Jai Kumar',
+    role: 'Trustee',
+    imageSrc: '',
+    imageAlt: 'Portrait of Ps. Augustin Jai Kumar, Trustee',
+  },
+  {
+    id: 'trustee-vinodh-kalpal',
+    initials: 'VK',
+    name: 'Ps. Vinodh Kalpal',
+    role: 'Trustee',
+    imageSrc: '',
+    imageAlt: 'Portrait of Ps. Vinodh Kalpal, Trustee',
+  },
+  {
+    id: 'trustee-cynthia-stephen',
+    initials: 'CS',
+    name: 'Mrs. Cynthia Stephen',
+    role: 'Trustee',
+    imageSrc: '',
+    imageAlt: 'Portrait of Mrs. Cynthia Stephen, Trustee',
+  },
+  {
+    id: 'trustee-vijay-kalpal',
+    initials: 'VK',
+    name: 'Mr. Vijay Kalpal',
+    role: 'Trustee',
+    imageSrc: '',
+    imageAlt: 'Portrait of Mr. Vijay Kalpal, Trustee',
+  },
+];
+
+export interface OutreachMissionCard {
+  id: string;
+  editorialIndex: string;
+  reference: string;
+  title: string;
+  description: string;
+}
+
+export const VISION_BANNER = {
+  heading: 'Our Vision',
+  quote: 'To proclaim the holistic Gospel through Drama, Cultural Programs, and Counselling.',
+  registrationNote:
+    'Registered as "Mytri Creations Cultural, Religious and Counselling Trust".',
+};
+
+export const SIGNATURE_MEGA_EVENT = {
+  eyebrow: 'Upcoming Signature Multi-Media Production',
+  title: 'Vijayavantharu (Victorious Ones)',
+  subtitle: 'Live Multi-Media Kannada Production · Sound, Light & Large-Screen Visuals',
+  description:
+    'Presented entirely in Kannada for churches and Christian institutions across Karnataka, Vijayavantharu (Victorious Ones) combines live and recorded voice and music with large-screen stage visuals to proclaim the holistic Gospel. Currently in dialogue and voice-over recording alongside actor rehearsals, this production marks a renewed chapter—having prayerfully overcome health challenges during the COVID period, the Trust is launching this new venture in faith.',
+  disciplines: [
+    'Presented entirely in Kannada for churches and Christian institutions across Karnataka',
+    'Combines live and recorded voice and music with large-screen stage visuals',
+    'Currently in dialogue / voice-over recording and actor rehearsals',
+    'Launched in prayerful faith after overcoming health challenges during the COVID period',
+  ],
+  imageSrc: '',
+  imageAlt: 'Vijayavantharu (Victorious Ones) multi-media stage production frame',
+  imageCaption: 'Upcoming Live Venture — Vijayavantharu (Victorious Ones)',
+};
+
+export const CORE_OUTREACH_CARDS: OutreachMissionCard[] = [
+  {
+    id: 'rural-urban-outreach',
+    editorialIndex: '01',
+    reference: 'Churches · Campuses · Communities',
+    title: 'Rural, Urban & Institutional Outreach',
+    description:
+      'Live performances in churches, educational institutions, and both rural and urban communities, teaching practical biblical living.',
+  },
+  {
+    id: 'preparing-for-eternity',
+    editorialIndex: '02',
+    reference: 'Hebrews 12:26',
+    title: 'Preparing for Eternity (Hebrews 12:26)',
+    description:
+      'Presenting the message of the Second Coming of Lord Jesus Christ through powerful dramatic portrayals of Heaven, Hell, and Judgement Day.',
+  },
+  {
+    id: 'real-life-testimonies',
+    editorialIndex: '03',
+    reference: 'Scripture & Living Witness',
+    title: 'Real-Life Believer Testimonies',
+    description:
+      'Carefully crafted scripts rooted in Scripture and real-life stories of believers, demonstrating that our attitudes and choices carry eternal consequences and serve as a living witness.',
+  },
+];
+
+export const PILLAR_FILTERS: Array<{ key: MinistryPillarKey; label: string }> = [
+  { key: 'all', label: 'All Pillars' },
+  { key: 'drama', label: 'Drama & Stage' },
+  { key: 'cultural', label: 'Cultural Programs' },
+  { key: 'television', label: 'Television Media' },
+  { key: 'counselling', label: 'Pastoral Counselling' },
+];
+
+export const MINISTRY_PROGRAMS: MinistryProgram[] = [
+  {
+    id: 'sacred-drama',
+    pillar: 'drama',
+    pillarLabel: 'Drama & Stage',
+    editorialIndex: '01',
+    title: 'Biblical & Contemporary Stage Dramas',
+    audience: 'Churches · Conventions · Civic Auditoriums',
+    description:
+      'Full-length theatrical productions and dramatic monologues addressing redemption, family reconciliation, moral integrity, and watchfulness for Christ’s Second Coming.',
+    highlights: [
+      'Original repertoire of Scripture-rooted stage plays',
+      'Touring ensemble available for parish anniversaries & conventions',
+      'Youth dramatic workshops cultivating reverent storytelling',
+    ],
+    imageSrc: '',
+    imageAlt: 'Archival frame for Biblical & Contemporary Stage Dramas',
+    figureCaption: 'Stage Repertoire · Touring & Parish Productions',
+  },
+  {
+    id: 'cultural-programs',
+    pillar: 'cultural',
+    pillarLabel: 'Cultural Programs',
+    editorialIndex: '02',
+    title: 'Cultural Harmony & Heritage Gatherings',
+    audience: 'Universities · Families · Local Communities',
+    description:
+      'Dignified cultural showcases integrating classical music, folk idioms, choral arrangements, and reflective spoken word to present the holistic Gospel with cultural sensitivity.',
+    highlights: [
+      'Seasonal Christmas, Passion Week & Thanksgiving cultural evenings',
+      'Campus value-education and youth purpose forums',
+      'Inter-generational music and literary heritage programs',
+      'Creating and sharing Reels, short dramas, and meaningful creative content on social media platforms',
+    ],
+    imageSrc: '',
+    imageAlt: 'Archival frame for Cultural Harmony & Heritage Gatherings',
+    figureCaption: 'Cultural Assemblies · Regional & Campus Outreach',
+  },
+  {
+    id: 'television-outreach',
+    pillar: 'television',
+    pillarLabel: 'Television Media',
+    editorialIndex: '03',
+    title: 'Television Broadcasts & Tele-Dramas',
+    audience: 'Households · Satellite & Digital Viewers',
+    description:
+      'High-integrity television programs, short narrative films, and doctrinal conversations designed to bring hope, moral clarity, and spiritual encouragement into everyday homes.',
+    highlights: [
+      'Weekly devotional and family-values television broadcasts',
+      'Scripted tele-dramas addressing contemporary spiritual struggles',
+      'Archival broadcast library for church study groups',
+    ],
+    imageSrc: '',
+    imageAlt: 'Archival frame for Television Broadcasts & Tele-Dramas',
+    figureCaption: 'Broadcast Wing · Studio & Narrative Tele-Films',
+  },
+  {
+    id: 'pastoral-counselling',
+    pillar: 'counselling',
+    pillarLabel: 'Pastoral Counselling',
+    editorialIndex: '04',
+    title: 'Confidential Christian & Family Counselling',
+    audience: 'Individuals · Couples · Youth · Bereaved Families',
+    description:
+      'Compassionate, confidential one-on-one and family care sessions integrating biblical wisdom with attentive listening to restore peace, purpose, and resilience.',
+    highlights: [
+      'Pre-marital preparation and marriage restoration sessions',
+      'Youth identity, anxiety, and vocational discernment guidance',
+      'In-person sanctuary study and scheduled telephone/video care',
+    ],
+    imageSrc: '',
+    imageAlt: 'Archival frame for Confidential Christian & Family Counselling',
+    figureCaption: 'Counselling Wing · Private & Confidential Care',
+  },
+];
+
+export type ContactRequestTypeKey =
+  | 'program'
+  | 'counselling'
+  | 'volunteer'
+  | 'partnership'
+  | 'general';
+
+export interface CounsellingFocusArea {
+  id: 'family' | 'youth' | 'recovery';
+  title: string;
+  subtitle: string;
+  description: string;
+}
+
+export const RELIGIOUS_AUDIO_LITERATURE = {
+  eyebrow: 'Religious Activities',
+  title: 'Kannada Christian Audio Literature',
+  description:
+    'Recording the literary works of renowned Christian writers in Kannada in audio format and sharing them via social media platforms for spiritual encouragement, inspiration, and blessings.',
+};
+
+export const COUNSELLING_SECTION_DATA = {
+  eyebrow: '04 · Counselling & Community Care',
+  heading: 'Counselling & Guidance for Peaceful Living',
+  subheading: 'Addressing modern-day challenges with Biblical wisdom and compassionate support.',
+  urgentNeedParagraph:
+    'In an era shaped by the growing influence and misuse of social and digital media, declining family values, rising mental stress, intense academic and workplace competition, and rapid globalization, individuals and households increasingly face silent emotional strain. Our Counselling Ministry offers a grounded, prayerful refuge where every concern is heard with empathy and addressed through timeless Biblical wisdom.',
+  counsellingCentreGoal:
+    'Looking ahead, our goal is to establish a dedicated Counselling Centre to support individuals and families facing emotional and psychological stress.',
+  confidentialityNote:
+    'All counselling appointments and personal disclosures are treated with strict pastoral confidentiality by our designated Trust counsellors.',
+  imageSrc: '',
+  imageAlt: 'Pastoral Care Room photograph placeholder',
+  imageCaption: 'Pastoral Care Room · Confidential Individual, Youth & Family Counselling',
+  focusAreas: [
+    {
+      id: 'family',
+      title: 'Family Restoration',
+      subtitle: 'Supporting households in reconciliation',
+      description:
+        'Supporting families facing conflict, communication breakdown, or relational strain with compassionate counsel that rebuilds trust, mutual honor, and peace at home.',
+    },
+    {
+      id: 'youth',
+      title: 'Youth Guidance',
+      subtitle: 'Direction amidst modern pressures',
+      description:
+        'Helping young people overcome fear of the future, emotional infatuation, digital comparison, and unethical peer pressures through clear Biblical identity and mentorship.',
+    },
+    {
+      id: 'recovery',
+      title: 'Recovery & Purpose',
+      subtitle: 'Freedom and renewed direction',
+      description:
+        'Guiding individuals away from substance abuse and destructive habits toward peaceful, meaningful living anchored in Bible teachings, accountability, and hope.',
+    },
+  ] as CounsellingFocusArea[],
+};
+
+export interface ContactRequestOption {
+  key: ContactRequestTypeKey;
+  label: string;
+  shortLabel: string;
+  description: string;
+  messagePlaceholder: string;
+}
+
+export const CONTACT_REQUEST_TYPES: ContactRequestOption[] = [
+  {
+    key: 'program',
+    label: 'Invite Us for a Sound & Light / Drama Program',
+    shortLabel: 'Program Invitation',
+    description:
+      'Invite our ensemble for "Vijayavantharu (Victorious Ones)", biblical stage dramas, or church and institutional outreach across Karnataka.',
+    messagePlaceholder:
+      'Share preferred dates, venue capacity, city, language preference, and program goals.',
+  },
+  {
+    key: 'counselling',
+    label: 'Request Personal or Family Counselling',
+    shortLabel: 'Counselling Request',
+    description:
+      'Arrange a confidential individual, youth, or family counselling conversation with our care team.',
+    messagePlaceholder:
+      'Share a brief overview of your situation and preferred days or times for a confidential session.',
+  },
+  {
+    key: 'volunteer',
+    label: 'Volunteer / Join Us',
+    shortLabel: 'Volunteer / Join Us',
+    description:
+      'Serve alongside us as a writer, actor/performer, voice artist/reader, or qualified counsellor.',
+    messagePlaceholder:
+      'Share your area of gifting (writing, acting, voice reading, or counselling), experience, and city.',
+  },
+  {
+    key: 'partnership',
+    label: 'Church Partnership',
+    shortLabel: 'Church Partnership',
+    description:
+      'Partner with Mytri Creations Trust as a local church to support drama outreach, media, and counselling.',
+    messagePlaceholder:
+      'Share your church name, pastor/leadership contact, and how your congregation would like to partner.',
+  },
+  {
+    key: 'general',
+    label: 'General Inquiry / Support the Trust',
+    shortLabel: 'General / Support',
+    description:
+      'Contact the Trust office regarding charitable stewardship, broadcast archives, or general questions.',
+    messagePlaceholder:
+      'Share how you would like to connect with or support Mytri Creations Cultural, Religious and Counselling Trust.',
+  },
+];
+
+export interface JoinMinistryRoleCard {
+  id: 'writers' | 'actors' | 'voice' | 'counsellors';
+  title: string;
+  description: string;
+  actionHint?: string;
+}
+
+export const CHURCH_PARTNERSHIP_JOIN_DATA = {
+  eyebrow: 'Church Partnership & Join Us',
+  heading: 'Partner With Our Ministry & Serve Together',
+  churchPartnershipNote:
+    'Mytri Creations cannot accomplish all these activities single-handedly. We sincerely look forward to the active participation, cooperation, and partnership of Christian churches in fulfilling this mission.',
+  supporterPartnershipNote:
+    'We also warmly invite believers and supporters to partner with us through earnest prayer, financial support, and spreading the word about this ministry across their church and community networks.',
+  inviteHeading: 'We Invite You to Join Us!',
+  highlightedQuote: 'Your talents can become instruments in God’s hands!',
+  roles: [
+    {
+      id: 'writers',
+      title: 'Writers',
+      description: 'Passionate about meaningful Christian literature',
+    },
+    {
+      id: 'actors',
+      title: 'Actors & Performers',
+      description: 'Interested in drama and stage presentations',
+    },
+    {
+      id: 'voice',
+      title: 'Voice Artists & Readers',
+      description:
+        'Recording important and rare Kannada Christian books as audiobooks. Fluent Kannada readers with broadcast-quality voices are invited to send a short Kannada reading audio sample via WhatsApp to +91 96111 28551.',
+      actionHint: 'WhatsApp audio sample: +91 96111 28551',
+    },
+    {
+      id: 'counsellors',
+      title: 'Qualified & Experienced Counsellors',
+      description: 'Willing to serve others',
+    },
+  ] as JoinMinistryRoleCard[],
+};
+
+export interface MinistryGallerySlot {
+  id: string;
+  slotNumber: string;
+  category: string;
+  title: string;
+  description: string;
+  aspectHint: string;
+  imageSrc: string;
+  imageAlt: string;
+}
+
+export const MINISTRY_GALLERY_DATA = {
+  eyebrow: 'Ministry in Pictures',
+  heading: 'Ministry in Pictures',
+  subheading:
+    'Archival frames reserved for stage productions, Trust leadership, and church & institutional outreach photographs.',
+};
+
+export const MINISTRY_GALLERY_SLOTS: MinistryGallerySlot[] = [
+  {
+    id: 'stage-drama-sound-light',
+    slotNumber: '01',
+    category: 'Theatrical Archive',
+    title: 'Stage Drama & Sound and Light Program',
+    description:
+      'Placeholder slot for stage productions, Kalamandira auditorium gatherings, and "VICTORIOUS – JAYASHALIGALU" Sound and Light photography.',
+    aspectHint: '4:3 Archival Landscape Frame',
+    imageSrc: '',
+    imageAlt: 'Stage Drama & Sound and Light Program photograph placeholder',
+  },
+  {
+    id: 'edward-sham-prasad-leadership',
+    slotNumber: '02',
+    category: 'Trust Leadership',
+    title: 'Mr. Edward Sham Prasad — Leadership',
+    description:
+      'Placeholder slot for photographs of Founder & Visionary Mr. Edward Sham Prasad guiding stage rehearsals, broadcasts, and Trust assemblies.',
+    aspectHint: '4:3 Archival Landscape Frame',
+    imageSrc: '',
+    imageAlt: 'Mr. Edward Sham Prasad — Leadership photograph placeholder',
+  },
+  {
+    id: 'churches-institutional-outreach',
+    slotNumber: '03',
+    category: 'Community & Parish Outreach',
+    title: 'Churches & Institutional Outreach',
+    description:
+      'Placeholder slot for live performances and pastoral counselling outreach across churches, educational institutions, rural parishes, and urban congregations.',
+    aspectHint: '4:3 Archival Landscape Frame',
+    imageSrc: '',
+    imageAlt: 'Churches & Institutional Outreach photograph placeholder',
+  },
+];
+
+export interface HomeQuickLinkCard {
+  route: 'legacy' | 'leadership' | 'vision-mission' | 'counselling' | 'contact';
+  title: string;
+  kicker: string;
+  summary: string;
+  actionLabel: string;
+}
+
+export const HOME_WELCOME_CONTENT = {
+  eyebrow: 'Welcome to the Trust',
+  heading: 'Nearly Three Decades of Christian Media, Arts & Pastoral Care',
+  welcomeSummary:
+    'Mytri Creations Cultural, Religious and Counselling Trust is a registered Christian charitable trust dedicated to proclaiming the holistic Gospel through stage drama, Sound and Light programs, television ministry, and compassionate counselling for families and youth.',
+  cards: [
+    {
+      route: 'legacy',
+      kicker: 'Since 1996',
+      title: 'Legacy & Archive',
+      summary:
+        'Explore our 30-year journey across Kalamandira stage plays, the "Rabbi" television serial, feature tele-film, and archival gallery.',
+      actionLabel: 'View Legacy',
+    },
+    {
+      route: 'leadership',
+      kicker: 'Governance',
+      title: 'Leadership',
+      summary:
+        'Meet Founder Mr. Edward Sham Prasad (M.A. in Drama and Arts) and our trustees stewarding faithful ministry governance.',
+      actionLabel: 'View Leadership',
+    },
+    {
+      route: 'vision-mission',
+      kicker: 'Outreach',
+      title: 'Vision & Mission',
+      summary:
+        'Read our Gospel vision, the upcoming "Vijayavantharu (Victorious Ones)" Kannada Sound and Light production, and our active ministry wings.',
+      actionLabel: 'Explore Vision & Mission',
+    },
+    {
+      route: 'counselling',
+      kicker: 'Pastoral Care',
+      title: 'Counselling',
+      summary:
+        'Confidential Biblical guidance for family restoration, youth pressures, and recovery toward purposeful, peaceful living.',
+      actionLabel: 'Explore Counselling',
+    },
+    {
+      route: 'contact',
+      kicker: 'Get in Touch',
+      title: 'Contact & Bookings',
+      summary:
+        'Invite our Sound and Light or Drama team, request confidential counselling, or view Trust registration and contact details.',
+      actionLabel: 'Contact Us',
+    },
+  ] as HomeQuickLinkCard[],
+};
+

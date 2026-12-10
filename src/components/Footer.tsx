@@ -1,0 +1,126 @@
+import { TRUST_REGISTRY } from '../data/trustContent';
+import { TrustLogoSlot } from './TrustLogoSlot';
+
+interface FooterProps {
+  onNavigateHref: (href: string) => void;
+}
+
+const QUICK_LINKS = [
+  { label: 'Home', href: '#home' },
+  { label: 'Legacy', href: '#legacy' },
+  { label: 'Media Archive', href: '#media-archive' },
+  { label: 'Ministry in Pictures', href: '#gallery' },
+  { label: 'Leadership', href: '#leadership' },
+  { label: 'Vision & Mission', href: '#vision-mission' },
+  { label: 'Counselling', href: '#counselling' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export function Footer({ onNavigateHref }: FooterProps) {
+  return (
+    <footer className="bg-[#0F2342] text-[#FAF9F6] border-t border-[#17325C]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#FAF9F6]/15">
+          {/* Trust Identity with Logo Slot */}
+          <div className="md:col-span-5 space-y-4">
+            <p className="text-xs font-semibold tracking-widest uppercase text-[#D8B142]">
+              {TRUST_REGISTRY.registrationLabel}
+            </p>
+            <div className="flex items-start gap-3.5">
+              <TrustLogoSlot
+                src={TRUST_REGISTRY.logoSrc}
+                alt="Trust Logo"
+                shape="square"
+                size="md"
+                tone="dark"
+              />
+              <div className="space-y-1">
+                <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#FAF9F6] leading-snug">
+                  {TRUST_REGISTRY.fullName}
+                </h2>
+                <p className="text-xs font-semibold tracking-widest uppercase text-[#D8B142]">
+                  {TRUST_REGISTRY.registeredShortTitle}
+                </p>
+              </div>
+            </div>
+            <p className="font-serif italic text-sm text-[#D8B142]">
+              {TRUST_REGISTRY.subtitle}
+            </p>
+            <p className="text-sm leading-relaxed text-[#FAF9F6]/85 max-w-md">
+              Proclaiming the holistic Gospel through Drama, Cultural Programs, Television, and
+              Counselling — preparing the Church and the world for purposeful living and the Second
+              Coming of Lord Jesus Christ.
+            </p>
+          </div>
+
+          {/* Quick Navigation */}
+          <div className="md:col-span-3 space-y-3">
+            <h3 className="font-serif text-base font-semibold text-[#D8B142]">Quick Navigation</h3>
+            <ul className="space-y-2 text-sm text-[#FAF9F6]/90">
+              {QUICK_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateHref(link.href);
+                    }}
+                    className="inline-block py-0.5 hover:text-[#D8B142] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Additional Trust Information Block */}
+          <div className="md:col-span-4 space-y-3">
+            <h3 className="font-serif text-base font-semibold text-[#D8B142]">
+              Trust Information
+            </h3>
+            <dl className="space-y-3 text-sm text-[#FAF9F6]/90">
+              <div className="pb-2 border-b border-[#FAF9F6]/10">
+                <dt className="text-xs text-[#FAF9F6]/75">Trust Registration No.</dt>
+                <dd className="tabular-nums mt-0.5">{TRUST_REGISTRY.registrationNumber}</dd>
+              </div>
+              <div className="pb-2 border-b border-[#FAF9F6]/10">
+                <dt className="text-xs text-[#FAF9F6]/75">Office Address</dt>
+                <dd className="mt-0.5 leading-relaxed">{TRUST_REGISTRY.officialAddress}</dd>
+              </div>
+              <div className="pb-2 border-b border-[#FAF9F6]/10">
+                <dt className="text-xs text-[#FAF9F6]/75">Official Email</dt>
+                <dd className="mt-0.5">
+                  <a
+                    href={`mailto:${TRUST_REGISTRY.email}`}
+                    className="hover:text-[#D8B142] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors"
+                  >
+                    {TRUST_REGISTRY.email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-[#FAF9F6]/75">Contact Number</dt>
+                <dd className="tabular-nums mt-0.5">
+                  <a
+                    href={`tel:${TRUST_REGISTRY.phone.replace(/\s+/g, '')}`}
+                    className="hover:text-[#D8B142] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors"
+                  >
+                    {TRUST_REGISTRY.phone}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#FAF9F6]/80">
+          <p>
+            © {new Date().getFullYear()} {TRUST_REGISTRY.fullName}. All rights reserved.
+          </p>
+          <p>Non-Profit Cultural, Religious &amp; Counselling Ministry</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

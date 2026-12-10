@@ -1,0 +1,312 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  MINISTRY_PROGRAMS,
+  LEGACY_INTRO,
+  LEGACY_MILESTONES,
+  MEDIA_ARCHIVE_PILLARS,
+  MINISTRY_GALLERY_SLOTS,
+  TRUST_REGISTRY,
+  HERO_MEDIA,
+  HOME_WELCOME_CONTENT,
+  EXECUTIVE_OFFICE_BEARERS,
+  BOARD_OF_TRUSTEES,
+  SIGNATURE_MEGA_EVENT,
+  RELIGIOUS_AUDIO_LITERATURE,
+  COUNSELLING_SECTION_DATA,
+  CHURCH_PARTNERSHIP_JOIN_DATA,
+  CONTACT_REQUEST_TYPES,
+} from '../data/trustContent';
+import {
+  filterProgramsByPillar,
+  getMilestoneById,
+  isValidEmail,
+  isValidPhone,
+  isValidContactInfo,
+  validateInquiryForm,
+  buildInquiryReference,
+  createSubmittedRecord,
+  resolveRouteFromHash,
+  type InquiryFormValues,
+} from './trustLogic';
+
+function makeValidProgramForm(): InquiryFormValues {
+  return {
+    requestType: 'program',
+    fullName: 'Pastor David Mathew',
+    contactInfo: 'david.mathew@graceparish.org',
+    organizationName: 'Grace Memorial Church',
+    message: 'We would like to invite the Sound & Light team for our annual gathering.',
+  };
+}
+
+function makeValidCounsellingForm(): InquiryFormValues {
+  return {
+    requestType: 'counselling',
+    fullName: 'Hannah Samuel',
+    contactInfo: '+91 98450 12345',
+    organizationName: '',
+    message: 'Requesting a confidential family counselling appointment for next week.',
+  };
+}
+
+function makeValidGeneralForm(): InquiryFormValues {
+  return {
+    requestType: 'general',
+    fullName: 'Samuel Thomas',
+    contactInfo: 'samuel.thomas@example.org',
+    organizationName: '',
+    message: 'I would like to inquire about supporting the Trust media outreach.',
+  };
+}
+
+test('filterProgramsByPillar returns all items for all and filters accurately for specific pillars', () => {
+  assert.equal(filterProgramsByPillar(MINISTRY_PROGRAMS, 'all').length, 4);
+  const dramaOnly = filterProgramsByPillar(MINISTRY_PROGRAMS, 'drama');
+  assert.equal(dramaOnly.length, 1);
+  assert.equal(dramaOnly[0].pillar, 'drama');
+  const tvOnly = filterProgramsByPillar(MINISTRY_PROGRAMS, 'television');
+  assert.equal(tvOnly.length, 1);
+  assert.equal(tvOnly[0].pillar, 'television');
+});
+
+test('getMilestoneById resolves matching milestone and falls back safely to first', () => {
+  const rabbiEra = getMilestoneById(LEGACY_MILESTONES, 'rabbi-television');
+  assert.equal(rabbiEra.year, 'Television Ministry');
+  const fallback = getMilestoneById(LEGACY_MILESTONES, 'non-existent-id');
+  assert.equal(fallback.id, LEGACY_MILESTONES[0].id);
+});
+
+test('email, phone, and combined Phone/Email validators handle realistic values', () => {
+  assert.equal(isValidEmail('mytricreations@gmail.com'), true);
+  assert.equal(isValidEmail('invalid-email'), false);
+  assert.equal(isValidEmail('user@domain'), false);
+
+  assert.equal(isValidPhone('+91 96111 28551'), true);
+  assert.equal(isValidPhone('+91 87100 49094'), true);
+  assert.equal(isValidPhone('+91 97401 24240'), true);
+  assert.equal(isValidPhone('12345'), false);
+  assert.equal(isValidPhone('abc-def-ghij'), false);
+
+  assert.equal(isValidContactInfo('mytricreations@gmail.com'), true);
+  assert.equal(isValidContactInfo('+91 96111 28551'), true);
+  assert.equal(isValidContactInfo('not-valid'), false);
+});
+
+test('validateInquiryForm passes valid program, counselling, and general requests (optional org omitted)', () => {
+  assert.deepEqual(validateInquiryForm(makeValidProgramForm()), {});
+  assert.deepEqual(validateInquiryForm(makeValidCounsellingForm()), {});
+  assert.deepEqual(validateInquiryForm(makeValidGeneralForm()), {});
+});
+
+test('validateInquiryForm catches missing or invalid fullName, contactInfo, and message', () => {
+  const invalid: InquiryFormValues = {
+    requestType: 'counselling',
+    fullName: 'A',
+    contactInfo: '123',
+    organizationName: '',
+    message: 'Too short',
+  };
+  const errors = validateInquiryForm(invalid);
+  assert.ok(errors.fullName);
+  assert.ok(errors.contactInfo);
+  assert.ok(errors.message);
+});
+
+test('buildInquiryReference and createSubmittedRecord format distinct reference IDs for all 5 types', () => {
+  assert.equal(buildInquiryReference('program', 12), 'MCT-PRG-0012');
+  assert.equal(buildInquiryReference('counselling', 7), 'MCT-CNS-0007');
+  assert.equal(buildInquiryReference('volunteer', 5), 'MCT-VOL-0005');
+  assert.equal(buildInquiryReference('partnership', 9), 'MCT-PRT-0009');
+  assert.equal(buildInquiryReference('general', 4), 'MCT-GEN-0004');
+
+  const record = createSubmittedRecord(
+    makeValidProgramForm(),
+    3,
+    'Nov 23, 2026'
+  );
+  assert.equal(record.referenceId, 'MCT-PRG-0003');
+  assert.equal(record.fullName, 'Pastor David Mathew');
+  assert.match(record.subjectSummary, /Sound & Light \/ Drama Program/);
+  assert.match(record.subjectSummary, /Grace Memorial Church/);
+});
+
+test('MEDIA_ARCHIVE_PILLARS exposes Stage Mega-Events, Television, and Tele-Film pillars', () => {
+  assert.equal(MEDIA_ARCHIVE_PILLARS.length, 3);
+  const metrics = MEDIA_ARCHIVE_PILLARS.map((item) => item.metric);
+  assert.ok(metrics.includes('1996 Onward'));
+  assert.ok(metrics.includes('312 & 750 Eps'));
+  assert.ok(metrics.includes('165 Mins'));
+});
+
+test('MINISTRY_GALLERY_SLOTS provides the 3 required photo placeholder frames', () => {
+  assert.equal(MINISTRY_GALLERY_SLOTS.length, 3);
+  const titles = MINISTRY_GALLERY_SLOTS.map((slot) => slot.title);
+  assert.deepEqual(titles, [
+    'Stage Drama & Sound and Light Program',
+    'Mr. Edward Sham Prasad — Leadership',
+    'Churches & Institutional Outreach',
+  ]);
+  for (const slot of MINISTRY_GALLERY_SLOTS) {
+    assert.ok(slot.imageAlt.length > 0);
+    assert.ok(slot.description.length > 0);
+  }
+});
+
+test('TRUST_REGISTRY matches official letterhead branding, scripture motto, and Mysore contact info', () => {
+  assert.equal(
+    TRUST_REGISTRY.fullName,
+    'Mytri Creations Cultural, Religious and Counselling Trust'
+  );
+  assert.equal(
+    TRUST_REGISTRY.subtitle,
+    'Producers of RABBI, a long-running Christian Kannada Teleserial'
+  );
+  assert.equal(TRUST_REGISTRY.scriptureMotto.verse, 'Behold, I am coming soon.');
+  assert.equal(TRUST_REGISTRY.scriptureMotto.reference, 'Revelation 22:12');
+  assert.equal(
+    TRUST_REGISTRY.officialAddress,
+    '#E 150, 2nd Stage, KHB, Kuvempu Nagar, Mysore, Karnataka 570023'
+  );
+  assert.equal(TRUST_REGISTRY.phone, '+91 96111 28551');
+  assert.equal(TRUST_REGISTRY.email, 'mytricreations@gmail.com');
+});
+
+test('EXECUTIVE_OFFICE_BEARERS and BOARD_OF_TRUSTEES list all 7 members with roles and photo slots', () => {
+  assert.equal(EXECUTIVE_OFFICE_BEARERS.length, 3);
+  assert.deepEqual(
+    EXECUTIVE_OFFICE_BEARERS.map((m) => ({ name: m.name, role: m.role, phone: m.phone })),
+    [
+      { name: 'Mr. Edward Sham Prasad', role: 'President', phone: '+91 96111 28551' },
+      { name: 'Rev. Dr. Sunil Samuel', role: 'Secretary', phone: '+91 87100 49094' },
+      { name: 'Sri. Manual Karunakara', role: 'Treasurer', phone: '+91 97401 24240' },
+    ]
+  );
+  assert.match(EXECUTIVE_OFFICE_BEARERS[0].bio, /University of Mysore/);
+  assert.match(EXECUTIVE_OFFICE_BEARERS[0].bio, /Yeradu Savira Varshagala Hinde/);
+  assert.match(EXECUTIVE_OFFICE_BEARERS[0].bio, /312 episodes/);
+
+  assert.equal(BOARD_OF_TRUSTEES.length, 4);
+  assert.deepEqual(
+    BOARD_OF_TRUSTEES.map((t) => ({ name: t.name, role: t.role })),
+    [
+      { name: 'Ps. Augustin Jai Kumar', role: 'Trustee' },
+      { name: 'Ps. Vinodh Kalpal', role: 'Trustee' },
+      { name: 'Mrs. Cynthia Stephen', role: 'Trustee' },
+      { name: 'Mr. Vijay Kalpal', role: 'Trustee' },
+    ]
+  );
+});
+
+test('resolveRouteFromHash maps navigation hashes and archive/gallery anchors accurately', () => {
+  assert.deepEqual(resolveRouteFromHash(''), { page: 'home' });
+  assert.deepEqual(resolveRouteFromHash('#home'), { page: 'home' });
+  assert.deepEqual(resolveRouteFromHash('#legacy'), { page: 'legacy' });
+  assert.deepEqual(resolveRouteFromHash('#media-archive'), {
+    page: 'legacy',
+    anchorId: 'media-archive',
+  });
+  assert.deepEqual(resolveRouteFromHash('#gallery'), {
+    page: 'legacy',
+    anchorId: 'gallery',
+  });
+  assert.deepEqual(resolveRouteFromHash('#leadership'), { page: 'leadership' });
+  assert.deepEqual(resolveRouteFromHash('#vision-mission'), { page: 'vision-mission' });
+  assert.deepEqual(resolveRouteFromHash('#counselling'), { page: 'counselling' });
+  assert.deepEqual(resolveRouteFromHash('#contact'), { page: 'contact' });
+  assert.deepEqual(resolveRouteFromHash('#unknown'), { page: 'home' });
+});
+
+test('HOME_WELCOME_CONTENT links to all 5 dedicated sub-pages', () => {
+  assert.deepEqual(
+    HOME_WELCOME_CONTENT.cards.map((c) => c.route),
+    ['legacy', 'leadership', 'vision-mission', 'counselling', 'contact']
+  );
+});
+
+test('Additive Trust details (short title, Cultural Reels, Audio Literature, Counselling Centre, Church Partnership) are present', () => {
+  assert.equal(TRUST_REGISTRY.registeredShortTitle, 'MYTRI CREATIONS C R C TRUST (R)');
+
+  const cultural = MINISTRY_PROGRAMS.find((p) => p.pillar === 'cultural');
+  assert.ok(cultural);
+  assert.ok(cultural.highlights.some((h) => h.includes('Reels') && h.includes('short dramas')));
+
+  assert.match(RELIGIOUS_AUDIO_LITERATURE.title, /Kannada Christian Audio Literature/);
+  assert.match(RELIGIOUS_AUDIO_LITERATURE.description, /audio format/);
+
+  assert.match(COUNSELLING_SECTION_DATA.counsellingCentreGoal, /Counselling Centre/);
+
+  assert.equal(CHURCH_PARTNERSHIP_JOIN_DATA.roles.length, 4);
+  assert.deepEqual(
+    CHURCH_PARTNERSHIP_JOIN_DATA.roles.map((r) => r.title),
+    [
+      'Writers',
+      'Actors & Performers',
+      'Voice Artists & Readers',
+      'Qualified & Experienced Counsellors',
+    ]
+  );
+  assert.equal(
+    CHURCH_PARTNERSHIP_JOIN_DATA.highlightedQuote,
+    'Your talents can become instruments in God’s hands!'
+  );
+
+  assert.deepEqual(
+    CONTACT_REQUEST_TYPES.map((o) => o.label),
+    [
+      'Invite Us for a Sound & Light / Drama Program',
+      'Request Personal or Family Counselling',
+      'Volunteer / Join Us',
+      'Church Partnership',
+      'General Inquiry / Support the Trust',
+    ]
+  );
+  assert.deepEqual(resolveRouteFromHash('#partnership'), {
+    page: 'vision-mission',
+    anchorId: 'partnership',
+  });
+});
+
+test('Official write-up updates (Rabbi 312 eps, Divya Ashirvada 750 eps, St. Thomas 52 AD, Vijayavantharu, Kannada audiobooks, uploaded logo, zero stock photos)', () => {
+  assert.equal(TRUST_REGISTRY.logoSrc, '/assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg');
+
+  assert.match(LEGACY_INTRO.heritageNote, /St\. Thomas/);
+  assert.match(LEGACY_INTRO.heritageNote, /52 AD/);
+
+  assert.equal(LEGACY_MILESTONES.length, 4);
+  const rabbi = LEGACY_MILESTONES.find((m) => m.id === 'rabbi-television');
+  assert.ok(rabbi);
+  assert.match(rabbi.summary, /Doordarshan \(DD-1\)/);
+  assert.match(rabbi.summary, /Chandana/);
+  assert.match(rabbi.summary, /312 episodes/);
+  assert.match(rabbi.summary, /7:30 PM to 8:00 PM/);
+
+  const divya = LEGACY_MILESTONES.find((m) => m.id === 'divya-ashirvada-television');
+  assert.ok(divya);
+  assert.match(divya.summary, /Janata Kannada News Channel/);
+  assert.match(divya.summary, /750 episodes/);
+  assert.match(divya.summary, /6:30 AM to 7:00 AM/);
+
+  assert.equal(SIGNATURE_MEGA_EVENT.title, 'Vijayavantharu (Victorious Ones)');
+  assert.match(SIGNATURE_MEGA_EVENT.description, /Kannada/);
+  assert.match(SIGNATURE_MEGA_EVENT.description, /COVID period/);
+
+  assert.match(CHURCH_PARTNERSHIP_JOIN_DATA.supporterPartnershipNote, /prayer/i);
+  assert.match(CHURCH_PARTNERSHIP_JOIN_DATA.supporterPartnershipNote, /financial support/i);
+  const voiceRole = CHURCH_PARTNERSHIP_JOIN_DATA.roles.find((r) => r.id === 'voice');
+  assert.ok(voiceRole);
+  assert.match(voiceRole.description, /WhatsApp to \+91 96111 28551/);
+
+  assert.equal(HERO_MEDIA.imageSrc, '');
+  assert.equal(SIGNATURE_MEGA_EVENT.imageSrc, '');
+  assert.equal(COUNSELLING_SECTION_DATA.imageSrc, '');
+  for (const m of LEGACY_MILESTONES) {
+    assert.equal(m.imageSrc, '');
+  }
+  for (const p of MINISTRY_PROGRAMS) {
+    assert.equal(p.imageSrc, '');
+  }
+});
+
+
+
