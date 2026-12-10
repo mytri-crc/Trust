@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   MINISTRY_PROGRAMS,
   LEGACY_INTRO,
@@ -27,6 +29,7 @@ import {
   buildInquiryReference,
   createSubmittedRecord,
   resolveRouteFromHash,
+  resolveAssetPath,
   type InquiryFormValues,
 } from './trustLogic';
 
@@ -268,7 +271,7 @@ test('Additive Trust details (short title, Cultural Reels, Audio Literature, Cou
 });
 
 test('Official write-up updates (Rabbi 312 eps, Divya Ashirvada 750 eps, St. Thomas 52 AD, Vijayavantharu, Kannada audiobooks, uploaded logo, zero stock photos)', () => {
-  assert.equal(TRUST_REGISTRY.logoSrc, '/assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg');
+  assert.equal(TRUST_REGISTRY.logoSrc, 'assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg');
 
   assert.match(LEGACY_INTRO.heritageNote, /St\. Thomas/);
   assert.match(LEGACY_INTRO.heritageNote, /52 AD/);
@@ -306,6 +309,79 @@ test('Official write-up updates (Rabbi 312 eps, Divya Ashirvada 750 eps, St. Tho
   for (const p of MINISTRY_PROGRAMS) {
     assert.equal(p.imageSrc, '');
   }
+});
+
+test('resolveAssetPath resolves relative and root paths cleanly for root, relative ./, and /Trust/ GitHub Pages base URLs', () => {
+  assert.equal(resolveAssetPath('', '/Trust/'), '');
+  assert.equal(resolveAssetPath('   ', '/'), '');
+  assert.equal(
+    resolveAssetPath('data:image/svg+xml;utf8,abc', '/Trust/'),
+    'data:image/svg+xml;utf8,abc'
+  );
+  assert.equal(
+    resolveAssetPath('https://cdn.example.org/photo.jpg', '/Trust/'),
+    'https://cdn.example.org/photo.jpg'
+  );
+
+  assert.equal(
+    resolveAssetPath('assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg', '/'),
+    '/assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg'
+  );
+  assert.equal(
+    resolveAssetPath('assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg', './'),
+    './assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg'
+  );
+  assert.equal(
+    resolveAssetPath('assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg', '/Trust/'),
+    '/Trust/assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg'
+  );
+  assert.equal(
+    resolveAssetPath('/assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg', '/Trust/'),
+    '/Trust/assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg'
+  );
+  assert.equal(
+    resolveAssetPath('./assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg', '/Trust'),
+    '/Trust/assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg'
+  );
+  assert.equal(
+    resolveAssetPath('/Trust/assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg', '/Trust/'),
+    '/Trust/assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg'
+  );
+});
+
+test('All referenced logo, photo, and favicon paths exist as non-empty files inside public/', () => {
+  const projectRoot = process.cwd();
+  const publicDir = path.join(projectRoot, 'public');
+
+  const referencedPaths: string[] = [
+    TRUST_REGISTRY.logoSrc,
+    HERO_MEDIA.imageSrc,
+    SIGNATURE_MEGA_EVENT.imageSrc,
+    COUNSELLING_SECTION_DATA.imageSrc,
+    ...LEGACY_MILESTONES.map((m) => m.imageSrc),
+    ...MINISTRY_PROGRAMS.map((p) => p.imageSrc),
+    ...EXECUTIVE_OFFICE_BEARERS.map((m) => m.imageSrc),
+    ...BOARD_OF_TRUSTEES.map((t) => t.imageSrc),
+    ...MINISTRY_GALLERY_SLOTS.map((s) => s.imageSrc),
+  ].filter((src) => src.trim().length > 0);
+
+  assert.ok(referencedPaths.length >= 1, 'Expected at least TRUST_REGISTRY.logoSrc to be set');
+
+  for (const relPath of referencedPaths) {
+    assert.ok(!relPath.startsWith('/'), `Asset path should be relative, got: ${relPath}`);
+    const fullPath = path.join(publicDir, relPath.replace(/^\.\//, ''));
+    assert.equal(fs.existsSync(fullPath), true, `Missing public asset: ${relPath}`);
+    assert.ok(fs.statSync(fullPath).size > 0, `Empty public asset: ${relPath}`);
+  }
+
+  const indexHtml = fs.readFileSync(path.join(projectRoot, 'index.html'), 'utf8');
+  const iconMatch = indexHtml.match(/<link[^>]+rel="icon"[^>]+href="([^"]+)"/i);
+  assert.ok(iconMatch, 'Expected <link rel="icon"> in index.html');
+  const iconHref = iconMatch[1];
+  assert.ok(!iconHref.startsWith('/'), `Favicon href should be relative, got: ${iconHref}`);
+  const faviconPath = path.join(publicDir, iconHref.replace(/^\.\//, ''));
+  assert.equal(fs.existsSync(faviconPath), true, `Missing favicon in public/: ${iconHref}`);
+  assert.ok(fs.statSync(faviconPath).size > 0, `Empty favicon in public/: ${iconHref}`);
 });
 
 

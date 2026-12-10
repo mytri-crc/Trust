@@ -187,3 +187,24 @@ export function createSubmittedRecord(
     subjectSummary,
   };
 }
+
+export function resolveAssetPath(src: string | undefined, baseUrl: string = '/'): string {
+  const trimmed = src?.trim() ?? '';
+  if (!trimmed) {
+    return '';
+  }
+
+  // Leave full URLs, protocol-relative URLs, data URIs, and blob URIs untouched.
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(trimmed)) {
+    return trimmed;
+  }
+
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+
+  if (normalizedBase !== '/' && normalizedBase !== './' && trimmed.startsWith(normalizedBase)) {
+    return trimmed;
+  }
+
+  const cleanPath = trimmed.replace(/^(?:\.\/|\/)+/, '');
+  return `${normalizedBase}${cleanPath}`;
+}

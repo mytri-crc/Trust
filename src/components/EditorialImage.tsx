@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Camera } from 'lucide-react';
+import { resolveAssetPath } from '../utils/trustLogic';
 
 interface EditorialImageProps {
   src: string;
@@ -15,7 +16,10 @@ export function EditorialImage({
   fallbackTitle = 'Mytri Creations Trust Archive',
 }: EditorialImageProps) {
   const [hasError, setHasError] = useState(false);
-  const hasSrc = Boolean(src && src.trim().length > 0);
+  const baseUrl =
+    typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/';
+  const resolvedSrc = resolveAssetPath(src, baseUrl);
+  const hasSrc = resolvedSrc.length > 0;
 
   if (!hasSrc || hasError) {
     return (
@@ -39,7 +43,7 @@ export function EditorialImage({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}

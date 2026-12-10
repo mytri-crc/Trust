@@ -1,3 +1,5 @@
+import { resolveAssetPath } from '../utils/trustLogic';
+
 interface TrustLogoSlotProps {
   src?: string;
   alt?: string;
@@ -24,7 +26,10 @@ export function TrustLogoSlot({
   size = 'sm',
   tone = 'light',
 }: TrustLogoSlotProps) {
-  const hasUploadedLogo = Boolean(src && src.trim().length > 0);
+  const baseUrl =
+    typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/';
+  const resolvedSrc = resolveAssetPath(src, baseUrl);
+  const hasUploadedLogo = resolvedSrc.length > 0;
   const shapeClass = shape === 'circle' ? 'rounded-full' : 'rounded-md';
 
   if (hasUploadedLogo) {
@@ -40,7 +45,7 @@ export function TrustLogoSlot({
         className={`inline-flex items-center justify-center shrink-0 overflow-hidden border ${shapeClass} ${uploadedSizeClass} ${uploadedFrameClass}`}
       >
         <img
-          src={src}
+          src={resolvedSrc}
           alt={alt}
           className="h-full w-auto max-w-full object-contain"
         />
