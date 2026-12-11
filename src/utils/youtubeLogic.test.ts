@@ -12,7 +12,10 @@ import {
 import { OFFICIAL_YOUTUBE_CHANNEL, OFFICIAL_YOUTUBE_VIDEOS_RAW } from '../data/youtubeCatalog';
 
 test('OFFICIAL_YOUTUBE_VIDEOS_RAW holds the 11 verified unique official YouTube videos intact', () => {
-  assert.equal(OFFICIAL_YOUTUBE_CHANNEL.channelUrl, '');
+  assert.equal(
+    OFFICIAL_YOUTUBE_CHANNEL.channelUrl,
+    'https://www.youtube.com/@EdwardShamprasad'
+  );
   assert.equal(OFFICIAL_YOUTUBE_VIDEOS_RAW.length, 11);
   const verified = getVerifiedYouTubeVideos(OFFICIAL_YOUTUBE_VIDEOS_RAW);
   assert.equal(verified.length, 11);

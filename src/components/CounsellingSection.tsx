@@ -54,6 +54,23 @@ export function CounsellingSection({ onRequestCounselling }: CounsellingSectionP
               {COUNSELLING_SECTION_DATA.counsellingCentreGoal}
             </p>
 
+            <div className="bg-white border border-[#E6E0D3] border-l-4 border-l-[#C59B27] rounded-lg p-5 sm:p-6 shadow-[0_6px_20px_-10px_rgba(15,35,66,0.07)]">
+              <h3 className="font-serif text-base sm:text-lg font-semibold text-[#0F2342] mb-3">
+                Counselling Ministry Services
+              </h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-sm text-[#1F2937]">
+                {COUNSELLING_SECTION_DATA.servicesList.map((service) => (
+                  <li key={service} className="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="inline-block w-1.5 h-1.5 rounded-full bg-[#C59B27] mt-2 shrink-0"
+                    />
+                    <span>{service}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             <div className="bg-white border border-[#E6E0D3] rounded-lg p-5 sm:p-6 flex items-start gap-3.5 shadow-[0_6px_20px_-10px_rgba(15,35,66,0.07)]">
               <div className="w-10 h-10 rounded border border-[#E6E0D3] bg-[#F3F0E8] flex items-center justify-center shrink-0">
                 <Lock className="w-4 h-4 text-[#C59B27]" aria-hidden="true" />

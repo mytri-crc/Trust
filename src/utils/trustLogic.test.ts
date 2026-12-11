@@ -16,6 +16,7 @@ import {
   EXECUTIVE_OFFICE_BEARERS,
   BOARD_OF_TRUSTEES,
   OFFICIAL_OBJECTIVES,
+  AUTHORS_RESEARCHERS_INVITATION,
   SIGNATURE_MEGA_EVENT,
   RELIGIOUS_AUDIO_LITERATURE,
   COUNSELLING_SECTION_DATA,
@@ -184,7 +185,10 @@ test('TRUST_REGISTRY matches official letterhead branding, scripture motto, and 
     assert.ok(!/placeholder/i.test(channel.handle), `Unexpected placeholder text in ${channel.handle}`);
     assert.ok(channel.href.length > 0);
   }
-  assert.equal(TRUST_REGISTRY.socialChannels[0].href, '#videos');
+  assert.equal(
+    TRUST_REGISTRY.socialChannels[0].href,
+    'https://www.youtube.com/@EdwardShamprasad'
+  );
 });
 
 test('EXECUTIVE_OFFICE_BEARERS and BOARD_OF_TRUSTEES list all 7 members with roles and photo slots', () => {
@@ -261,7 +265,7 @@ test('Additive Trust details (short title, Cultural Reels, Audio Literature, Cou
 
   assert.match(RELIGIOUS_AUDIO_LITERATURE.title, /Kannada Christian Audio Literature/);
   assert.match(RELIGIOUS_AUDIO_LITERATURE.description, /5–10 minutes/);
-  assert.match(RELIGIOUS_AUDIO_LITERATURE.authorInvitation, /without any production cost/);
+  assert.match(RELIGIOUS_AUDIO_LITERATURE.authorInvitation, /without charging any production cost/);
 
   assert.match(COUNSELLING_SECTION_DATA.counsellingCentreGoal, /Counselling Centre/);
 
@@ -509,25 +513,60 @@ test('VERIFIED_UPLOADED_PHOTOS has unique, curated Trust photographs across supp
   assert.equal(dedupeCheck[0].objectPosition, 'top');
 });
 
-test('OFFICIAL_OBJECTIVES and MEDIA_CENTRE_SECTIONS present verified Cultural, Religious, Counselling objectives and 5 Media Centre divisions', () => {
+test('OFFICIAL_OBJECTIVES, AUTHORS_RESEARCHERS_INVITATION, COUNSELLING_SECTION_DATA, and MEDIA_CENTRE_SECTIONS meet verified Trust specifications', () => {
   assert.equal(OFFICIAL_OBJECTIVES.length, 3);
   assert.deepEqual(
     OFFICIAL_OBJECTIVES.map((item) => item.title),
-    ['Cultural Activities', 'Religious Activities', 'Counselling Services']
+    ['Religious Activities', 'Cultural Activities', 'Counselling Services']
   );
 
-  const culturalObj = OFFICIAL_OBJECTIVES[0];
-  assert.match(culturalObj.summary, /Sound & Light Shows/);
-  assert.match(culturalObj.summary, /Second Coming of Jesus Christ/);
+  const religiousObj = OFFICIAL_OBJECTIVES[0];
+  assert.match(religiousObj.leadStatement, /Kannada Christian literature/);
+  assert.ok(religiousObj.highlights.some((h) => /5–10 minutes/.test(h)));
+  assert.ok(
+    religiousObj.highlights.some((h) => /official website and the official Mytri Creations YouTube Channel/.test(h))
+  );
+  assert.ok(religiousObj.highlights.some((h) => /anytime and anywhere/.test(h)));
 
-  const religiousObj = OFFICIAL_OBJECTIVES[1];
-  assert.match(religiousObj.summary, /5–10 minutes per episode/);
-  assert.ok(religiousObj.highlights.some((h) => /without any production cost/i.test(h)));
+  assert.equal(AUTHORS_RESEARCHERS_INVITATION.title, 'Authors & Researchers Invitation');
+  assert.match(
+    AUTHORS_RESEARCHERS_INVITATION.invitationLead,
+    /Christian writers, researchers, publishers, and copyright holders/
+  );
+  assert.match(
+    AUTHORS_RESEARCHERS_INVITATION.noCostPledge,
+    /without charging any production cost/
+  );
+
+  const culturalObj = OFFICIAL_OBJECTIVES[1];
+  assert.match(culturalObj.leadStatement, /Second Coming of our Lord Jesus Christ/);
+  assert.deepEqual(culturalObj.highlights, [
+    'Sound & Light Shows',
+    'Stage Dramas',
+    'Music Programmes',
+    'Dance Performances',
+    'Creative Christian Productions',
+    'Multimedia Presentations',
+  ]);
+  assert.match(culturalObj.closingStatement, /strengthen Biblical faith/);
+  assert.match(culturalObj.closingStatement, /Second Coming of Jesus Christ/);
 
   const counsellingObj = OFFICIAL_OBJECTIVES[2];
-  assert.match(counsellingObj.summary, /Biblical counselling/);
-  assert.match(counsellingObj.summary, /family counselling/);
-  assert.doesNotMatch(counsellingObj.summary, /diagnos|medication|psychiatric|cure/i);
+  assert.deepEqual(counsellingObj.highlights, [
+    'Biblical Counselling',
+    'Family Counselling',
+    'Marriage Guidance',
+    'Youth Guidance',
+    'Emotional Encouragement',
+    'Spiritual Support',
+    'Personal Guidance based on Biblical principles',
+  ]);
+  assert.deepEqual(COUNSELLING_SECTION_DATA.servicesList, counsellingObj.highlights);
+  assert.match(counsellingObj.summary, /social, emotional, family, and spiritual challenges/);
+  assert.doesNotMatch(
+    `${counsellingObj.leadStatement} ${counsellingObj.summary}`,
+    /diagnos|medication|psychiatric|psychotherapy|clinical cure/i
+  );
 
   assert.equal(MEDIA_CENTRE_SECTIONS.length, 5);
   assert.deepEqual(

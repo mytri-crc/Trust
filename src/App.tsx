@@ -56,6 +56,9 @@ export default function App() {
       const resolved = resolveRouteFromHash(window.location.hash);
       setActivePage(resolved.page);
       setPendingAnchor(resolved.anchorId);
+      if (!resolved.anchorId) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     };
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);

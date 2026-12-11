@@ -11,12 +11,8 @@ export const YOUTUBE_ARCHIVE_META = {
 
 export const OFFICIAL_YOUTUBE_CHANNEL = {
   channelName: 'MYTRI CREATIONS C R C TRUST (R)',
-  /**
-   * Populate only after the Trust owner provides the official YouTube Channel link.
-   * When non-empty, the official YouTube Channel icon and "Visit Our YouTube Channel"
-   * button will appear in the Media Centre and Video Archive.
-   */
-  channelUrl: '',
+  channelHandle: '@EdwardShamprasad',
+  channelUrl: 'https://www.youtube.com/@EdwardShamprasad',
 };
 
 /**

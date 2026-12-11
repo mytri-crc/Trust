@@ -85,9 +85,9 @@ export const TRUST_REGISTRY: TrustRegistryDetails = {
     {
       id: 'youtube',
       platform: 'YouTube',
-      label: 'Official YouTube Broadcasts',
-      handle: 'Watch Verified Programmes in Video Archive',
-      href: '#videos',
+      label: 'Official YouTube Channel',
+      handle: 'Visit Our YouTube Channel (@EdwardShamprasad)',
+      href: 'https://www.youtube.com/@EdwardShamprasad',
     },
     {
       id: 'social',
@@ -249,7 +249,7 @@ export const MEDIA_CENTRE_SECTIONS: MediaCentreCategoryItem[] = [
       'Verified official YouTube broadcasts, serial clippings, and programme recordings of MYTRI CREATIONS C R C TRUST (R), playable directly inside our website.',
     details: [
       'Includes verified recordings from RABBI, Divya Ashirvada, Satya Veda, and church felicitation events',
-      'Official YouTube Channel link connection awaits the Trust owner’s official channel URL',
+      'Connected to our official YouTube channel: youtube.com/@EdwardShamprasad',
     ],
     actionLabel: 'Watch Official Videos',
     actionHref: '#videos',
@@ -427,51 +427,87 @@ export const VISION_BANNER = {
 };
 
 export interface OfficialObjectiveItem {
-  id: 'cultural-activities' | 'religious-activities' | 'counselling-services';
+  id: 'religious-activities' | 'cultural-activities' | 'counselling-services';
   indexNumber: string;
+  badge: string;
   title: string;
+  leadStatement: string;
   summary: string;
   highlights: string[];
+  closingStatement: string;
 }
 
 export const OFFICIAL_OBJECTIVES: OfficialObjectiveItem[] = [
   {
-    id: 'cultural-activities',
+    id: 'religious-activities',
     indexNumber: '01',
-    title: 'Cultural Activities',
+    badge: 'Highest Priority · Kannada Christian Audio Literature',
+    title: 'Religious Activities',
+    leadStatement:
+      'Mytri Creations is committed to preserving and sharing valuable Kannada Christian literature by producing high-quality audio programmes.',
     summary:
-      'Mytri Creations presents Sound & Light Shows, stage dramas, music, and other creative programmes to proclaim the message of the Second Coming of Jesus Christ and encourage Christian believers through Biblical teachings.',
+      'Through dedicated studio recording and editorial stewardship, enduring Kannada Christian writings are thoughtfully prepared so believers everywhere can listen to sound Biblical teaching in accessible audio form.',
     highlights: [
-      'Sound & Light Shows, stage dramas, music, and creative programmes',
-      'Proclaiming the message of the Second Coming of Jesus Christ',
-      'Encouraging Christian believers through Biblical teachings',
+      'Books written by Christian authors will be converted into professionally recorded audio programmes.',
+      'Each book will be released as short episodes (approximately 5–10 minutes).',
+      'Episodes will be published through the official website and the official Mytri Creations YouTube Channel.',
+      'This ministry is intended to help believers listen to valuable Christian literature anytime and anywhere.',
     ],
+    closingStatement:
+      'Preserving faithful Kannada Christian books as lasting audio resources for generations to hear and grow in the Word.',
   },
   {
-    id: 'religious-activities',
+    id: 'cultural-activities',
     indexNumber: '02',
-    title: 'Religious Activities',
+    badge: 'Proclaiming the Second Coming of Christ',
+    title: 'Cultural Activities',
+    leadStatement:
+      'MYTRI CREATIONS is committed to proclaiming the message of the Second Coming of our Lord Jesus Christ through creative Christian arts.',
     summary:
-      'Mytri Creations records the writings of Christian authors in Kannada as high-quality audio programmes, released as short episodes (5–10 minutes per episode) through the official website and the official YouTube channel.',
+      'With nearly three decades of theatrical and broadcast experience, the Trust unites reverence, scriptural fidelity, and artistic discipline across six distinct cultural formats:',
     highlights: [
-      'Short episodes (5–10 minutes per episode) on the official website & official YouTube channel',
-      'Christian writers, researchers, and copyright holders are invited to grant permission to convert their books into audio format',
-      'Provided without any production cost to authors or copyright holders so valuable Christian resources reach more people',
+      'Sound & Light Shows',
+      'Stage Dramas',
+      'Music Programmes',
+      'Dance Performances',
+      'Creative Christian Productions',
+      'Multimedia Presentations',
     ],
+    closingStatement:
+      'Every cultural programme is intended to strengthen Biblical faith, encourage Christian believers, and help audiences understand the teachings of the Bible concerning the Second Coming of Jesus Christ.',
   },
   {
     id: 'counselling-services',
     indexNumber: '03',
+    badge: 'Compassionate Biblical & Family Guidance',
     title: 'Counselling Services',
+    leadStatement:
+      'Mytri Creations seeks to establish a dedicated counselling ministry offering compassionate Christian guidance rooted in Scripture.',
     summary:
-      'The Trust desires to provide Biblical counselling, family counselling, emotional encouragement, and spiritual guidance for individuals, couples, youth, and families facing personal, social, and family challenges.',
+      'The ministry aims to support individuals and families facing social, emotional, family, and spiritual challenges through prayerful, confidential Christian guidance across seven core areas:',
     highlights: [
-      'Biblical counselling and spiritual guidance anchored in Scripture',
-      'Family counselling for couples, youth, and households',
-      'Emotional encouragement for personal, social, and family challenges',
+      'Biblical Counselling',
+      'Family Counselling',
+      'Marriage Guidance',
+      'Youth Guidance',
+      'Emotional Encouragement',
+      'Spiritual Support',
+      'Personal Guidance based on Biblical principles',
     ],
+    closingStatement:
+      'All sessions offer spiritual and Biblical encouragement in a confidential pastoral setting, without making medical or psychological treatment claims.',
   },
 ];
+
+export const AUTHORS_RESEARCHERS_INVITATION = {
+  eyebrow: 'Authors & Researchers Invitation',
+  title: 'Authors & Researchers Invitation',
+  invitationLead:
+    'We warmly invite Christian writers, researchers, publishers, and copyright holders to contact Mytri Creations and grant permission for their books to be converted into audio programmes.',
+  noCostPledge:
+    'Where permission is granted, Mytri Creations intends to produce these audio recordings without charging any production cost, so valuable Christian literature can reach a wider audience and become a lasting spiritual resource.',
+  ctaLabel: 'Contact for Audio Book Permission',
+};
 
 export const SIGNATURE_MEGA_EVENT = {
   eyebrow: 'Upcoming Signature Multi-Media Production',
@@ -620,45 +656,55 @@ export const RELIGIOUS_AUDIO_LITERATURE = {
   eyebrow: 'Religious Activities · Kannada Audio Programmes',
   title: 'Kannada Christian Audio Literature & Author Permissions',
   description:
-    'Mytri Creations records the writings of Christian authors in Kannada as high-quality audio programmes, prepared for release as short episodes (such as 5–10 minutes per episode) through the official website and the official YouTube channel.',
+    'Mytri Creations is committed to preserving and sharing valuable Kannada Christian literature by producing high-quality audio programmes released as short episodes (approximately 5–10 minutes) through the official website and the official Mytri Creations YouTube Channel, so believers can listen anytime and anywhere.',
   authorInvitation:
-    'Christian writers, researchers, and copyright holders are invited to contact Mytri Creations and grant permission to convert their books into audio format without any production cost to them, so that these valuable Christian resources can reach more people.',
+    'Christian writers, researchers, publishers, and copyright holders are warmly invited to contact Mytri Creations and grant permission to convert their books into audio programmes without charging any production cost, so valuable Christian literature can reach a wider audience and become a lasting spiritual resource.',
 };
 
 export const COUNSELLING_SECTION_DATA = {
   eyebrow: '04 · Counselling & Community Care',
   heading: 'Counselling & Guidance for Peaceful Living',
-  subheading: 'Biblical counselling, family counselling, emotional encouragement, and spiritual guidance.',
+  subheading:
+    'Biblical counselling, family counselling, marriage and youth guidance, emotional encouragement, and spiritual support.',
   urgentNeedParagraph:
-    'In an era shaped by the growing influence of social and digital media, shifting family pressures, academic and workplace stress, and rapid social change, many individuals and households face quiet relational and personal strain. The Trust desires to provide Biblical counselling, family counselling, emotional encouragement, and spiritual guidance for individuals, couples, youth, and families facing personal, social, and family challenges.',
+    'In an era shaped by rapid social change, academic and workplace pressures, and shifting family dynamics, many individuals and households face social, emotional, family, and spiritual challenges. Mytri Creations seeks to establish a counselling ministry that supports individuals, couples, youth, and families through compassionate Christian guidance.',
   counsellingCentreGoal:
-    'Looking ahead, our goal is to establish a dedicated Counselling Centre to offer prayerful emotional encouragement, family counselling, and Biblical guidance.',
+    'Our vision is to establish a dedicated Counselling Centre providing Biblical Counselling, Family Counselling, Marriage Guidance, Youth Guidance, Emotional Encouragement, Spiritual Support, and Personal Guidance based on Biblical principles.',
   confidentialityNote:
-    'All counselling appointments and personal disclosures are treated with strict pastoral confidentiality by our designated Trust counsellors, providing spiritual and biblical guidance rather than medical care.',
+    'All counselling conversations and personal disclosures are treated with strict pastoral confidentiality by our Trust counsellors, providing spiritual support and Biblical guidance without making medical or psychological treatment claims.',
+  servicesList: [
+    'Biblical Counselling',
+    'Family Counselling',
+    'Marriage Guidance',
+    'Youth Guidance',
+    'Emotional Encouragement',
+    'Spiritual Support',
+    'Personal Guidance based on Biblical principles',
+  ],
   imageSrc: '',
   imageAlt: 'Pastoral Care and Biblical Counselling Ministry — Mytri Creations Trust',
   imageCaption: 'Pastoral Care · Biblical & Family Counselling Services',
   focusAreas: [
     {
       id: 'family',
-      title: 'Family Restoration',
-      subtitle: 'Family counselling for couples & households',
+      title: 'Family & Marriage Guidance',
+      subtitle: 'Family counselling & marriage guidance in Scripture',
       description:
-        'Supporting couples and families facing conflict, communication breakdown, or relational strain with Biblical counselling that rebuilds trust, mutual honor, and peace at home.',
+        'Supporting couples and households facing communication breakdown or relational strain with Biblical Counselling, Family Counselling, and Marriage Guidance that nurture peace and mutual respect at home.',
     },
     {
       id: 'youth',
-      title: 'Youth Guidance',
-      subtitle: 'Spiritual direction amidst modern pressures',
+      title: 'Youth & Personal Guidance',
+      subtitle: 'Personal guidance based on Biblical principles',
       description:
-        'Helping young people navigate fear of the future, digital pressures, and peer challenges through Biblical mentorship, emotional encouragement, and clear spiritual identity.',
+        'Helping young people and individuals navigate life decisions, social pressures, and uncertainty through Youth Guidance and Personal Guidance based on Biblical principles.',
     },
     {
       id: 'recovery',
-      title: 'Spiritual Encouragement & Purpose',
-      subtitle: 'Renewed direction anchored in Scripture',
+      title: 'Emotional Encouragement & Spiritual Support',
+      subtitle: 'Compassionate Christian encouragement anchored in Scripture',
       description:
-        'Encouraging individuals facing personal struggles and destructive habits toward peaceful, purposeful living grounded in Bible teachings, prayerful accountability, and hope.',
+        'Offering attentive listening, prayerful Emotional Encouragement, and Spiritual Support for individuals and families walking through personal, social, or spiritual trials.',
     },
   ] as CounsellingFocusArea[],
 };
@@ -1150,11 +1196,11 @@ export const HOME_WELCOME_CONTENT = {
       id: 'vision-mission',
       route: 'vision-mission',
       href: '#vision-mission',
-      kicker: 'Outreach',
-      title: 'Vision & Mission',
+      kicker: 'Primary Focus · Trust Mandate',
+      title: 'Vision & Objectives',
       summary:
-        'Read our Gospel vision, the upcoming "Vijayavantharu (Victorious Ones)" Kannada Sound and Light production, and active ministry wings.',
-      actionLabel: 'Explore Vision & Mission',
+        'Explore our Vision and three core objectives: Kannada Christian Audio Literature (Religious Activities), Cultural Activities proclaiming Christ’s Second Coming, and Biblical Counselling Services.',
+      actionLabel: 'Explore Vision & Objectives',
     },
     {
       id: 'counselling',

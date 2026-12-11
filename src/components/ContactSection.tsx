@@ -239,6 +239,8 @@ export function ContactSection({
                           </span>
                           <a
                             href={channel.href}
+                            target={channel.href.startsWith('http') ? '_blank' : undefined}
+                            rel={channel.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                             className="text-xs sm:text-sm text-[#4B5563] hover:text-[#0F2342] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors"
                           >
                             {channel.handle}

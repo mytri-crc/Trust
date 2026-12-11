@@ -1,4 +1,6 @@
+import { Youtube } from 'lucide-react';
 import { TRUST_REGISTRY } from '../data/trustContent';
+import { OFFICIAL_YOUTUBE_CHANNEL } from '../data/youtubeCatalog';
 import { TrustLogoSlot } from './TrustLogoSlot';
 
 interface FooterProps {
@@ -109,7 +111,7 @@ export function Footer({ onNavigateHref }: FooterProps) {
                   </a>
                 </dd>
               </div>
-              <div>
+              <div className="pb-3 border-b border-[#FAF9F6]/10">
                 <dt className="text-xs text-[#FAF9F6]/70">Contact Number</dt>
                 <dd className="tabular-nums mt-0.5">
                   <a
@@ -120,6 +122,22 @@ export function Footer({ onNavigateHref }: FooterProps) {
                   </a>
                 </dd>
               </div>
+              {OFFICIAL_YOUTUBE_CHANNEL.channelUrl.trim().length > 0 && (
+                <div>
+                  <dt className="text-xs text-[#FAF9F6]/70">Official YouTube Channel</dt>
+                  <dd className="mt-1">
+                    <a
+                      href={OFFICIAL_YOUTUBE_CHANNEL.channelUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-[#FAF9F6] hover:text-[#D8B142] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors"
+                    >
+                      <Youtube className="w-4 h-4 text-[#D8B142] shrink-0" aria-hidden="true" />
+                      <span>Visit Our YouTube Channel</span>
+                    </a>
+                  </dd>
+                </div>
+              )}
             </dl>
           </div>
         </div>
