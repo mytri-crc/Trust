@@ -79,7 +79,7 @@ export const TRUST_REGISTRY: TrustRegistryDetails = {
   registrationNumber: '',
   officialAddress: '#E 150, 2nd Stage, KHB, Kuvempu Nagar, Mysore, Karnataka 570023',
   phone: '+91 9180149293',
-  email: 'mytricreations@gmail.com',
+  email: 'info@mytricrctrust.in',
   officeHours: 'Monday – Saturday · 9:30 AM to 6:00 PM IST',
   socialChannels: [
     {

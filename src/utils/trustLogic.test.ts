@@ -86,7 +86,7 @@ test('getMilestoneById resolves matching milestone and falls back safely to firs
 });
 
 test('email, phone, and combined Phone/Email validators handle realistic values', () => {
-  assert.equal(isValidEmail('mytricreations@gmail.com'), true);
+  assert.equal(isValidEmail('info@mytricrctrust.in'), true);
   assert.equal(isValidEmail('invalid-email'), false);
   assert.equal(isValidEmail('user@domain'), false);
 
@@ -97,7 +97,7 @@ test('email, phone, and combined Phone/Email validators handle realistic values'
   assert.equal(isValidPhone('12345'), false);
   assert.equal(isValidPhone('abc-def-ghij'), false);
 
-  assert.equal(isValidContactInfo('mytricreations@gmail.com'), true);
+  assert.equal(isValidContactInfo('info@mytricrctrust.in'), true);
   assert.equal(isValidContactInfo('+91 9180149293'), true);
   assert.equal(isValidContactInfo('+91 96111 28551'), true);
   assert.equal(isValidContactInfo('not-valid'), false);
@@ -179,7 +179,7 @@ test('TRUST_REGISTRY matches official letterhead branding, scripture motto, and 
     '#E 150, 2nd Stage, KHB, Kuvempu Nagar, Mysore, Karnataka 570023'
   );
   assert.equal(TRUST_REGISTRY.phone, '+91 9180149293');
-  assert.equal(TRUST_REGISTRY.email, 'mytricreations@gmail.com');
+  assert.equal(TRUST_REGISTRY.email, 'info@mytricrctrust.in');
   assert.equal(TRUST_REGISTRY.registrationNumber, '');
   for (const channel of TRUST_REGISTRY.socialChannels) {
     assert.ok(!/placeholder/i.test(channel.handle), `Unexpected placeholder text in ${channel.handle}`);
