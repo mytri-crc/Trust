@@ -1,6 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, Film, Play, Video } from 'lucide-react';
-import { OFFICIAL_YOUTUBE_VIDEOS_RAW, YOUTUBE_ARCHIVE_META } from '../data/youtubeCatalog';
+import { AlertCircle, ExternalLink, Film, Video, Youtube } from 'lucide-react';
+import {
+  OFFICIAL_YOUTUBE_CHANNEL,
+  OFFICIAL_YOUTUBE_VIDEOS_RAW,
+  YOUTUBE_ARCHIVE_META,
+} from '../data/youtubeCatalog';
 import {
   CORE_PROGRAMME_LABELS,
   CORE_PROGRAMME_ORDER,
@@ -17,27 +21,14 @@ interface YouTubeVideoCardProps {
 }
 
 function YouTubeVideoCard({ video }: YouTubeVideoCardProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [embedBlocked, setEmbedBlocked] = useState(!video.embeddable);
   const [thumbSrc, setThumbSrc] = useState(video.thumbnailUrl);
 
   return (
     <article className="bg-[#FAF9F6] border border-[#E6E0D3] rounded-lg overflow-hidden flex flex-col h-full shadow-[0_8px_26px_-12px_rgba(15,35,66,0.08)]">
       <div className="aspect-video w-full bg-[#09172d] relative overflow-hidden border-b border-[#E6E0D3] shrink-0">
-        {isPlaying ? (
-          <iframe
-            src={`${video.embedUrl}&autoplay=1`}
-            title={video.title}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="w-full h-full border-0"
-          />
-        ) : (
-          <button
-            type="button"
-            onClick={() => setIsPlaying(true)}
-            aria-label={`Play video: ${video.title}`}
-            className="group relative w-full h-full block text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
-          >
+        {embedBlocked ? (
+          <div className="relative w-full h-full flex flex-col items-center justify-center p-5 text-center text-[#FAF9F6]">
             <img
               src={thumbSrc}
               alt={video.title}
@@ -48,21 +39,36 @@ function YouTubeVideoCard({ video }: YouTubeVideoCardProps) {
                   setThumbSrc(video.fallbackThumbnailUrl);
                 }
               }}
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              className="absolute inset-0 w-full h-full object-cover opacity-25"
             />
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#09172d]/70 via-[#09172d]/20 to-transparent"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 flex items-center justify-center"
-            >
-              <span className="w-14 h-14 rounded-full bg-[#0F2342]/90 border-2 border-[#D8B142] text-[#FAF9F6] flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-105 group-hover:bg-[#17325C]">
-                <Play className="w-5 h-5 fill-[#D8B142] text-[#D8B142] ml-0.5" />
-              </span>
-            </span>
-          </button>
+            <div className="relative z-10 max-w-xs space-y-2.5">
+              <div className="w-10 h-10 rounded-full border border-[#D8B142]/60 bg-[#0F2342]/90 flex items-center justify-center mx-auto">
+                <AlertCircle className="w-5 h-5 text-[#D8B142]" aria-hidden="true" />
+              </div>
+              <p className="text-xs sm:text-sm font-medium leading-snug text-[#FAF9F6]">
+                Embedded playback is restricted by YouTube for this video.
+              </p>
+              <a
+                href={video.originalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#0F2342] bg-[#C59B27] hover:bg-[#D8B142] rounded transition-colors"
+              >
+                <span>Watch on YouTube</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        ) : (
+          <iframe
+            src={video.embedUrl}
+            title={video.title}
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            onError={() => setEmbedBlocked(true)}
+            className="w-full h-full border-0"
+          />
         )}
       </div>
 
@@ -77,13 +83,9 @@ function YouTubeVideoCard({ video }: YouTubeVideoCardProps) {
         </div>
 
         <div className="pt-3 border-t border-[#E6E0D3] flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => setIsPlaying((prev) => !prev)}
-            className="text-xs font-semibold text-[#0F2342] hover:text-[#856108] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
-          >
-            {isPlaying ? 'Show Thumbnail Preview' : 'Play Video'}
-          </button>
+          <span className="text-xs font-medium text-[#4B5563]">
+            {embedBlocked ? 'External playback link' : 'Click player above to play'}
+          </span>
 
           <a
             href={video.originalUrl}
@@ -143,15 +145,28 @@ export function YouTubeProgramArchiveSection() {
               </p>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#4B5563] border-t lg:border-t-0 pt-3 lg:pt-0 border-[#E6E0D3] shrink-0">
-              <span>
-                {verifiedVideos.length > 0
-                  ? `${verifiedVideos.length} Verified Video${verifiedVideos.length === 1 ? '' : 's'}`
-                  : 'Verified YouTube Archive'}
-              </span>
-              <span aria-hidden="true" className="mx-2">·</span>
-              <span>16:9 Responsive Player</span>
-            </p>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t lg:border-t-0 pt-3 lg:pt-0 border-[#E6E0D3] shrink-0">
+              {OFFICIAL_YOUTUBE_CHANNEL.channelUrl.trim().length > 0 && (
+                <a
+                  href={OFFICIAL_YOUTUBE_CHANNEL.channelUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-[#FAF9F6] bg-[#0F2342] hover:bg-[#17325C] rounded transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
+                >
+                  <Youtube className="w-4 h-4 text-[#D8B142]" aria-hidden="true" />
+                  <span>Visit Our YouTube Channel</span>
+                </a>
+              )}
+              <p className="text-xs sm:text-sm text-[#4B5563]">
+                <span>
+                  {verifiedVideos.length > 0
+                    ? `${verifiedVideos.length} Verified Video${verifiedVideos.length === 1 ? '' : 's'}`
+                    : 'Verified YouTube Archive'}
+                </span>
+                <span aria-hidden="true" className="mx-2">·</span>
+                <span>16:9 Responsive Player</span>
+              </p>
+            </div>
           </div>
         </Reveal>
 

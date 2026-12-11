@@ -1,18 +1,31 @@
 import { useState } from 'react';
-import { ArrowUpRight, Headphones } from 'lucide-react';
+import { ArrowUpRight, Headphones, HeartHandshake, Theater } from 'lucide-react';
 import {
   CORE_OUTREACH_CARDS,
   MINISTRY_PROGRAMS,
+  OFFICIAL_OBJECTIVES,
   PILLAR_FILTERS,
   RELIGIOUS_AUDIO_LITERATURE,
   SIGNATURE_MEGA_EVENT,
   TRUST_REGISTRY,
   VISION_BANNER,
   type MinistryPillarKey,
+  type OfficialObjectiveItem,
 } from '../data/trustContent';
 import { filterProgramsByPillar, type InquiryMode } from '../utils/trustLogic';
 import { EditorialImage } from './EditorialImage';
 import { Reveal } from './Reveal';
+
+function renderObjectiveIcon(id: OfficialObjectiveItem['id']) {
+  switch (id) {
+    case 'cultural-activities':
+      return <Theater className="w-5 h-5 text-[#0F2342]" aria-hidden="true" />;
+    case 'religious-activities':
+      return <Headphones className="w-5 h-5 text-[#0F2342]" aria-hidden="true" />;
+    case 'counselling-services':
+      return <HeartHandshake className="w-5 h-5 text-[#0F2342]" aria-hidden="true" />;
+  }
+}
 
 interface VisionMissionSectionProps {
   onSelectProgramInquiry: (mode: InquiryMode, prefillSubject?: string) => void;
@@ -64,6 +77,64 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
             </div>
           </div>
         </div>
+        </Reveal>
+
+        {/* Official Trust Objectives (Cultural, Religious & Counselling) */}
+        <Reveal delay={0.06}>
+          <div className="mb-14">
+            <div className="mb-7">
+              <p className="text-xs font-semibold tracking-widest uppercase text-[#856108] mb-1.5">
+                Official Trust Mandate
+              </p>
+              <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F2342]">
+                Our Three Official Objectives
+              </h3>
+              <p className="text-sm sm:text-base text-[#4B5563] mt-1">
+                Foundational activities guiding MYTRI CREATIONS C R C TRUST (R) across stage arts,
+                Kannada Christian audio programmes, and Biblical counselling.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+              {OFFICIAL_OBJECTIVES.map((objective) => (
+                <article
+                  key={objective.id}
+                  className="bg-white border border-[#E6E0D3] rounded-lg p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-[0_8px_24px_-12px_rgba(15,35,66,0.08)]"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="w-11 h-11 rounded border border-[#E6E0D3] bg-[#F3F0E8] flex items-center justify-center shrink-0">
+                        {renderObjectiveIcon(objective.id)}
+                      </span>
+                      <span className="text-xs font-semibold tracking-widest uppercase text-[#856108] tabular-nums">
+                        Objective {objective.indexNumber}
+                      </span>
+                    </div>
+
+                    <h4 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F2342]">
+                      {objective.title}
+                    </h4>
+
+                    <p className="text-sm sm:text-base leading-relaxed text-[#1F2937]">
+                      {objective.summary}
+                    </p>
+                  </div>
+
+                  <ul className="pt-4 border-t border-[#E6E0D3] space-y-2 text-xs sm:text-sm text-[#4B5563]">
+                    {objective.highlights.map((point) => (
+                      <li key={point} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="inline-block w-1.5 h-1.5 rounded-full bg-[#C59B27] mt-2 shrink-0"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
         </Reveal>
 
         {/* 2. Signature Mega Event Spotlight */}
@@ -284,7 +355,7 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
               <div className="w-11 h-11 rounded border border-[#E6E0D3] bg-[#FAF9F6] flex items-center justify-center shrink-0 mt-0.5">
                 <Headphones className="w-5 h-5 text-[#0F2342]" aria-hidden="true" />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <p className="text-xs font-semibold tracking-widest uppercase text-[#856108]">
                   {RELIGIOUS_AUDIO_LITERATURE.eyebrow}
                 </p>
@@ -294,6 +365,9 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
                 <p className="text-sm sm:text-base leading-relaxed text-[#1F2937]">
                   {RELIGIOUS_AUDIO_LITERATURE.description}
                 </p>
+                <p className="text-sm leading-relaxed text-[#0F2342] font-medium border-l-2 border-[#C59B27] pl-3.5">
+                  {RELIGIOUS_AUDIO_LITERATURE.authorInvitation}
+                </p>
               </div>
             </div>
 
@@ -302,12 +376,12 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
               onClick={() =>
                 onSelectProgramInquiry(
                   'general',
-                  'Religious Activities — Kannada Christian Audio Literature'
+                  'Religious Activities — Kannada Audio Book Permission / Literature'
                 )
               }
               className="inline-flex items-center gap-1.5 self-start md:self-center px-4 py-2.5 text-sm font-semibold text-[#FAF9F6] bg-[#0F2342] hover:bg-[#17325C] rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
             >
-              <span>Inquire About Audio Literature</span>
+              <span>Contact for Audio Book Permission</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </article>

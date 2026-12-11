@@ -44,6 +44,9 @@ export function MinistryGallerySection() {
       return;
     }
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setLightboxIndex(null);
@@ -61,7 +64,10 @@ export function MinistryGallerySection() {
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [lightboxIndex, visibleItems.length]);
 
   const handleSelectCategory = (category: string) => {

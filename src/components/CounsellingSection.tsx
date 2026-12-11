@@ -46,7 +46,7 @@ export function CounsellingSection({ onRequestCounselling }: CounsellingSectionP
         <Reveal delay={0.06}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-14">
           <div className="lg:col-span-7 space-y-6">
-            <p className="text-base sm:text-lg leading-relaxed text-[#1F2937] editorial-dropcap">
+            <p className="text-base sm:text-lg leading-relaxed text-[#1F2937]">
               {COUNSELLING_SECTION_DATA.urgentNeedParagraph}
             </p>
 

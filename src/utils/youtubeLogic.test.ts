@@ -9,15 +9,18 @@ import {
   getYouTubeThumbnailUrl,
   type OfficialYouTubeVideoInput,
 } from './youtubeLogic';
-import { OFFICIAL_YOUTUBE_VIDEOS_RAW } from '../data/youtubeCatalog';
+import { OFFICIAL_YOUTUBE_CHANNEL, OFFICIAL_YOUTUBE_VIDEOS_RAW } from '../data/youtubeCatalog';
 
 test('OFFICIAL_YOUTUBE_VIDEOS_RAW holds the 11 verified unique official YouTube videos intact', () => {
+  assert.equal(OFFICIAL_YOUTUBE_CHANNEL.channelUrl, '');
   assert.equal(OFFICIAL_YOUTUBE_VIDEOS_RAW.length, 11);
   const verified = getVerifiedYouTubeVideos(OFFICIAL_YOUTUBE_VIDEOS_RAW);
   assert.equal(verified.length, 11);
 
   for (const item of verified) {
-    assert.ok(item.originalUrl.startsWith('https://youtu.be/'));
+    assert.ok(item.originalUrl.startsWith('https://www.youtube.com/watch?v='));
+    assert.equal(item.embedUrl, `https://www.youtube.com/embed/${item.videoId}`);
+    assert.equal(item.embeddable, true);
     assert.ok(item.title.length > 0);
   }
   assert.equal(filterVerifiedVideos(verified, 'rabbi').length, 3);
@@ -56,7 +59,7 @@ test('extractYouTubeVideoId parses standard, short, embed, live, and shorts URLs
   assert.equal(extractYouTubeVideoId('https://www.youtube.com/watch?v=short'), null);
 });
 
-test('getYouTubeThumbnailUrl and getYouTubeEmbedUrl generate safe thumbnail and nocookie embed URLs', () => {
+test('getYouTubeThumbnailUrl and getYouTubeEmbedUrl generate safe thumbnail and standard YouTube embed URLs', () => {
   assert.equal(
     getYouTubeThumbnailUrl('AbCdEf12345', 'hq'),
     'https://i.ytimg.com/vi/AbCdEf12345/hqdefault.jpg'
@@ -67,7 +70,7 @@ test('getYouTubeThumbnailUrl and getYouTubeEmbedUrl generate safe thumbnail and 
   );
   assert.equal(
     getYouTubeEmbedUrl('AbCdEf12345'),
-    'https://www.youtube-nocookie.com/embed/AbCdEf12345?rel=0'
+    'https://www.youtube.com/embed/AbCdEf12345'
   );
 });
 
@@ -114,6 +117,7 @@ test('getVerifiedYouTubeVideos accepts only verified videos with titles, removes
       programme: 'eradu-savira-varshagala-hinde',
       originalUrl: 'https://youtu.be/MnOpQr54321?si=keepme',
       verified: true,
+      embeddable: false,
     },
   ];
 
@@ -122,6 +126,7 @@ test('getVerifiedYouTubeVideos accepts only verified videos with titles, removes
 
   assert.equal(verified[0].id, 'v1');
   assert.equal(verified[0].videoId, 'AbCdEf12345');
+  assert.equal(verified[0].embeddable, true);
   assert.equal(
     verified[0].originalUrl,
     'https://www.youtube.com/watch?v=AbCdEf12345&t=15s'
@@ -131,6 +136,7 @@ test('getVerifiedYouTubeVideos accepts only verified videos with titles, removes
   assert.equal(verified[1].id, 'v5-telefilm');
   assert.equal(verified[1].originalUrl, 'https://youtu.be/MnOpQr54321?si=keepme');
   assert.equal(verified[1].programmeLabel, 'Eradu Savira Varshagala Hinde');
+  assert.equal(verified[1].embeddable, false);
 });
 
 test('getAvailableProgrammeFilters returns only populated categories when verified videos exist, and all core tabs when empty', () => {

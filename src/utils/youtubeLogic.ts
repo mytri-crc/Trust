@@ -14,6 +14,7 @@ export interface OfficialYouTubeVideoInput {
   programme: TrustVideoProgramme;
   originalUrl: string;
   verified: boolean;
+  embeddable?: boolean;
   customProgrammeLabel?: string;
 }
 
@@ -27,6 +28,7 @@ export interface VerifiedYouTubeVideo {
   embedUrl: string;
   thumbnailUrl: string;
   fallbackThumbnailUrl: string;
+  embeddable: boolean;
 }
 
 export interface ProgrammeFilterTab {
@@ -110,7 +112,7 @@ export function getYouTubeThumbnailUrl(
 }
 
 export function getYouTubeEmbedUrl(videoId: string): string {
-  return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+  return `https://www.youtube.com/embed/${videoId}`;
 }
 
 export function resolveProgrammeLabel(
@@ -174,6 +176,7 @@ export function getVerifiedYouTubeVideos(
       embedUrl: getYouTubeEmbedUrl(videoId),
       thumbnailUrl: getYouTubeThumbnailUrl(videoId, 'hq'),
       fallbackThumbnailUrl: getYouTubeThumbnailUrl(videoId, 'mq'),
+      embeddable: item.embeddable !== false,
     });
   }
 

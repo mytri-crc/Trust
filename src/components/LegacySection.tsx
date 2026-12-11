@@ -98,6 +98,7 @@ export function LegacySection() {
                   src={activeMilestone.imageSrc}
                   alt={activeMilestone.imageAlt}
                   fallbackTitle={activeMilestone.title}
+                  objectPosition={activeMilestone.objectPosition}
                 />
               </div>
 

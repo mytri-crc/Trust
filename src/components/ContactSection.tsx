@@ -1,9 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   CheckCircle2,
-  Globe,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   ShieldCheck,
   Youtube,
@@ -228,7 +228,7 @@ export function ContactSection({
                             aria-hidden="true"
                           />
                         ) : (
-                          <Globe
+                          <MessageCircle
                             className="w-4 h-4 text-[#0F2342] mt-0.5 shrink-0"
                             aria-hidden="true"
                           />
@@ -239,7 +239,7 @@ export function ContactSection({
                           </span>
                           <a
                             href={channel.href}
-                            className="text-xs sm:text-sm text-[#4B5563] hover:text-[#0F2342] transition-colors"
+                            className="text-xs sm:text-sm text-[#4B5563] hover:text-[#0F2342] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors"
                           >
                             {channel.handle}
                           </a>

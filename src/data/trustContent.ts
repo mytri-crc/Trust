@@ -11,6 +11,7 @@ export interface TimelineMilestone {
   imageSrc: string;
   imageAlt: string;
   figureCaption: string;
+  objectPosition?: 'center' | 'top';
 }
 
 export interface LeadershipMember {
@@ -77,23 +78,23 @@ export const TRUST_REGISTRY: TrustRegistryDetails = {
   registrationLabel: 'Registered Public Charitable Trust',
   registrationNumber: '',
   officialAddress: '#E 150, 2nd Stage, KHB, Kuvempu Nagar, Mysore, Karnataka 570023',
-  phone: '+91 96111 28551',
+  phone: '+91 9180149293',
   email: 'mytricreations@gmail.com',
   officeHours: 'Monday – Saturday · 9:30 AM to 6:00 PM IST',
   socialChannels: [
     {
       id: 'youtube',
       platform: 'YouTube',
-      label: 'YouTube Channel',
-      handle: '@MytriCreationsTrust [YouTube Channel Link Placeholder]',
-      href: '#contact',
+      label: 'Official YouTube Broadcasts',
+      handle: 'Watch Verified Programmes in Video Archive',
+      href: '#videos',
     },
     {
       id: 'social',
-      platform: 'Social',
-      label: 'Social Updates',
-      handle: 'fb.com/MytriCreationsTrust [Social Page Link Placeholder]',
-      href: '#contact',
+      platform: 'WhatsApp',
+      label: 'WhatsApp & Ministry Updates',
+      handle: '+91 96111 28551',
+      href: 'tel:+919611128551',
     },
   ],
 };
@@ -177,6 +178,7 @@ export const LEGACY_MILESTONES: TimelineMilestone[] = [
     imageSrc: 'assets/aistudio/Voice_recording_d95b4d65.jpeg',
     imageAlt: 'Mr. Edward Sham Prasad leading script direction and broadcast preparation',
     figureCaption: 'Fig. 4 — "Divya Ashirvada" aired 750 episodes on Janata Kannada News Channel (Daily, 6:30–7:00 AM).',
+    objectPosition: 'top',
   },
 ];
 
@@ -216,6 +218,99 @@ export const MEDIA_ARCHIVE_PILLARS: MediaArchivePillar[] = [
     venuesOrNetwork: 'Full-Length Bible Tele-Film · 2008–2009',
     description:
       'A 165-minute feature-length biblical tele-film ("Two Thousand Years Ago") depicting the life and redemptive message of Lord Jesus Christ.',
+  },
+];
+
+export interface MediaCentreCategoryItem {
+  id:
+    | 'official-videos'
+    | 'audio-programmes'
+    | 'stage-productions'
+    | 'television-programmes'
+    | 'future-audio-book-releases';
+  indexNumber: string;
+  title: string;
+  badge: string;
+  summary: string;
+  details: string[];
+  actionLabel: string;
+  actionHref?: string;
+  inquiryMode?: ContactRequestTypeKey;
+  inquirySubject?: string;
+}
+
+export const MEDIA_CENTRE_SECTIONS: MediaCentreCategoryItem[] = [
+  {
+    id: 'official-videos',
+    indexNumber: '01',
+    title: 'Official Videos',
+    badge: '11 Verified Broadcasts',
+    summary:
+      'Verified official YouTube broadcasts, serial clippings, and programme recordings of MYTRI CREATIONS C R C TRUST (R), playable directly inside our website.',
+    details: [
+      'Includes verified recordings from RABBI, Divya Ashirvada, Satya Veda, and church felicitation events',
+      'Official YouTube Channel link connection awaits the Trust owner’s official channel URL',
+    ],
+    actionLabel: 'Watch Official Videos',
+    actionHref: '#videos',
+  },
+  {
+    id: 'audio-programmes',
+    indexNumber: '02',
+    title: 'Audio Programmes',
+    badge: '5–10 Min Kannada Episodes',
+    summary:
+      'High-quality Kannada audio programmes recording the writings of Christian authors as short 5–10 minute episodes for release through our official website and official YouTube channel.',
+    details: [
+      'Structured into accessible 5–10 minute episodes for devotional listening and sharing',
+      'Preserving and sharing enduring Christian literature in Kannada',
+    ],
+    actionLabel: 'View Religious Activities',
+    actionHref: '#vision-mission',
+  },
+  {
+    id: 'stage-productions',
+    indexNumber: '03',
+    title: 'Stage Productions',
+    badge: 'Since 1996 · Sound & Light',
+    summary:
+      'Historic Kalamandira auditorium plays in Mysuru and Mandya, large-scale Bengaluru Sound & Light shows, and the upcoming Kannada production Vijayavantharu (Victorious Ones).',
+    details: [
+      'Combining dramatic storytelling, music, and stage visuals to proclaim the Gospel',
+      'Original stage photography archived in the Ministry in Pictures gallery',
+    ],
+    actionLabel: 'View Stage Photographs',
+    actionHref: '#gallery',
+  },
+  {
+    id: 'television-programmes',
+    indexNumber: '04',
+    title: 'Television Programmes',
+    badge: '312 & 750 Episodes · 165-Min Film',
+    summary:
+      'Nearly three decades of Christian Kannada television outreach across Doordarshan (DD-1), Chandana, and Janata Kannada News Channel.',
+    details: [
+      'RABBI: 312 episodes (~4 years, Sat–Sun 7:30–8:00 PM) on DD-1 & Chandana',
+      'Divya Ashirvada: 750 daily episodes (6:30–7:00 AM) on Janata Kannada News Channel',
+      'Eradu Savira Varshagala Hinde: 165-minute feature-length Bible tele-film (2009)',
+    ],
+    actionLabel: 'Explore Broadcast Legacy',
+    actionHref: '#legacy',
+  },
+  {
+    id: 'future-audio-book-releases',
+    indexNumber: '05',
+    title: 'Future Audio Book Releases',
+    badge: 'Author & Copyright Permissions',
+    summary:
+      'Christian writers, researchers, and copyright holders are invited to contact Mytri Creations and grant permission to convert their books into Kannada audio format without any production cost to them.',
+    details: [
+      'Zero production cost to Christian authors, researchers, and copyright holders',
+      'Expanding access so valuable Christian resources reach wider Kannada-speaking audiences',
+    ],
+    actionLabel: 'Contact for Audio Book Permission',
+    inquiryMode: 'general',
+    inquirySubject: 'Permission / Inquiry — Future Kannada Audio Book Releases',
   },
 ];
 
@@ -330,6 +425,53 @@ export const VISION_BANNER = {
   registrationNote:
     'Registered as "Mytri Creations Cultural, Religious and Counselling Trust".',
 };
+
+export interface OfficialObjectiveItem {
+  id: 'cultural-activities' | 'religious-activities' | 'counselling-services';
+  indexNumber: string;
+  title: string;
+  summary: string;
+  highlights: string[];
+}
+
+export const OFFICIAL_OBJECTIVES: OfficialObjectiveItem[] = [
+  {
+    id: 'cultural-activities',
+    indexNumber: '01',
+    title: 'Cultural Activities',
+    summary:
+      'Mytri Creations presents Sound & Light Shows, stage dramas, music, and other creative programmes to proclaim the message of the Second Coming of Jesus Christ and encourage Christian believers through Biblical teachings.',
+    highlights: [
+      'Sound & Light Shows, stage dramas, music, and creative programmes',
+      'Proclaiming the message of the Second Coming of Jesus Christ',
+      'Encouraging Christian believers through Biblical teachings',
+    ],
+  },
+  {
+    id: 'religious-activities',
+    indexNumber: '02',
+    title: 'Religious Activities',
+    summary:
+      'Mytri Creations records the writings of Christian authors in Kannada as high-quality audio programmes, released as short episodes (5–10 minutes per episode) through the official website and the official YouTube channel.',
+    highlights: [
+      'Short episodes (5–10 minutes per episode) on the official website & official YouTube channel',
+      'Christian writers, researchers, and copyright holders are invited to grant permission to convert their books into audio format',
+      'Provided without any production cost to authors or copyright holders so valuable Christian resources reach more people',
+    ],
+  },
+  {
+    id: 'counselling-services',
+    indexNumber: '03',
+    title: 'Counselling Services',
+    summary:
+      'The Trust desires to provide Biblical counselling, family counselling, emotional encouragement, and spiritual guidance for individuals, couples, youth, and families facing personal, social, and family challenges.',
+    highlights: [
+      'Biblical counselling and spiritual guidance anchored in Scripture',
+      'Family counselling for couples, youth, and households',
+      'Emotional encouragement for personal, social, and family challenges',
+    ],
+  },
+];
 
 export const SIGNATURE_MEGA_EVENT = {
   eyebrow: 'Upcoming Signature Multi-Media Production',
@@ -475,46 +617,48 @@ export interface CounsellingFocusArea {
 }
 
 export const RELIGIOUS_AUDIO_LITERATURE = {
-  eyebrow: 'Religious Activities',
-  title: 'Kannada Christian Audio Literature',
+  eyebrow: 'Religious Activities · Kannada Audio Programmes',
+  title: 'Kannada Christian Audio Literature & Author Permissions',
   description:
-    'Recording the literary works of renowned Christian writers in Kannada in audio format and sharing them via social media platforms for spiritual encouragement, inspiration, and blessings.',
+    'Mytri Creations records the writings of Christian authors in Kannada as high-quality audio programmes, prepared for release as short episodes (such as 5–10 minutes per episode) through the official website and the official YouTube channel.',
+  authorInvitation:
+    'Christian writers, researchers, and copyright holders are invited to contact Mytri Creations and grant permission to convert their books into audio format without any production cost to them, so that these valuable Christian resources can reach more people.',
 };
 
 export const COUNSELLING_SECTION_DATA = {
   eyebrow: '04 · Counselling & Community Care',
   heading: 'Counselling & Guidance for Peaceful Living',
-  subheading: 'Addressing modern-day challenges with Biblical wisdom and compassionate support.',
+  subheading: 'Biblical counselling, family counselling, emotional encouragement, and spiritual guidance.',
   urgentNeedParagraph:
-    'In an era shaped by the growing influence and misuse of social and digital media, declining family values, rising mental stress, intense academic and workplace competition, and rapid globalization, individuals and households increasingly face silent emotional strain. Our Counselling Ministry offers a grounded, prayerful refuge where every concern is heard with empathy and addressed through timeless Biblical wisdom.',
+    'In an era shaped by the growing influence of social and digital media, shifting family pressures, academic and workplace stress, and rapid social change, many individuals and households face quiet relational and personal strain. The Trust desires to provide Biblical counselling, family counselling, emotional encouragement, and spiritual guidance for individuals, couples, youth, and families facing personal, social, and family challenges.',
   counsellingCentreGoal:
-    'Looking ahead, our goal is to establish a dedicated Counselling Centre to support individuals and families facing emotional and psychological stress.',
+    'Looking ahead, our goal is to establish a dedicated Counselling Centre to offer prayerful emotional encouragement, family counselling, and Biblical guidance.',
   confidentialityNote:
-    'All counselling appointments and personal disclosures are treated with strict pastoral confidentiality by our designated Trust counsellors.',
+    'All counselling appointments and personal disclosures are treated with strict pastoral confidentiality by our designated Trust counsellors, providing spiritual and biblical guidance rather than medical care.',
   imageSrc: '',
-  imageAlt: 'Pastoral Care Room photograph placeholder',
-  imageCaption: 'Pastoral Care Room · Confidential Individual, Youth & Family Counselling',
+  imageAlt: 'Pastoral Care and Biblical Counselling Ministry — Mytri Creations Trust',
+  imageCaption: 'Pastoral Care · Biblical & Family Counselling Services',
   focusAreas: [
     {
       id: 'family',
       title: 'Family Restoration',
-      subtitle: 'Supporting households in reconciliation',
+      subtitle: 'Family counselling for couples & households',
       description:
-        'Supporting families facing conflict, communication breakdown, or relational strain with compassionate counsel that rebuilds trust, mutual honor, and peace at home.',
+        'Supporting couples and families facing conflict, communication breakdown, or relational strain with Biblical counselling that rebuilds trust, mutual honor, and peace at home.',
     },
     {
       id: 'youth',
       title: 'Youth Guidance',
-      subtitle: 'Direction amidst modern pressures',
+      subtitle: 'Spiritual direction amidst modern pressures',
       description:
-        'Helping young people overcome fear of the future, emotional infatuation, digital comparison, and unethical peer pressures through clear Biblical identity and mentorship.',
+        'Helping young people navigate fear of the future, digital pressures, and peer challenges through Biblical mentorship, emotional encouragement, and clear spiritual identity.',
     },
     {
       id: 'recovery',
-      title: 'Recovery & Purpose',
-      subtitle: 'Freedom and renewed direction',
+      title: 'Spiritual Encouragement & Purpose',
+      subtitle: 'Renewed direction anchored in Scripture',
       description:
-        'Guiding individuals away from substance abuse and destructive habits toward peaceful, meaningful living anchored in Bible teachings, accountability, and hope.',
+        'Encouraging individuals facing personal struggles and destructive habits toward peaceful, purposeful living grounded in Bible teachings, prayerful accountability, and hope.',
     },
   ] as CounsellingFocusArea[],
 };

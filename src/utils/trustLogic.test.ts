@@ -7,6 +7,7 @@ import {
   LEGACY_INTRO,
   LEGACY_MILESTONES,
   MEDIA_ARCHIVE_PILLARS,
+  MEDIA_CENTRE_SECTIONS,
   MINISTRY_GALLERY_SLOTS,
   VERIFIED_UPLOADED_PHOTOS,
   TRUST_REGISTRY,
@@ -14,6 +15,7 @@ import {
   HOME_WELCOME_CONTENT,
   EXECUTIVE_OFFICE_BEARERS,
   BOARD_OF_TRUSTEES,
+  OFFICIAL_OBJECTIVES,
   SIGNATURE_MEGA_EVENT,
   RELIGIOUS_AUDIO_LITERATURE,
   COUNSELLING_SECTION_DATA,
@@ -87,6 +89,7 @@ test('email, phone, and combined Phone/Email validators handle realistic values'
   assert.equal(isValidEmail('invalid-email'), false);
   assert.equal(isValidEmail('user@domain'), false);
 
+  assert.equal(isValidPhone('+91 9180149293'), true);
   assert.equal(isValidPhone('+91 96111 28551'), true);
   assert.equal(isValidPhone('+91 87100 49094'), true);
   assert.equal(isValidPhone('+91 97401 24240'), true);
@@ -94,6 +97,7 @@ test('email, phone, and combined Phone/Email validators handle realistic values'
   assert.equal(isValidPhone('abc-def-ghij'), false);
 
   assert.equal(isValidContactInfo('mytricreations@gmail.com'), true);
+  assert.equal(isValidContactInfo('+91 9180149293'), true);
   assert.equal(isValidContactInfo('+91 96111 28551'), true);
   assert.equal(isValidContactInfo('not-valid'), false);
 });
@@ -173,9 +177,14 @@ test('TRUST_REGISTRY matches official letterhead branding, scripture motto, and 
     TRUST_REGISTRY.officialAddress,
     '#E 150, 2nd Stage, KHB, Kuvempu Nagar, Mysore, Karnataka 570023'
   );
-  assert.equal(TRUST_REGISTRY.phone, '+91 96111 28551');
+  assert.equal(TRUST_REGISTRY.phone, '+91 9180149293');
   assert.equal(TRUST_REGISTRY.email, 'mytricreations@gmail.com');
   assert.equal(TRUST_REGISTRY.registrationNumber, '');
+  for (const channel of TRUST_REGISTRY.socialChannels) {
+    assert.ok(!/placeholder/i.test(channel.handle), `Unexpected placeholder text in ${channel.handle}`);
+    assert.ok(channel.href.length > 0);
+  }
+  assert.equal(TRUST_REGISTRY.socialChannels[0].href, '#videos');
 });
 
 test('EXECUTIVE_OFFICE_BEARERS and BOARD_OF_TRUSTEES list all 7 members with roles and photo slots', () => {
@@ -251,7 +260,8 @@ test('Additive Trust details (short title, Cultural Reels, Audio Literature, Cou
   assert.ok(cultural.highlights.some((h) => h.includes('Reels') && h.includes('short dramas')));
 
   assert.match(RELIGIOUS_AUDIO_LITERATURE.title, /Kannada Christian Audio Literature/);
-  assert.match(RELIGIOUS_AUDIO_LITERATURE.description, /audio format/);
+  assert.match(RELIGIOUS_AUDIO_LITERATURE.description, /5–10 minutes/);
+  assert.match(RELIGIOUS_AUDIO_LITERATURE.authorInvitation, /without any production cost/);
 
   assert.match(COUNSELLING_SECTION_DATA.counsellingCentreGoal, /Counselling Centre/);
 
@@ -497,6 +507,39 @@ test('VERIFIED_UPLOADED_PHOTOS has unique, curated Trust photographs across supp
   assert.equal(dedupeCheck.length, 1);
   assert.equal(dedupeCheck[0].id, 'verified-1');
   assert.equal(dedupeCheck[0].objectPosition, 'top');
+});
+
+test('OFFICIAL_OBJECTIVES and MEDIA_CENTRE_SECTIONS present verified Cultural, Religious, Counselling objectives and 5 Media Centre divisions', () => {
+  assert.equal(OFFICIAL_OBJECTIVES.length, 3);
+  assert.deepEqual(
+    OFFICIAL_OBJECTIVES.map((item) => item.title),
+    ['Cultural Activities', 'Religious Activities', 'Counselling Services']
+  );
+
+  const culturalObj = OFFICIAL_OBJECTIVES[0];
+  assert.match(culturalObj.summary, /Sound & Light Shows/);
+  assert.match(culturalObj.summary, /Second Coming of Jesus Christ/);
+
+  const religiousObj = OFFICIAL_OBJECTIVES[1];
+  assert.match(religiousObj.summary, /5–10 minutes per episode/);
+  assert.ok(religiousObj.highlights.some((h) => /without any production cost/i.test(h)));
+
+  const counsellingObj = OFFICIAL_OBJECTIVES[2];
+  assert.match(counsellingObj.summary, /Biblical counselling/);
+  assert.match(counsellingObj.summary, /family counselling/);
+  assert.doesNotMatch(counsellingObj.summary, /diagnos|medication|psychiatric|cure/i);
+
+  assert.equal(MEDIA_CENTRE_SECTIONS.length, 5);
+  assert.deepEqual(
+    MEDIA_CENTRE_SECTIONS.map((s) => s.title),
+    [
+      'Official Videos',
+      'Audio Programmes',
+      'Stage Productions',
+      'Television Programmes',
+      'Future Audio Book Releases',
+    ]
+  );
 });
 
 

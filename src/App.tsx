@@ -62,19 +62,21 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (pendingAnchor) {
-      const el = document.getElementById(pendingAnchor);
+    if (!pendingAnchor) {
+      return;
+    }
+    const targetId = pendingAnchor;
+    const rafId = window.requestAnimationFrame(() => {
+      const el = document.getElementById(targetId);
       if (el) {
-        const prefersReducedMotion =
-          typeof window !== 'undefined' &&
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         el.scrollIntoView({
-          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          behavior: 'auto',
           block: 'start',
         });
       }
       setPendingAnchor(undefined);
-    }
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, [activePage, pendingAnchor]);
 
   const navigateToPage = (page: PageRoute, anchorId?: string) => {
@@ -147,6 +149,7 @@ export default function App() {
               <LegacySection />
               <MediaArchiveStrip
                 onInquireArchive={(mode, subject) => navigateToContact(mode, subject)}
+                onNavigateHref={navigateToHref}
               />
               <MinistryGallerySection />
               <YouTubeProgramArchiveSection />
