@@ -38,7 +38,7 @@ export function TrustLogoSlot({
     const uploadedFrameClass =
       tone === 'dark'
         ? 'border-[#C59B27]/60 bg-white'
-        : 'border-[#D6CEBE] bg-white';
+        : 'border-[#E6E0D3] bg-transparent';
 
     return (
       <span

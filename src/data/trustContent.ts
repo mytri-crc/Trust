@@ -74,7 +74,7 @@ export const TRUST_REGISTRY: TrustRegistryDetails = {
     verse: 'Behold, I am coming soon.',
     reference: 'Revelation 22:12',
   },
-  logoSrc: 'assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg',
+  logoSrc: 'assets/aistudio/mytri-creations-logo-transparent.png',
   registrationLabel: 'Registered Public Charitable Trust',
   registrationNumber: '',
   officialAddress: '#E 150, 2nd Stage, KHB, Kuvempu Nagar, Mysore, Karnataka 570023',

@@ -301,7 +301,7 @@ test('Additive Trust details (short title, Cultural Reels, Audio Literature, Cou
 });
 
 test('Official write-up updates (Rabbi 312 eps, Divya Ashirvada 750 eps, St. Thomas 52 AD, Vijayavantharu, Kannada audiobooks, uploaded logo, zero stock photos)', () => {
-  assert.equal(TRUST_REGISTRY.logoSrc, 'assets/aistudio/IMG-20261125-WA0092_1a02009d.jpg');
+  assert.equal(TRUST_REGISTRY.logoSrc, 'assets/aistudio/mytri-creations-logo-transparent.png');
 
   assert.match(LEGACY_INTRO.heritageNote, /St\. Thomas/);
   assert.match(LEGACY_INTRO.heritageNote, /52 AD/);
