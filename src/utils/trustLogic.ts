@@ -1,5 +1,6 @@
 import {
   CONTACT_REQUEST_TYPES,
+  OFFICIAL_DOMAIN_EMAILS,
   type ContactRequestTypeKey,
   type MinistryGallerySlot,
   type MinistryPillarKey,
@@ -120,6 +121,30 @@ export function isValidContactInfo(value: string): boolean {
 export function getRequestTypeLabel(requestType: InquiryMode): string {
   const matched = CONTACT_REQUEST_TYPES.find((item) => item.key === requestType);
   return matched ? matched.label : CONTACT_REQUEST_TYPES[0].label;
+}
+
+export function getDirectEmailForInquiry(
+  requestType: InquiryMode,
+  prefilledSubject?: string
+): string {
+  const subject = (prefilledSubject ?? '').toLowerCase();
+  if (requestType === 'general' && subject) {
+    if (/audio\s*book|authors\s*&\s*researchers|kannada\s*audio/.test(subject)) {
+      return OFFICIAL_DOMAIN_EMAILS.audiobooks.email;
+    }
+    if (/media|broadcast|archive|rabbi|drama|sound\s*&\s*light/.test(subject)) {
+      return OFFICIAL_DOMAIN_EMAILS.media.email;
+    }
+    if (/donat|financial\s*support|stewardship/.test(subject)) {
+      return OFFICIAL_DOMAIN_EMAILS.donate.email;
+    }
+    if (/office|governance|trustee|leadership/.test(subject)) {
+      return OFFICIAL_DOMAIN_EMAILS.office.email;
+    }
+  }
+
+  const matched = CONTACT_REQUEST_TYPES.find((item) => item.key === requestType);
+  return matched ? matched.directEmail : OFFICIAL_DOMAIN_EMAILS.info.email;
 }
 
 export function validateInquiryForm(values: InquiryFormValues): ValidationErrors {

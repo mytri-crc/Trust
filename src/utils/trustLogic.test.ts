@@ -22,11 +22,14 @@ import {
   COUNSELLING_SECTION_DATA,
   CHURCH_PARTNERSHIP_JOIN_DATA,
   CONTACT_REQUEST_TYPES,
+  OFFICIAL_DOMAIN_EMAILS,
+  OFFICIAL_EMAIL_DIRECTORY,
 } from '../data/trustContent';
 import {
   filterProgramsByPillar,
   getMilestoneById,
   getGalleryDisplayItems,
+  getDirectEmailForInquiry,
   isValidEmail,
   isValidPhone,
   isValidContactInfo,
@@ -579,6 +582,67 @@ test('OFFICIAL_OBJECTIVES, AUTHORS_RESEARCHERS_INVITATION, COUNSELLING_SECTION_D
       'Future Audio Book Releases',
     ]
   );
+});
+
+test('Official @mytricrctrust.in domain emails are mapped accurately across sections with zero Gmail leftovers', () => {
+  assert.equal(OFFICIAL_DOMAIN_EMAILS.info.email, 'info@mytricrctrust.in');
+  assert.equal(OFFICIAL_DOMAIN_EMAILS.counselling.email, 'counselling@mytricrctrust.in');
+  assert.equal(OFFICIAL_DOMAIN_EMAILS.media.email, 'media@mytricrctrust.in');
+  assert.equal(OFFICIAL_DOMAIN_EMAILS.audiobooks.email, 'audiobooks@mytricrctrust.in');
+  assert.equal(OFFICIAL_DOMAIN_EMAILS.donate.email, 'donate@mytricrctrust.in');
+  assert.equal(OFFICIAL_DOMAIN_EMAILS.office.email, 'office@mytricrctrust.in');
+
+  assert.equal(OFFICIAL_EMAIL_DIRECTORY.length, 6);
+  for (const entry of OFFICIAL_EMAIL_DIRECTORY) {
+    assert.equal(isValidEmail(entry.email), true);
+    assert.ok(entry.email.endsWith('@mytricrctrust.in'));
+  }
+
+  assert.equal(getDirectEmailForInquiry('counselling'), 'counselling@mytricrctrust.in');
+  assert.equal(getDirectEmailForInquiry('program'), 'media@mytricrctrust.in');
+  assert.equal(getDirectEmailForInquiry('volunteer'), 'office@mytricrctrust.in');
+  assert.equal(getDirectEmailForInquiry('partnership'), 'donate@mytricrctrust.in');
+  assert.equal(getDirectEmailForInquiry('general'), 'info@mytricrctrust.in');
+  assert.equal(
+    getDirectEmailForInquiry('general', 'Authors & Researchers Invitation — Kannada Audio Book Permission'),
+    'audiobooks@mytricrctrust.in'
+  );
+  assert.equal(
+    getDirectEmailForInquiry('general', 'Media & Productions Archive / Broadcast Library'),
+    'media@mytricrctrust.in'
+  );
+
+  // Confirm Media Centre category email bindings
+  const mediaMap = new Map(MEDIA_CENTRE_SECTIONS.map((item) => [item.id, item.contactEmail]));
+  assert.equal(mediaMap.get('official-videos'), 'media@mytricrctrust.in');
+  assert.equal(mediaMap.get('stage-productions'), 'media@mytricrctrust.in');
+  assert.equal(mediaMap.get('television-programmes'), 'media@mytricrctrust.in');
+  assert.equal(mediaMap.get('audio-programmes'), 'audiobooks@mytricrctrust.in');
+  assert.equal(mediaMap.get('future-audio-book-releases'), 'audiobooks@mytricrctrust.in');
+
+  // Verify no gmail.com references exist anywhere in src/ or index.html
+  const projectRoot = process.cwd();
+  const filesToScan: string[] = [path.join(projectRoot, 'index.html')];
+  const walkDir = (dir: string) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walkDir(fullPath);
+      } else if (/\.(ts|tsx|html|css)$/i.test(entry.name) && !entry.name.endsWith('.test.ts')) {
+        filesToScan.push(fullPath);
+      }
+    }
+  };
+  walkDir(path.join(projectRoot, 'src'));
+
+  for (const filePath of filesToScan) {
+    const content = fs.readFileSync(filePath, 'utf8');
+    assert.doesNotMatch(
+      content,
+      /@gmail\.com/i,
+      `Found legacy Gmail address in ${path.relative(projectRoot, filePath)}`
+    );
+  }
 });
 
 

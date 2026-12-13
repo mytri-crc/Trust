@@ -8,9 +8,14 @@ import {
   ShieldCheck,
   Youtube,
 } from 'lucide-react';
-import { CONTACT_REQUEST_TYPES, TRUST_REGISTRY } from '../data/trustContent';
+import {
+  CONTACT_REQUEST_TYPES,
+  OFFICIAL_EMAIL_DIRECTORY,
+  TRUST_REGISTRY,
+} from '../data/trustContent';
 import {
   createSubmittedRecord,
+  getDirectEmailForInquiry,
   validateInquiryForm,
   type InquiryFormValues,
   type InquiryMode,
@@ -64,6 +69,10 @@ export function ContactSection({
   const activeRequestOption =
     CONTACT_REQUEST_TYPES.find((item) => item.key === formValues.requestType) ??
     CONTACT_REQUEST_TYPES[0];
+  const activeDirectEmail = getDirectEmailForInquiry(
+    formValues.requestType,
+    prefilledSubject
+  );
 
   const handleFieldChange = <K extends keyof InquiryFormValues>(
     field: K,
@@ -213,6 +222,34 @@ export function ContactSection({
                     </div>
                   </div>
                 </dl>
+
+                {/* Departmental Email Directory */}
+                <div className="pt-5 border-t border-[#E6E0D3] space-y-3">
+                  <h4 className="text-xs font-semibold tracking-wider uppercase text-[#856108]">
+                    Official Department Emails
+                  </h4>
+                  <dl className="space-y-2.5 text-xs sm:text-sm">
+                    {OFFICIAL_EMAIL_DIRECTORY.map((entry) => (
+                      <div
+                        key={entry.key}
+                        className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 pb-2 border-b border-[#E6E0D3]/60 last:border-b-0 last:pb-0"
+                      >
+                        <dt className="font-medium text-[#0F2342] shrink-0">
+                          {entry.department}
+                        </dt>
+                        <dd className="min-w-0">
+                          <a
+                            href={`mailto:${entry.email}`}
+                            className="inline-flex items-center gap-1.5 text-[#4B5563] hover:text-[#0F2342] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
+                          >
+                            <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
+                            <span>{entry.email}</span>
+                          </a>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
 
                 {/* Social & YouTube Links */}
                 <div className="pt-5 border-t border-[#E6E0D3] space-y-3">
@@ -374,6 +411,16 @@ export function ContactSection({
                         className="text-xs text-[#4B5563] mt-2 leading-relaxed"
                       >
                         {activeRequestOption.description}
+                      </p>
+                      <p className="text-xs text-[#0F2342] mt-1.5 flex flex-wrap items-center gap-1.5">
+                        <span className="font-semibold">Direct Department Email:</span>
+                        <a
+                          href={`mailto:${activeDirectEmail}`}
+                          className="inline-flex items-center gap-1 font-medium text-[#856108] hover:text-[#0F2342] underline decoration-[#C59B27]/70 underline-offset-4 transition-colors break-all"
+                        >
+                          <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
+                          <span>{activeDirectEmail}</span>
+                        </a>
                       </p>
                     </div>
 

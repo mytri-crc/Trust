@@ -5,6 +5,7 @@ import {
   BookAudio,
   Film,
   Headphones,
+  Mail,
   Theater,
   Tv,
   Video,
@@ -13,6 +14,7 @@ import {
 import {
   MEDIA_ARCHIVE_PILLARS,
   MEDIA_CENTRE_SECTIONS,
+  OFFICIAL_DOMAIN_EMAILS,
   type MediaArchivePillar,
   type MediaCentreCategoryItem,
 } from '../data/trustContent';
@@ -98,6 +100,16 @@ export function MediaArchiveStrip({
               >
                 Three Pillars of Stage, Broadcast &amp; Tele-Film Ministry
               </h2>
+              <p className="mt-2 text-xs sm:text-sm text-[#E6E0D3]/90 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span>Media &amp; Broadcast Inquiries:</span>
+                <a
+                  href={`mailto:${OFFICIAL_DOMAIN_EMAILS.media.email}`}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#D8B142] hover:text-[#FAF9F6] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
+                >
+                  <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{OFFICIAL_DOMAIN_EMAILS.media.email}</span>
+                </a>
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
@@ -257,27 +269,40 @@ export function MediaArchiveStrip({
                   </ul>
                 </div>
 
-                <div className="pt-5 border-t border-[#FAF9F6]/15 flex flex-wrap items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => handleCentreAction(activeCentreItem)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#0F2342] bg-[#C59B27] hover:bg-[#D8B142] rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F6]"
-                  >
-                    <span>{activeCentreItem.actionLabel}</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-
-                  {officialChannelUrl && (
+                <div className="pt-5 border-t border-[#FAF9F6]/15 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                    <span className="text-[#E6E0D3]/85">Direct Email for {activeCentreItem.title}:</span>
                     <a
-                      href={officialChannelUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#FAF9F6] border border-[#FAF9F6]/40 hover:border-[#C59B27] rounded transition-colors whitespace-nowrap shrink-0"
+                      href={`mailto:${activeCentreItem.contactEmail}`}
+                      className="inline-flex items-center gap-1.5 font-semibold text-[#D8B142] hover:text-[#FAF9F6] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
                     >
-                      <Youtube className="w-4 h-4 text-[#D8B142]" aria-hidden="true" />
-                      <span>Visit Our YouTube Channel</span>
+                      <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{activeCentreItem.contactEmail}</span>
                     </a>
-                  )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => handleCentreAction(activeCentreItem)}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#0F2342] bg-[#C59B27] hover:bg-[#D8B142] rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F6]"
+                    >
+                      <span>{activeCentreItem.actionLabel}</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+
+                    {officialChannelUrl && (
+                      <a
+                        href={officialChannelUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#FAF9F6] border border-[#FAF9F6]/40 hover:border-[#C59B27] rounded transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <Youtube className="w-4 h-4 text-[#D8B142]" aria-hidden="true" />
+                        <span>Visit Our YouTube Channel</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

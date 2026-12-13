@@ -1,5 +1,9 @@
-import { ArrowRight, Church, HeartHandshake, Mic, PenTool, Theater } from 'lucide-react';
-import { CHURCH_PARTNERSHIP_JOIN_DATA, type JoinMinistryRoleCard } from '../data/trustContent';
+import { ArrowRight, Church, HeartHandshake, Mail, Mic, PenTool, Theater } from 'lucide-react';
+import {
+  CHURCH_PARTNERSHIP_JOIN_DATA,
+  OFFICIAL_DOMAIN_EMAILS,
+  type JoinMinistryRoleCard,
+} from '../data/trustContent';
 import type { InquiryMode } from '../utils/trustLogic';
 import { Reveal } from './Reveal';
 
@@ -47,7 +51,7 @@ export function ChurchPartnershipSection({ onJoinMission }: ChurchPartnershipSec
                 </p>
               </div>
 
-              <div className="lg:col-span-4 flex lg:justify-end">
+              <div className="lg:col-span-4 flex flex-col items-start lg:items-end gap-3">
                 <button
                   type="button"
                   onClick={() =>
@@ -58,6 +62,14 @@ export function ChurchPartnershipSection({ onJoinMission }: ChurchPartnershipSec
                   <span>Church Partnership Inquiry</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
+
+                <a
+                  href={`mailto:${OFFICIAL_DOMAIN_EMAILS.donate.email}`}
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/70 underline-offset-4 transition-colors break-all"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
+                  <span>Donations &amp; Support: {OFFICIAL_DOMAIN_EMAILS.donate.email}</span>
+                </a>
               </div>
             </div>
           </div>
@@ -101,13 +113,22 @@ export function ChurchPartnershipSection({ onJoinMission }: ChurchPartnershipSec
                   </div>
 
                   {role.actionHint && (
-                    <div className="pt-3 border-t border-[#E6E0D3]">
+                    <div className="pt-3 border-t border-[#E6E0D3] space-y-1.5">
                       <a
                         href="tel:+919611128551"
-                        className="text-xs font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/60 underline-offset-4 tabular-nums"
+                        className="block text-xs font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/60 underline-offset-4 tabular-nums"
                       >
                         {role.actionHint}
                       </a>
+                      {role.id === 'voice' && (
+                        <a
+                          href={`mailto:${OFFICIAL_DOMAIN_EMAILS.audiobooks.email}`}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#856108] hover:text-[#0F2342] underline decoration-[#C59B27]/60 underline-offset-4 break-all"
+                        >
+                          <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
+                          <span>{OFFICIAL_DOMAIN_EMAILS.audiobooks.email}</span>
+                        </a>
+                      )}
                     </div>
                   )}
                 </article>

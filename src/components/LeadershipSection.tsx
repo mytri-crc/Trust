@@ -1,7 +1,8 @@
-import { Award, Phone, ShieldCheck, UserRound } from 'lucide-react';
+import { Award, Mail, Phone, ShieldCheck, UserRound } from 'lucide-react';
 import {
   BOARD_OF_TRUSTEES,
   EXECUTIVE_OFFICE_BEARERS,
+  OFFICIAL_DOMAIN_EMAILS,
   TRUST_REGISTRY,
 } from '../data/trustContent';
 import { EditorialImage } from './EditorialImage';
@@ -101,10 +102,19 @@ export function LeadershipSection() {
                 trustees stewarding {TRUST_REGISTRY.fullName}.
               </p>
             </div>
-            <div className="text-xs sm:text-sm text-[#4B5563] border-t lg:border-t-0 pt-3 lg:pt-0 border-[#E6E0D3]">
-              <span>Registered Public Charitable Trust</span>
-              <span aria-hidden="true" className="mx-2">·</span>
-              <span>Mysore, Karnataka</span>
+            <div className="flex flex-col items-start lg:items-end gap-1.5 text-xs sm:text-sm text-[#4B5563] border-t lg:border-t-0 pt-3 lg:pt-0 border-[#E6E0D3]">
+              <div>
+                <span>Registered Public Charitable Trust</span>
+                <span aria-hidden="true" className="mx-2">·</span>
+                <span>Mysore, Karnataka</span>
+              </div>
+              <a
+                href={`mailto:${OFFICIAL_DOMAIN_EMAILS.office.email}`}
+                className="inline-flex items-center gap-1.5 font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
+                <span>Office &amp; Governance: {OFFICIAL_DOMAIN_EMAILS.office.email}</span>
+              </a>
             </div>
           </div>
         </Reveal>
@@ -244,11 +254,20 @@ export function LeadershipSection() {
         {/* Trust Stewardship Charter */}
         <Reveal delay={0.1}>
           <div className="bg-white border border-[#E6E0D3] rounded-lg p-6 sm:p-8 shadow-[0_8px_26px_-12px_rgba(15,35,66,0.08)]">
-            <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-[#E6E0D3]">
-              <ShieldCheck className="w-5 h-5 text-[#C59B27] shrink-0" aria-hidden="true" />
-              <h3 className="font-serif text-xl font-semibold text-[#0F2342]">
-                Charitable Stewardship &amp; Accountability Charter
-              </h3>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-[#E6E0D3]">
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck className="w-5 h-5 text-[#C59B27] shrink-0" aria-hidden="true" />
+                <h3 className="font-serif text-xl font-semibold text-[#0F2342]">
+                  Charitable Stewardship &amp; Accountability Charter
+                </h3>
+              </div>
+              <a
+                href={`mailto:${OFFICIAL_DOMAIN_EMAILS.office.email}`}
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
+                <span>{OFFICIAL_DOMAIN_EMAILS.office.email}</span>
+              </a>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {STEWARDSHIP_PILLARS.map((item) => (

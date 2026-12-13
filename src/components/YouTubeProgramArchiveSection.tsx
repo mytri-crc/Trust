@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { AlertCircle, ExternalLink, Film, Video, Youtube } from 'lucide-react';
+import { AlertCircle, ExternalLink, Film, Mail, Video, Youtube } from 'lucide-react';
+import { OFFICIAL_DOMAIN_EMAILS } from '../data/trustContent';
 import {
   OFFICIAL_YOUTUBE_CHANNEL,
   OFFICIAL_YOUTUBE_VIDEOS_RAW,
@@ -145,27 +146,37 @@ export function YouTubeProgramArchiveSection() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t lg:border-t-0 pt-3 lg:pt-0 border-[#E6E0D3] shrink-0">
-              {OFFICIAL_YOUTUBE_CHANNEL.channelUrl.trim().length > 0 && (
-                <a
-                  href={OFFICIAL_YOUTUBE_CHANNEL.channelUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-[#FAF9F6] bg-[#0F2342] hover:bg-[#17325C] rounded transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
-                >
-                  <Youtube className="w-4 h-4 text-[#D8B142]" aria-hidden="true" />
-                  <span>Visit Our YouTube Channel</span>
-                </a>
-              )}
-              <p className="text-xs sm:text-sm text-[#4B5563]">
-                <span>
-                  {verifiedVideos.length > 0
-                    ? `${verifiedVideos.length} Verified Video${verifiedVideos.length === 1 ? '' : 's'}`
-                    : 'Verified YouTube Archive'}
-                </span>
-                <span aria-hidden="true" className="mx-2">·</span>
-                <span>16:9 Responsive Player</span>
-              </p>
+            <div className="flex flex-col items-start lg:items-end gap-2 border-t lg:border-t-0 pt-3 lg:pt-0 border-[#E6E0D3] shrink-0">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                {OFFICIAL_YOUTUBE_CHANNEL.channelUrl.trim().length > 0 && (
+                  <a
+                    href={OFFICIAL_YOUTUBE_CHANNEL.channelUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-[#FAF9F6] bg-[#0F2342] hover:bg-[#17325C] rounded transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
+                  >
+                    <Youtube className="w-4 h-4 text-[#D8B142]" aria-hidden="true" />
+                    <span>Visit Our YouTube Channel</span>
+                  </a>
+                )}
+                <p className="text-xs sm:text-sm text-[#4B5563]">
+                  <span>
+                    {verifiedVideos.length > 0
+                      ? `${verifiedVideos.length} Verified Video${verifiedVideos.length === 1 ? '' : 's'}`
+                      : 'Verified YouTube Archive'}
+                  </span>
+                  <span aria-hidden="true" className="mx-2">·</span>
+                  <span>16:9 Responsive Player</span>
+                </p>
+              </div>
+
+              <a
+                href={`mailto:${OFFICIAL_DOMAIN_EMAILS.media.email}`}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
+                <span>Media &amp; Broadcasts: {OFFICIAL_DOMAIN_EMAILS.media.email}</span>
+              </a>
             </div>
           </div>
         </Reveal>

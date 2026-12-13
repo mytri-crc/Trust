@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { LEGACY_INTRO, LEGACY_MILESTONES } from '../data/trustContent';
+import { Mail } from 'lucide-react';
+import { LEGACY_INTRO, LEGACY_MILESTONES, OFFICIAL_DOMAIN_EMAILS } from '../data/trustContent';
 import { getMilestoneById } from '../utils/trustLogic';
 import { EditorialImage } from './EditorialImage';
 import { Reveal } from './Reveal';
@@ -106,13 +107,23 @@ export function LegacySection() {
                 {activeMilestone.figureCaption}
               </figcaption>
 
-              <div className="pt-4 border-t border-[#E6E0D3] flex flex-col gap-1">
+              <div className="pt-4 border-t border-[#E6E0D3] flex flex-col gap-2">
                 <span className="font-serif text-2xl font-semibold text-[#0F2342] tabular-nums">
                   {activeMilestone.impactFigure}
                 </span>
                 <span className="text-xs sm:text-sm text-[#4B5563]">
                   {activeMilestone.impactContext}
                 </span>
+                <div className="pt-2 mt-1 border-t border-[#E6E0D3]/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-medium text-[#4B5563]">Media &amp; Broadcast Inquiries</span>
+                  <a
+                    href={`mailto:${OFFICIAL_DOMAIN_EMAILS.media.email}`}
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
+                    <span>{OFFICIAL_DOMAIN_EMAILS.media.email}</span>
+                  </a>
+                </div>
               </div>
             </figure>
           </div>

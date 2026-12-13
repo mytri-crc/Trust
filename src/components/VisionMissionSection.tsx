@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { ArrowUpRight, Youtube } from 'lucide-react';
+import { ArrowUpRight, Mail, Youtube } from 'lucide-react';
 import {
   AUTHORS_RESEARCHERS_INVITATION,
   CORE_OUTREACH_CARDS,
   MINISTRY_PROGRAMS,
+  OFFICIAL_DOMAIN_EMAILS,
   OFFICIAL_OBJECTIVES,
   PILLAR_FILTERS,
   SIGNATURE_MEGA_EVENT,
@@ -273,19 +274,32 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
                       </p>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onSelectProgramInquiry(
-                          'general',
-                          'Authors & Researchers Invitation — Kannada Audio Book Permission'
-                        )
-                      }
-                      className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 text-sm font-semibold text-[#FAF9F6] bg-[#0F2342] hover:bg-[#17325C] rounded transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
-                    >
-                      <span>{AUTHORS_RESEARCHERS_INVITATION.ctaLabel}</span>
-                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                    </button>
+                    <div className="space-y-3 pt-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onSelectProgramInquiry(
+                            'general',
+                            'Authors & Researchers Invitation — Kannada Audio Book Permission'
+                          )
+                        }
+                        className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 text-sm font-semibold text-[#FAF9F6] bg-[#0F2342] hover:bg-[#17325C] rounded transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
+                      >
+                        <span>{AUTHORS_RESEARCHERS_INVITATION.ctaLabel}</span>
+                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
+
+                      <div className="pt-2 border-t border-[#E6E0D3] flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                        <span className="font-medium text-[#4B5563]">Audiobooks Desk:</span>
+                        <a
+                          href={`mailto:${OFFICIAL_DOMAIN_EMAILS.audiobooks.email}`}
+                          className="inline-flex items-center gap-1.5 font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/70 underline-offset-4 transition-colors break-all"
+                        >
+                          <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
+                          <span>{OFFICIAL_DOMAIN_EMAILS.audiobooks.email}</span>
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </div>
                 </div>
@@ -350,9 +364,21 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
                     </div>
 
                     <div className="pt-4 border-t border-[#E6E0D3] flex flex-wrap items-center justify-between gap-3">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#856108]">
-                        {TRUST_REGISTRY.registeredShortTitle}
-                      </span>
+                      <a
+                        href={`mailto:${
+                          isCounselling
+                            ? OFFICIAL_DOMAIN_EMAILS.counselling.email
+                            : OFFICIAL_DOMAIN_EMAILS.media.email
+                        }`}
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
+                        <span>
+                          {isCounselling
+                            ? OFFICIAL_DOMAIN_EMAILS.counselling.email
+                            : OFFICIAL_DOMAIN_EMAILS.media.email}
+                        </span>
+                      </a>
                       <button
                         type="button"
                         onClick={() => onSelectProgramInquiry(targetMode, objective.title)}
@@ -416,9 +442,18 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
                 </div>
 
                 <div className="pt-5 border-t border-[#E6E0D3] flex flex-wrap items-center justify-between gap-4">
-                  <span className="text-xs font-serif italic text-[#4B5563]">
-                    {SIGNATURE_MEGA_EVENT.imageCaption}
-                  </span>
+                  <div className="space-y-1">
+                    <span className="block text-xs font-serif italic text-[#4B5563]">
+                      {SIGNATURE_MEGA_EVENT.imageCaption}
+                    </span>
+                    <a
+                      href={`mailto:${OFFICIAL_DOMAIN_EMAILS.media.email}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
+                      <span>Sound &amp; Light Bookings: {OFFICIAL_DOMAIN_EMAILS.media.email}</span>
+                    </a>
+                  </div>
                   <button
                     type="button"
                     onClick={() => onSelectProgramInquiry('program', SIGNATURE_MEGA_EVENT.title)}

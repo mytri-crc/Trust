@@ -1,5 +1,9 @@
-import { ArrowRight, Compass, HeartHandshake, Lock, Sun } from 'lucide-react';
-import { COUNSELLING_SECTION_DATA, type CounsellingFocusArea } from '../data/trustContent';
+import { ArrowRight, Compass, HeartHandshake, Lock, Mail, Sun } from 'lucide-react';
+import {
+  COUNSELLING_SECTION_DATA,
+  OFFICIAL_DOMAIN_EMAILS,
+  type CounsellingFocusArea,
+} from '../data/trustContent';
 import type { InquiryMode } from '../utils/trustLogic';
 import { EditorialImage } from './EditorialImage';
 import { Reveal } from './Reveal';
@@ -85,7 +89,7 @@ export function CounsellingSection({ onRequestCounselling }: CounsellingSectionP
               </div>
             </div>
 
-            <div className="pt-1">
+            <div className="pt-1 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={() =>
@@ -96,6 +100,14 @@ export function CounsellingSection({ onRequestCounselling }: CounsellingSectionP
                 <span>Request Personal or Family Counselling</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
+
+              <a
+                href={`mailto:${OFFICIAL_DOMAIN_EMAILS.counselling.email}`}
+                className="inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold text-[#0F2342] bg-white border border-[#C59B27]/75 hover:bg-[#FAF9F6] rounded transition-colors break-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
+              >
+                <Mail className="w-4 h-4 text-[#C59B27] shrink-0" aria-hidden="true" />
+                <span>{OFFICIAL_DOMAIN_EMAILS.counselling.email}</span>
+              </a>
             </div>
           </div>
 

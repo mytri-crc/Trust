@@ -99,6 +99,64 @@ export const TRUST_REGISTRY: TrustRegistryDetails = {
   ],
 };
 
+export interface OfficialDomainEmailEntry {
+  key: 'info' | 'counselling' | 'media' | 'audiobooks' | 'donate' | 'office';
+  label: string;
+  department: string;
+  email: string;
+}
+
+export const OFFICIAL_DOMAIN_EMAILS: Record<
+  OfficialDomainEmailEntry['key'],
+  OfficialDomainEmailEntry
+> = {
+  info: {
+    key: 'info',
+    label: 'General Inquiries & Footer',
+    department: 'General Contact',
+    email: 'info@mytricrctrust.in',
+  },
+  counselling: {
+    key: 'counselling',
+    label: 'Counselling & Request Counselling',
+    department: 'Counselling Ministry',
+    email: 'counselling@mytricrctrust.in',
+  },
+  media: {
+    key: 'media',
+    label: 'Media, Drama, Sound & Light & RABBI',
+    department: 'Media & Broadcast',
+    email: 'media@mytricrctrust.in',
+  },
+  audiobooks: {
+    key: 'audiobooks',
+    label: 'Audiobooks & Kannada Literature',
+    department: 'Audio Books & Resources',
+    email: 'audiobooks@mytricrctrust.in',
+  },
+  donate: {
+    key: 'donate',
+    label: 'Donations & Support Inquiries',
+    department: 'Donations & Support',
+    email: 'donate@mytricrctrust.in',
+  },
+  office: {
+    key: 'office',
+    label: 'Office, Governance & Leadership',
+    department: 'Trust Office Administration',
+    email: 'office@mytricrctrust.in',
+  },
+};
+
+export const OFFICIAL_EMAIL_DIRECTORY: OfficialDomainEmailEntry[] = [
+  OFFICIAL_DOMAIN_EMAILS.info,
+  OFFICIAL_DOMAIN_EMAILS.counselling,
+  OFFICIAL_DOMAIN_EMAILS.media,
+  OFFICIAL_DOMAIN_EMAILS.audiobooks,
+  OFFICIAL_DOMAIN_EMAILS.donate,
+  OFFICIAL_DOMAIN_EMAILS.office,
+];
+
 export const HERO_MEDIA = {
   imageSrc: '',
   imageAlt: 'Mytri Creations Cultural, Religious and Counselling Trust banner',
@@ -237,6 +295,7 @@ export interface MediaCentreCategoryItem {
   actionHref?: string;
   inquiryMode?: ContactRequestTypeKey;
   inquirySubject?: string;
+  contactEmail: string;
 }
 
 export const MEDIA_CENTRE_SECTIONS: MediaCentreCategoryItem[] = [
@@ -253,6 +312,7 @@ export const MEDIA_CENTRE_SECTIONS: MediaCentreCategoryItem[] = [
     ],
     actionLabel: 'Watch Official Videos',
     actionHref: '#videos',
+    contactEmail: OFFICIAL_DOMAIN_EMAILS.media.email,
   },
   {
     id: 'audio-programmes',
@@ -267,6 +327,7 @@ export const MEDIA_CENTRE_SECTIONS: MediaCentreCategoryItem[] = [
     ],
     actionLabel: 'View Religious Activities',
     actionHref: '#vision-mission',
+    contactEmail: OFFICIAL_DOMAIN_EMAILS.audiobooks.email,
   },
   {
     id: 'stage-productions',
@@ -281,6 +342,7 @@ export const MEDIA_CENTRE_SECTIONS: MediaCentreCategoryItem[] = [
     ],
     actionLabel: 'View Stage Photographs',
     actionHref: '#gallery',
+    contactEmail: OFFICIAL_DOMAIN_EMAILS.media.email,
   },
   {
     id: 'television-programmes',
@@ -296,6 +358,7 @@ export const MEDIA_CENTRE_SECTIONS: MediaCentreCategoryItem[] = [
     ],
     actionLabel: 'Explore Broadcast Legacy',
     actionHref: '#legacy',
+    contactEmail: OFFICIAL_DOMAIN_EMAILS.media.email,
   },
   {
     id: 'future-audio-book-releases',
@@ -311,6 +374,7 @@ export const MEDIA_CENTRE_SECTIONS: MediaCentreCategoryItem[] = [
     actionLabel: 'Contact for Audio Book Permission',
     inquiryMode: 'general',
     inquirySubject: 'Permission / Inquiry — Future Kannada Audio Book Releases',
+    contactEmail: OFFICIAL_DOMAIN_EMAILS.audiobooks.email,
   },
 ];
 
@@ -715,6 +779,7 @@ export interface ContactRequestOption {
   shortLabel: string;
   description: string;
   messagePlaceholder: string;
+  directEmail: string;
 }
 
 export const CONTACT_REQUEST_TYPES: ContactRequestOption[] = [
@@ -726,6 +791,7 @@ export const CONTACT_REQUEST_TYPES: ContactRequestOption[] = [
       'Invite our ensemble for "Vijayavantharu (Victorious Ones)", biblical stage dramas, or church and institutional outreach across Karnataka.',
     messagePlaceholder:
       'Share preferred dates, venue capacity, city, language preference, and program goals.',
+    directEmail: OFFICIAL_DOMAIN_EMAILS.media.email,
   },
   {
     key: 'counselling',
@@ -735,6 +801,7 @@ export const CONTACT_REQUEST_TYPES: ContactRequestOption[] = [
       'Arrange a confidential individual, youth, or family counselling conversation with our care team.',
     messagePlaceholder:
       'Share a brief overview of your situation and preferred days or times for a confidential session.',
+    directEmail: OFFICIAL_DOMAIN_EMAILS.counselling.email,
   },
   {
     key: 'volunteer',
@@ -744,6 +811,7 @@ export const CONTACT_REQUEST_TYPES: ContactRequestOption[] = [
       'Serve alongside us as a writer, actor/performer, voice artist/reader, or qualified counsellor.',
     messagePlaceholder:
       'Share your area of gifting (writing, acting, voice reading, or counselling), experience, and city.',
+    directEmail: OFFICIAL_DOMAIN_EMAILS.office.email,
   },
   {
     key: 'partnership',
@@ -753,6 +821,7 @@ export const CONTACT_REQUEST_TYPES: ContactRequestOption[] = [
       'Partner with Mytri Creations Trust as a local church to support drama outreach, media, and counselling.',
     messagePlaceholder:
       'Share your church name, pastor/leadership contact, and how your congregation would like to partner.',
+    directEmail: OFFICIAL_DOMAIN_EMAILS.donate.email,
   },
   {
     key: 'general',
@@ -762,6 +831,7 @@ export const CONTACT_REQUEST_TYPES: ContactRequestOption[] = [
       'Contact the Trust office regarding charitable stewardship, broadcast archives, or general questions.',
     messagePlaceholder:
       'Share how you would like to connect with or support Mytri Creations Cultural, Religious and Counselling Trust.',
+    directEmail: OFFICIAL_DOMAIN_EMAILS.info.email,
   },
 ];
 
