@@ -104,7 +104,7 @@ export function HeroSection({ onExploreMission, onRequestCounselling }: HeroSect
                   <span className="font-serif italic text-[#D8B142]">
                     Cultural · Religious · Counselling
                   </span>
-                  <span>Mysore, Karnataka</span>
+                  <span>Mysuru, Karnataka</span>
                 </figcaption>
               </figure>
             </div>

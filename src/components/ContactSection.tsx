@@ -210,8 +210,15 @@ export function ContactSection({
                   <div className="flex items-start gap-3">
                     <Phone className="w-4 h-4 text-[#0F2342] mt-1 shrink-0" aria-hidden="true" />
                     <div>
-                      <dt className="font-semibold text-[#0F2342]">Contact Number</dt>
-                      <dd className="text-[#4B5563] tabular-nums mt-0.5">
+                      <dt className="font-semibold text-[#0F2342]">Contact Numbers</dt>
+                      <dd className="text-[#4B5563] tabular-nums mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <a
+                          href={`tel:${TRUST_REGISTRY.secondaryPhone.replace(/\s+/g, '')}`}
+                          className="hover:text-[#0F2342] underline decoration-[#C59B27]/60 underline-offset-4"
+                        >
+                          {TRUST_REGISTRY.secondaryPhone}
+                        </a>
+                        <span aria-hidden="true" className="text-[#9CA3AF]">/</span>
                         <a
                           href={`tel:${TRUST_REGISTRY.phone.replace(/\s+/g, '')}`}
                           className="hover:text-[#0F2342] underline decoration-[#C59B27]/60 underline-offset-4"

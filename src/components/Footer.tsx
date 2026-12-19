@@ -112,8 +112,15 @@ export function Footer({ onNavigateHref }: FooterProps) {
                 </dd>
               </div>
               <div className="pb-3 border-b border-[#FAF9F6]/10">
-                <dt className="text-xs text-[#FAF9F6]/70">Contact Number</dt>
-                <dd className="tabular-nums mt-0.5">
+                <dt className="text-xs text-[#FAF9F6]/70">Contact Numbers</dt>
+                <dd className="tabular-nums mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <a
+                    href={`tel:${TRUST_REGISTRY.secondaryPhone.replace(/\s+/g, '')}`}
+                    className="hover:text-[#D8B142] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors"
+                  >
+                    {TRUST_REGISTRY.secondaryPhone}
+                  </a>
+                  <span aria-hidden="true" className="text-[#FAF9F6]/45">/</span>
                   <a
                     href={`tel:${TRUST_REGISTRY.phone.replace(/\s+/g, '')}`}
                     className="hover:text-[#D8B142] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors"

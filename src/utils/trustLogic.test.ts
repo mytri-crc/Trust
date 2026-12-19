@@ -24,6 +24,9 @@ import {
   CONTACT_REQUEST_TYPES,
   OFFICIAL_DOMAIN_EMAILS,
   OFFICIAL_EMAIL_DIRECTORY,
+  THREE_CORE_MINISTRY_WINGS,
+  UPCOMING_MEGA_EVENT,
+  UPCOMING_MEGA_EVENT_KN,
 } from '../data/trustContent';
 import {
   filterProgramsByPillar,
@@ -83,7 +86,7 @@ test('filterProgramsByPillar returns all items for all and filters accurately fo
 
 test('getMilestoneById resolves matching milestone and falls back safely to first', () => {
   const rabbiEra = getMilestoneById(LEGACY_MILESTONES, 'rabbi-television');
-  assert.equal(rabbiEra.year, 'Television Ministry');
+  assert.equal(rabbiEra.year, '2012');
   const fallback = getMilestoneById(LEGACY_MILESTONES, 'non-existent-id');
   assert.equal(fallback.id, LEGACY_MILESTONES[0].id);
 });
@@ -179,9 +182,10 @@ test('TRUST_REGISTRY matches official letterhead branding, scripture motto, and 
   assert.equal(TRUST_REGISTRY.scriptureMotto.reference, 'Revelation 22:12');
   assert.equal(
     TRUST_REGISTRY.officialAddress,
-    '#E 150, 2nd Stage, KHB, Kuvempu Nagar, Mysore, Karnataka 570023'
+    '#E160, 2nd Stage, KHB, Kuvempu Nagar, Mysuru, Karnataka 570023'
   );
-  assert.equal(TRUST_REGISTRY.phone, '+91 9180149293');
+  assert.equal(TRUST_REGISTRY.phone, '+91 91801 49293');
+  assert.equal(TRUST_REGISTRY.secondaryPhone, '+91 96111 28551');
   assert.equal(TRUST_REGISTRY.email, 'info@mytricrctrust.in');
   assert.equal(TRUST_REGISTRY.registrationNumber, '');
   for (const channel of TRUST_REGISTRY.socialChannels) {
@@ -309,17 +313,41 @@ test('Official write-up updates (Rabbi 312 eps, Divya Ashirvada 750 eps, St. Tho
   assert.match(LEGACY_INTRO.heritageNote, /St\. Thomas/);
   assert.match(LEGACY_INTRO.heritageNote, /52 AD/);
 
-  assert.equal(LEGACY_MILESTONES.length, 4);
+  assert.equal(LEGACY_MILESTONES.length, 6);
+  const year1997 = LEGACY_MILESTONES.find((m) => m.id === 'sound-light-1997');
+  assert.ok(year1997);
+  assert.equal(year1997.year, '1997');
+  assert.match(year1997.summary, /Mitralaya School Ground.*200 children/);
+  assert.match(year1997.summary, /Cathedral School Ground.*400 artists/);
+
+  const year2002 = LEGACY_MILESTONES.find((m) => m.id === 'community-gejjalagere-2002');
+  assert.ok(year2002);
+  assert.equal(year2002.year, '2002');
+  assert.match(year2002.summary, /Gejjalagere, Maddur Taluk, Mandya/);
+  assert.match(year2002.summary, /Chinnara Angala/);
+  assert.match(year2002.summary, /Sarvodaya Yuvaka Sangha/);
+  assert.match(year2002.summary, /Karunya Mahila Vedike/);
+
+  const year2009 = LEGACY_MILESTONES.find((m) => m.id === 'telefilm-2008-2009');
+  assert.ok(year2009);
+  assert.equal(year2009.year, '2009');
+  assert.match(year2009.summary, /165-minute/);
+  assert.match(year2009.summary, /DD-1 Bengaluru & Chandana TV/);
+  assert.match(year2009.summary, /8 parts during Lent/);
+
   const rabbi = LEGACY_MILESTONES.find((m) => m.id === 'rabbi-television');
   assert.ok(rabbi);
+  assert.match(rabbi.summary, /April 17, 2012/);
   assert.match(rabbi.summary, /Doordarshan \(DD-1\)/);
-  assert.match(rabbi.summary, /Chandana/);
+  assert.match(rabbi.summary, /Chandana TV/);
   assert.match(rabbi.summary, /312 episodes/);
   assert.match(rabbi.summary, /7:30 PM to 8:00 PM/);
 
   const divya = LEGACY_MILESTONES.find((m) => m.id === 'divya-ashirvada-television');
   assert.ok(divya);
-  assert.match(divya.summary, /Janata Kannada News Channel/);
+  assert.match(divya.title, /Divya Asheervada – Chinthana Manthana/);
+  assert.match(divya.summary, /Janatha Kannada News Channel/);
+  assert.match(divya.summary, /MYTRI Prayer Tower/);
   assert.match(divya.summary, /750 episodes/);
   assert.match(divya.summary, /6:30 AM to 7:00 AM/);
 
@@ -642,7 +670,112 @@ test('Official @mytricrctrust.in domain emails are mapped accurately across sect
       /@gmail\.com/i,
       `Found legacy Gmail address in ${path.relative(projectRoot, filePath)}`
     );
+    assert.doesNotMatch(
+      content,
+      /Trust Deed Registration No\. Placeholder/i,
+      `Found registration placeholder in ${path.relative(projectRoot, filePath)}`
+    );
   }
+});
+
+test('THREE_CORE_MINISTRY_WINGS exposes Cultural & Sound & Light, Digital Library & Audiobooks, and Online Counselling Centre', () => {
+  assert.equal(THREE_CORE_MINISTRY_WINGS.length, 3);
+  assert.deepEqual(
+    THREE_CORE_MINISTRY_WINGS.map((w) => ({ title: w.title, email: w.contactEmail })),
+    [
+      { title: 'Cultural & Sound & Light Ministry', email: 'media@mytricrctrust.in' },
+      { title: 'Digital Christian Literature Library & Audiobooks', email: 'audiobooks@mytricrctrust.in' },
+      { title: 'Online Counselling Centre', email: 'counselling@mytricrctrust.in' },
+    ]
+  );
+  assert.match(THREE_CORE_MINISTRY_WINGS[0].description, /Kannada & English/);
+  assert.match(THREE_CORE_MINISTRY_WINGS[1].description, /Kannada & English Christian books/);
+  assert.match(THREE_CORE_MINISTRY_WINGS[2].description, /all communities/);
+});
+
+test('UPCOMING_MEGA_EVENT includes verified poster, event details, prayer request, WhatsApp link, phone numbers, donate routing, and hash anchors', () => {
+  assert.equal(UPCOMING_MEGA_EVENT.badge, 'UPCOMING MEGA PROGRAM');
+  assert.equal(UPCOMING_MEGA_EVENT.title, 'The Victorious (Sound and Light Live Show)');
+  assert.equal(UPCOMING_MEGA_EVENT.scriptureQuote, '“Behold I am coming soon”');
+  assert.equal(UPCOMING_MEGA_EVENT.scriptureReference, 'Rev. 22:12');
+  assert.equal(UPCOMING_MEGA_EVENT.date, '09/01/2027 (Saturday)');
+  assert.equal(UPCOMING_MEGA_EVENT.time, '5:00 pm to 8:00 pm');
+  assert.equal(UPCOMING_MEGA_EVENT.venue, 'Karnataka Kala Mandira, Mysore');
+  assert.equal(
+    UPCOMING_MEGA_EVENT.prayerRequestNote,
+    'We kindly request your earnest prayers for the success of this program, the entire team, and that many lives will be touched and blessed through this ministry.'
+  );
+  assert.equal(
+    UPCOMING_MEGA_EVENT.whatsappPrayerGroupUrl,
+    'https://chat.whatsapp.com/CZGqKiSofKgLA5T5YOKu1w?s=cl&p=a&iam=2'
+  );
+  assert.deepEqual(UPCOMING_MEGA_EVENT.phones, ['+91 96111 28551', '+91 91801 49293']);
+  assert.equal(UPCOMING_MEGA_EVENT.donateEmail, 'donate@mytricrctrust.in');
+  assert.equal(
+    getDirectEmailForInquiry('general', UPCOMING_MEGA_EVENT.supportSubject),
+    'donate@mytricrctrust.in'
+  );
+
+  // Poster asset must exist in public/ and be non-empty
+  assert.equal(UPCOMING_MEGA_EVENT.posterSrc, 'assets/aistudio/IMG-20261219-WA0028_b450e0fd.jpg');
+  const fullPosterPath = path.join(process.cwd(), 'public', UPCOMING_MEGA_EVENT.posterSrc);
+  assert.equal(fs.existsSync(fullPosterPath), true);
+  assert.ok(fs.statSync(fullPosterPath).size > 0);
+
+  // Hash anchor routes
+  assert.deepEqual(resolveRouteFromHash('#upcoming-event'), {
+    page: 'home',
+    anchorId: 'upcoming-event',
+  });
+  assert.deepEqual(resolveRouteFromHash('#next-program'), {
+    page: 'home',
+    anchorId: 'upcoming-event',
+  });
+  assert.deepEqual(resolveRouteFromHash('#events'), {
+    page: 'vision-mission',
+    anchorId: 'upcoming-event',
+  });
+  assert.deepEqual(resolveRouteFromHash('#programs'), {
+    page: 'vision-mission',
+    anchorId: 'upcoming-event',
+  });
+});
+
+test('UPCOMING_MEGA_EVENT_KN includes verified Kannada poster, exact Kannada text, WhatsApp link, phone numbers, and donate routing', () => {
+  assert.equal(UPCOMING_MEGA_EVENT_KN.lang, 'kn');
+  assert.equal(UPCOMING_MEGA_EVENT_KN.badge, 'ಮುಂದಿನ ಬೃಹತ್ ಕಾರ್ಯಕ್ರಮ');
+  assert.equal(UPCOMING_MEGA_EVENT_KN.title, 'ಜಯಶಾಲಿಗಳು (ಬೆಳಕು ಮತ್ತು ಧ್ವನಿ ಲೈವ್ ಶೋ)');
+  assert.equal(UPCOMING_MEGA_EVENT_KN.scriptureQuote, '“ಇಗೋ ನಾನು ಬೇಗನೆ ಬರುತ್ತೇನೆ”');
+  assert.equal(UPCOMING_MEGA_EVENT_KN.scriptureReference, 'ಪ್ರಕಟಣೆ: 22:12');
+  assert.equal(UPCOMING_MEGA_EVENT_KN.date, '09/01/2027 (ಶನಿವಾರ)');
+  assert.equal(UPCOMING_MEGA_EVENT_KN.time, 'ಸಂಜೆ 5:00 ರಿಂದ 8:00 ರವರೆಗೆ');
+  assert.equal(UPCOMING_MEGA_EVENT_KN.venue, 'ಕರ್ನಾಟಕ ಕಲಾ ಮಂದಿರ, ಮೈಸೂರು');
+  assert.equal(
+    UPCOMING_MEGA_EVENT_KN.prayerRequestNote,
+    'ಈ ಕಾರ್ಯಕ್ರಮದ ಯಶಸ್ಸಿಗಾಗಿ, ಇಡೀ ತಂಡಕ್ಕಾಗಿ ಹಾಗೂ ಈ ಸೇವೆಯ ಮೂಲಕ ಅನೇಕರ ಜೀವನಗಳು ಆಶೀರ್ವದಿಸಲ್ಪಡುವಂತೆ ನಿಮ್ಮ ನಿರಂತರ ಪ್ರಾರ್ಥನೆಗಳನ್ನು ನಾವು ವಿನಂತಿಸುತ್ತೇವೆ.'
+  );
+  assert.equal(UPCOMING_MEGA_EVENT_KN.whatsappPrayerGroupLabel, 'ಪ್ರತಿದಿನದ ಪ್ರಾರ್ಥನಾ ಗುಂಪಿಗೆ ಸೇರಿ');
+  assert.equal(
+    UPCOMING_MEGA_EVENT_KN.registerCtaLabel,
+    'ಪಾಸ್‌ಗಳಿಗಾಗಿ ಸಂಪರ್ಕಿಸಿ / ನೋಂದಾಯಿಸಿ'
+  );
+  assert.equal(UPCOMING_MEGA_EVENT_KN.supportCtaLabel, 'ಸಹಕಾರ ನೀಡಿ / ದೇಣಿಗೆ');
+  assert.equal(
+    UPCOMING_MEGA_EVENT_KN.whatsappPrayerGroupUrl,
+    'https://chat.whatsapp.com/CZGqKiSofKgLA5T5YOKu1w?s=cl&p=a&iam=2'
+  );
+  assert.deepEqual(UPCOMING_MEGA_EVENT_KN.phones, ['+91 96111 28551', '+91 91801 49293']);
+  assert.equal(UPCOMING_MEGA_EVENT_KN.donateEmail, 'donate@mytricrctrust.in');
+  assert.equal(
+    getDirectEmailForInquiry('general', UPCOMING_MEGA_EVENT_KN.supportSubject),
+    'donate@mytricrctrust.in'
+  );
+
+  // Kannada poster asset must exist in public/ and be non-empty
+  assert.equal(UPCOMING_MEGA_EVENT_KN.posterSrc, 'assets/aistudio/1797676685474_19e8d25a.png');
+  const fullPosterPath = path.join(process.cwd(), 'public', UPCOMING_MEGA_EVENT_KN.posterSrc);
+  assert.equal(fs.existsSync(fullPosterPath), true);
+  assert.ok(fs.statSync(fullPosterPath).size > 0);
 });
 
 

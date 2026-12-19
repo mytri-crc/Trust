@@ -42,6 +42,12 @@ export function resolveRouteFromHash(hash: string): { page: PageRoute; anchorId?
   if (normalized === 'partnership') {
     return { page: 'vision-mission', anchorId: 'partnership' };
   }
+  if (normalized === 'upcoming-event' || normalized === 'next-program') {
+    return { page: 'home', anchorId: 'upcoming-event' };
+  }
+  if (normalized === 'events' || normalized === 'programs') {
+    return { page: 'vision-mission', anchorId: 'upcoming-event' };
+  }
   if (
     normalized === 'legacy' ||
     normalized === 'leadership' ||

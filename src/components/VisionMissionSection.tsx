@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Mail, Youtube } from 'lucide-react';
+import { ArrowUpRight, BookOpen, HeartHandshake, Mail, Theater, Youtube } from 'lucide-react';
 import {
   AUTHORS_RESEARCHERS_INVITATION,
   CORE_OUTREACH_CARDS,
@@ -8,8 +8,10 @@ import {
   OFFICIAL_OBJECTIVES,
   PILLAR_FILTERS,
   SIGNATURE_MEGA_EVENT,
+  THREE_CORE_MINISTRY_WINGS,
   TRUST_REGISTRY,
   VISION_BANNER,
+  type CoreMinistryWingCard,
   type MinistryPillarKey,
   type OfficialObjectiveItem,
 } from '../data/trustContent';
@@ -17,6 +19,7 @@ import { OFFICIAL_YOUTUBE_CHANNEL } from '../data/youtubeCatalog';
 import { filterProgramsByPillar, type InquiryMode } from '../utils/trustLogic';
 import { EditorialImage } from './EditorialImage';
 import { Reveal } from './Reveal';
+import { UpcomingEventSection } from './UpcomingEventSection';
 
 function CrossVisionEmblem() {
   return (
@@ -98,6 +101,17 @@ function AuthorScrollChristianIcon() {
   );
 }
 
+function renderCoreWingIcon(id: CoreMinistryWingCard['id']) {
+  switch (id) {
+    case 'cultural-sound-light':
+      return <Theater className="w-5 h-5 text-[#0F2342]" aria-hidden="true" />;
+    case 'digital-library-audiobooks':
+      return <BookOpen className="w-5 h-5 text-[#0F2342]" aria-hidden="true" />;
+    case 'online-counselling-centre':
+      return <HeartHandshake className="w-5 h-5 text-[#0F2342]" aria-hidden="true" />;
+  }
+}
+
 interface VisionMissionSectionProps {
   onSelectProgramInquiry: (mode: InquiryMode, prefillSubject?: string) => void;
 }
@@ -112,6 +126,13 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
   return (
     <section id="vision-mission" className="scroll-mt-16 py-16 sm:py-24 bg-[#FAF9F6]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top Featured Card: Upcoming Mega Program */}
+        <UpcomingEventSection
+          variant="featured-card"
+          onRegisterPasses={onSelectProgramInquiry}
+          onSupportDonate={onSelectProgramInquiry}
+        />
+
         {/* Section Heading */}
         <Reveal>
           <div className="max-w-4xl mb-10">
@@ -500,6 +521,87 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
                     <p className="text-sm sm:text-base leading-relaxed text-[#1F2937]">
                       {card.description}
                     </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        {/* 4b. Three Core Ministry Wings (Clean 3-Card Sub-Section) */}
+        <Reveal delay={0.09}>
+          <div id="core-ministry-wings" className="scroll-mt-20 mb-14 pt-10 border-t border-[#E6E0D3]">
+            <div className="max-w-3xl mb-8">
+              <p className="text-xs font-semibold tracking-widest uppercase text-[#856108] mb-1.5">
+                Vision &amp; Mission · Three Core Ministry Wings
+              </p>
+              <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F2342]">
+                Three Core Ministry Wings
+              </h3>
+              <p className="text-sm sm:text-base text-[#4B5563] mt-1.5">
+                Cultural &amp; Sound &amp; Light Ministry, Digital Christian Literature Library &amp;
+                Audiobooks, and the Online Counselling Centre serving communities in faith and care.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+              {THREE_CORE_MINISTRY_WINGS.map((wing) => (
+                <article
+                  key={wing.id}
+                  className="bg-white border border-[#C59B27]/55 rounded-xl overflow-hidden flex flex-col justify-between shadow-[0_10px_28px_-14px_rgba(15,35,66,0.1)]"
+                >
+                  <div>
+                    <div className="h-1 w-full bg-[#0F2342]" aria-hidden="true" />
+                    <div className="p-6 sm:p-7 space-y-4">
+                      <div className="flex items-start gap-3.5">
+                        <span className="w-11 h-11 rounded-lg border border-[#C59B27]/45 bg-[#F3F0E8] flex items-center justify-center shrink-0">
+                          {renderCoreWingIcon(wing.id)}
+                        </span>
+                        <div>
+                          <p className="text-[11px] font-semibold tracking-widest uppercase text-[#856108]">
+                            Wing {wing.indexNumber} · {wing.subtitle}
+                          </p>
+                          <h4 className="font-serif text-xl font-semibold text-[#0F2342] mt-0.5 leading-snug">
+                            {wing.title}
+                          </h4>
+                        </div>
+                      </div>
+
+                      <p className="text-sm sm:text-base leading-relaxed text-[#1F2937]">
+                        {wing.description}
+                      </p>
+
+                      <ul className="space-y-2 text-xs sm:text-sm text-[#0F2342] bg-[#FAF9F6] border border-[#E6E0D3] rounded-lg p-3.5">
+                        {wing.highlights.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <span
+                              aria-hidden="true"
+                              className="inline-block w-1.5 h-1.5 rounded-full bg-[#C59B27] mt-1.5 shrink-0"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-[#E6E0D3] flex flex-col gap-3">
+                    <a
+                      href={`mailto:${wing.contactEmail}`}
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
+                      <span>{wing.contactEmail}</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => onSelectProgramInquiry(wing.inquiryMode, wing.inquirySubject)}
+                      className="inline-flex items-center justify-center gap-1.5 w-full px-4 py-2 text-xs sm:text-sm font-semibold text-[#FAF9F6] bg-[#0F2342] hover:bg-[#17325C] rounded transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
+                    >
+                      <span>{wing.ctaLabel}</span>
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
                   </div>
                 </article>
               ))}

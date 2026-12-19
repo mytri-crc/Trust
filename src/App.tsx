@@ -8,6 +8,7 @@ import { ArrowLeft } from 'lucide-react';
 import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { UpcomingEventSection } from './components/UpcomingEventSection';
 import { HomeOverviewSection } from './components/HomeOverviewSection';
 import { LegacySection } from './components/LegacySection';
 import { MediaArchiveStrip } from './components/MediaArchiveStrip';
@@ -142,6 +143,11 @@ export default function App() {
               <HeroSection
                 onExploreMission={(page) => navigateToPage(page)}
                 onRequestCounselling={(mode) => navigateToContact(mode)}
+              />
+              <UpcomingEventSection
+                variant="home"
+                onRegisterPasses={(mode, subject) => navigateToContact(mode, subject)}
+                onSupportDonate={(mode, subject) => navigateToContact(mode, subject)}
               />
               <HomeOverviewSection onNavigateHref={navigateToHref} />
             </>

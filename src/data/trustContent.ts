@@ -60,6 +60,7 @@ export interface TrustRegistryDetails {
   registrationNumber: string;
   officialAddress: string;
   phone: string;
+  secondaryPhone: string;
   email: string;
   officeHours: string;
   socialChannels: SocialChannelPlaceholder[];
@@ -77,8 +78,9 @@ export const TRUST_REGISTRY: TrustRegistryDetails = {
   logoSrc: 'assets/aistudio/mytri-creations-logo-transparent.png',
   registrationLabel: 'Registered Public Charitable Trust',
   registrationNumber: '',
-  officialAddress: '#E 150, 2nd Stage, KHB, Kuvempu Nagar, Mysore, Karnataka 570023',
-  phone: '+91 9180149293',
+  officialAddress: '#E160, 2nd Stage, KHB, Kuvempu Nagar, Mysuru, Karnataka 570023',
+  phone: '+91 91801 49293',
+  secondaryPhone: '+91 96111 28551',
   email: 'info@mytricrctrust.in',
   officeHours: 'Monday – Saturday · 9:30 AM to 6:00 PM IST',
   socialChannels: [
@@ -188,54 +190,80 @@ export const LEGACY_MILESTONES: TimelineMilestone[] = [
   {
     id: 'stage-outreach-1996',
     year: '1996',
-    eraLabel: 'Stage & Sound-and-Light Outreach',
-    title: 'Kalamandira Auditoriums & Bengaluru Sound-and-Light Productions',
+    eraLabel: 'Beginning of Biblical Drama Productions',
+    title: 'Beginning of Biblical Drama Productions & Kalamandira Auditoriums',
     summary:
-      'Staged impactful Christian plays at the Kalamandira auditoriums in Mysuru and Mandya, and produced large-scale "Sound and Light" shows in Bengaluru—uniting dramatic storytelling, music, and stage craft to present the Gospel to thousands.',
+      'Beginning of biblical drama productions in 1996, staging impactful Christian plays at the Kalamandira auditoriums in Mysuru and Mandya alongside large-scale Sound and Light outreach in Bengaluru—uniting dramatic storytelling, music, and stage craft to present the Gospel to thousands.',
     impactFigure: '1996',
-    impactContext: 'Mysuru & Mandya Kalamandira Auditoriums · Large-scale Sound & Light shows in Bengaluru',
+    impactContext: 'Beginning of biblical drama productions · Mysuru & Mandya Kalamandira Auditoriums',
     imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.23.59_0fd8f3a8.jpeg',
     imageAlt: 'Archival stage drama production by Mytri Creations Trust',
-    figureCaption: 'Fig. 1 — Stage plays at Kalamandira auditoriums and Sound-and-Light outreach in Bengaluru.',
+    figureCaption: 'Fig. 1 — Beginning of biblical drama productions and Kalamandira auditorium outreach (1996).',
+  },
+  {
+    id: 'sound-light-1997',
+    year: '1997',
+    eraLabel: 'Bengaluru Mega Sound & Light',
+    title: '"2000 Years Ago" Sound & Light — Mitralaya & Cathedral School Grounds',
+    summary:
+      'Presented landmark "2000 Years Ago" Sound & Light productions at Mitralaya School Ground (featuring 200 children) and Cathedral School Ground (featuring 400 artists) in Bengaluru, bringing Biblical history to vast civic audiences.',
+    impactFigure: '200 & 400',
+    impactContext: 'Mitralaya School Ground (200 children) & Cathedral School Ground (400 artists), Bengaluru',
+    imageSrc: 'assets/aistudio/WhatsApp_Image_2026-11-24_at_23.24.08_57307f33.jpeg',
+    imageAlt: 'Archival biblical stage drama tableau performed by Mytri Creations Trust',
+    figureCaption: 'Fig. 2 — "2000 Years Ago" Sound & Light productions in Bengaluru (1997).',
+  },
+  {
+    id: 'community-gejjalagere-2002',
+    year: '2002',
+    eraLabel: 'Rural Community Development · Mandya',
+    title: 'Community Initiatives at Gejjalagere, Maddur Taluk, Mandya',
+    summary:
+      'Launched holistic rural community initiatives at Gejjalagere, Maddur Taluk, Mandya—including Free tuition for students, Chinnara Angala daycare for young children, Sarvodaya Yuvaka Sangha youth fellowship, and Karunya Mahila Vedike women’s empowerment group.',
+    impactFigure: '2002',
+    impactContext: 'Gejjalagere, Maddur Taluk, Mandya · Free tuition, Chinnara Angala daycare, Sarvodaya Yuvaka Sangha & Karunya Mahila Vedike',
+    imageSrc: '',
+    imageAlt: 'Community initiatives archival record for Gejjalagere, Maddur Taluk, Mandya',
+    figureCaption: 'Fig. 3 — Community initiatives at Gejjalagere, Maddur Taluk, Mandya (2002).',
   },
   {
     id: 'telefilm-2008-2009',
-    year: '2008–2009',
-    eraLabel: 'Feature Tele-Film',
-    title: 'Eradu Savira Varshagala Hinde (Two Thousand Years Ago)',
+    year: '2009',
+    eraLabel: 'Feature Tele-Film · DD-1 Bengaluru & Chandana TV',
+    title: 'Eradu Savira Varshagala Hinde ("2000 Years Ago") — 165-Min Telefilm',
     summary:
-      'Produced a full-length, 165-minute Bible-based tele-film titled "Eradu Savira Varshagala Hinde" (Two Thousand Years Ago), bringing the life and message of Lord Jesus Christ to television audiences across the region in 2009.',
-    impactFigure: '165 Min',
-    impactContext: 'Full-length Bible-based feature tele-film broadcast on television in 2009',
+      'Produced the full-length, 165-minute Bible-based tele-film "Eradu Savira Varshagala Hinde" ("2000 Years Ago"), telecast on DD-1 Bengaluru & Chandana TV in 8 parts during Lent in 2009.',
+    impactFigure: '165 Min · 8 Parts',
+    impactContext: 'Telecast on DD-1 Bengaluru & Chandana TV (8 parts during Lent · 2009)',
     imageSrc: '',
     imageAlt: 'Archival frame for Eradu Savira Varshagala Hinde feature tele-film',
-    figureCaption: 'Fig. 2 — Feature-length 165-minute biblical tele-film broadcast on television in 2009.',
+    figureCaption: 'Fig. 4 — 165-minute telefilm "2000 Years Ago" telecast on DD-1 Bengaluru & Chandana TV (8 parts during Lent).',
   },
   {
     id: 'rabbi-television',
-    year: 'Television Ministry',
-    eraLabel: 'Bible-Based Social Drama Serial "RABBI"',
-    title: '"Rabbi" — 312 Episodes on Doordarshan (DD-1) & Chandana',
+    year: '2012',
+    eraLabel: 'Mega Weekend Teleserial "RABBI"',
+    title: '"RABBI" — 312 Episodes on DD-1 & Chandana TV (Started April 17, 2012)',
     summary:
-      'Aired on Doordarshan (DD-1) and Chandana channels for approximately 4 years (312 episodes), broadcast Saturdays and Sundays from 7:30 PM to 8:00 PM. This Bible-based social drama serial frequently ranked in the top spot among Doordarshan’s popular programs.',
+      'Started April 17, 2012 on Doordarshan (DD-1) and Chandana TV channels for approximately 4 years (312 episodes), broadcast Saturdays and Sundays from 7:30 PM to 8:00 PM. This Bible-based social drama serial frequently ranked in the top spot among Doordarshan’s popular programs.',
     impactFigure: '312 Episodes',
-    impactContext: 'Doordarshan (DD-1) & Chandana · ~4 Years · Sat & Sun, 7:30 PM – 8:00 PM',
+    impactContext: 'Started April 17, 2012 · DD-1 & Chandana TV · ~4 Years · Sat & Sun, 7:30 PM – 8:00 PM',
     imageSrc: 'assets/aistudio/With_our_Associate_Director_Moses_def48d66.jpeg',
     imageAlt: 'Television production set with multi-camera rig and Associate Director Moses',
-    figureCaption: 'Fig. 3 — "Rabbi" aired 312 episodes on Doordarshan (DD-1) & Chandana (Sat & Sun, 7:30–8:00 PM).',
+    figureCaption: 'Fig. 5 — Mega weekend teleserial "RABBI" started April 17, 2012 on DD-1 & Chandana TV (312 episodes).',
   },
   {
     id: 'divya-ashirvada-television',
-    year: 'Daily Broadcast',
-    eraLabel: 'Christian Reflection & Discussion Series',
-    title: '"Divya Ashirvada" — 750 Episodes on Janata Kannada News Channel',
+    year: 'Daily · 7-Day',
+    eraLabel: 'Christian Reflection & Prayer Tower Ministry',
+    title: '"Divya Asheervada – Chinthana Manthana" — Janatha Kannada & MYTRI Prayer Tower',
     summary:
-      'Aired on Janata Kannada News Channel for 750 episodes, broadcast daily from 6:30 AM to 7:00 AM, offering early-morning Christian reflection, biblical discussion, and spiritual encouragement to households across Karnataka.',
-    impactFigure: '750 Episodes',
-    impactContext: 'Janata Kannada News Channel · Daily, 6:30 AM – 7:00 AM',
+      'Aired on Janata Kannada News Channel (Janatha Kannada News Channel) for 750 episodes broadcast daily from 6:30 AM to 7:00 AM, continuing as the 7-day "Divya Asheervada – Chinthana Manthana" programme alongside MYTRI Prayer Tower ministry for spiritual reflection and prayer support.',
+    impactFigure: '750 Eps · 7-Day',
+    impactContext: 'Janatha Kannada News Channel (Daily 6:30–7:00 AM · 7-day programme) & MYTRI Prayer Tower',
     imageSrc: 'assets/aistudio/Voice_recording_d95b4d65.jpeg',
     imageAlt: 'Mr. Edward Sham Prasad leading script direction and broadcast preparation',
-    figureCaption: 'Fig. 4 — "Divya Ashirvada" aired 750 episodes on Janata Kannada News Channel (Daily, 6:30–7:00 AM).',
+    figureCaption: 'Fig. 6 — "Divya Asheervada – Chinthana Manthana" on Janatha Kannada News Channel & MYTRI Prayer Tower.',
     objectPosition: 'top',
   },
 ];
@@ -573,6 +601,106 @@ export const AUTHORS_RESEARCHERS_INVITATION = {
   ctaLabel: 'Contact for Audio Book Permission',
 };
 
+export interface UpcomingMegaEventData {
+  lang: 'en' | 'kn';
+  badge: string;
+  sectionEyebrow: string;
+  homeHeading: string;
+  programsHeading: string;
+  title: string;
+  scriptureQuote: string;
+  scriptureReference: string;
+  dateLabel: string;
+  date: string;
+  timeLabel: string;
+  time: string;
+  venueLabel: string;
+  venue: string;
+  prayerRequestHeading: string;
+  prayerRequestNote: string;
+  posterSrc: string;
+  posterAlt: string;
+  whatsappPrayerGroupUrl: string;
+  whatsappPrayerGroupLabel: string;
+  registerCtaLabel: string;
+  registerSubject: string;
+  supportCtaLabel: string;
+  supportSubject: string;
+  passesInfoLabel: string;
+  donateLabel: string;
+  phones: string[];
+  donateEmail: string;
+}
+
+export const UPCOMING_MEGA_EVENT: UpcomingMegaEventData = {
+  lang: 'en',
+  badge: 'UPCOMING MEGA PROGRAM',
+  sectionEyebrow: 'Next Program · Upcoming Event',
+  homeHeading: 'Next Program — The Victorious (Sound and Light Live Show)',
+  programsHeading: 'Featured Event & Upcoming Program',
+  title: 'The Victorious (Sound and Light Live Show)',
+  scriptureQuote: '“Behold I am coming soon”',
+  scriptureReference: 'Rev. 22:12',
+  dateLabel: 'Date',
+  date: '09/01/2027 (Saturday)',
+  timeLabel: 'Time',
+  time: '5:00 pm to 8:00 pm',
+  venueLabel: 'Venue',
+  venue: 'Karnataka Kala Mandira, Mysore',
+  prayerRequestHeading: 'Prayer Request',
+  prayerRequestNote:
+    'We kindly request your earnest prayers for the success of this program, the entire team, and that many lives will be touched and blessed through this ministry.',
+  posterSrc: 'assets/aistudio/IMG-20261219-WA0028_b450e0fd.jpg',
+  posterAlt:
+    'The Victorious (Sound and Light Live Show) — Behold I am coming soon, Rev. 22:12. Date: 09/01/2027 (Saturday), Time: 5:00 pm to 8:00 pm, Venue: Karnataka Kala Mandira, Mysore.',
+  whatsappPrayerGroupUrl:
+    'https://chat.whatsapp.com/CZGqKiSofKgLA5T5YOKu1w?s=cl&p=a&iam=2',
+  whatsappPrayerGroupLabel: 'Join Daily Prayer Group',
+  registerCtaLabel: 'Register / Contact for Passes',
+  registerSubject: 'The Victorious (Sound and Light Live Show) — Pass Registration & Inquiry',
+  supportCtaLabel: 'Support / Donate',
+  supportSubject: 'Support / Donate — The Victorious (09/01/2027)',
+  passesInfoLabel: 'Passes / Info:',
+  donateLabel: 'Donate:',
+  phones: [TRUST_REGISTRY.secondaryPhone, TRUST_REGISTRY.phone],
+  donateEmail: OFFICIAL_DOMAIN_EMAILS.donate.email,
+};
+
+export const UPCOMING_MEGA_EVENT_KN: UpcomingMegaEventData = {
+  lang: 'kn',
+  badge: 'ಮುಂದಿನ ಬೃಹತ್ ಕಾರ್ಯಕ್ರಮ',
+  sectionEyebrow: 'ಮುಂದಿನ ಕಾರ್ಯಕ್ರಮ · Upcoming Event',
+  homeHeading: 'ಮುಂದಿನ ಕಾರ್ಯಕ್ರಮ — ಜಯಶಾಲಿಗಳು (ಬೆಳಕು ಮತ್ತು ಧ್ವನಿ ಲೈವ್ ಶೋ)',
+  programsHeading: 'ಮುಂದಿನ ಬೃಹತ್ ಕಾರ್ಯಕ್ರಮ — ಪೂರ್ಣ ವಿವರಗಳು',
+  title: 'ಜಯಶಾಲಿಗಳು (ಬೆಳಕು ಮತ್ತು ಧ್ವನಿ ಲೈವ್ ಶೋ)',
+  scriptureQuote: '“ಇಗೋ ನಾನು ಬೇಗನೆ ಬರುತ್ತೇನೆ”',
+  scriptureReference: 'ಪ್ರಕಟಣೆ: 22:12',
+  dateLabel: 'ದಿನಾಂಕ',
+  date: '09/01/2027 (ಶನಿವಾರ)',
+  timeLabel: 'ಸಮಯ',
+  time: 'ಸಂಜೆ 5:00 ರಿಂದ 8:00 ರವರೆಗೆ',
+  venueLabel: 'ಸ್ಥಳ',
+  venue: 'ಕರ್ನಾಟಕ ಕಲಾ ಮಂದಿರ, ಮೈಸೂರು',
+  prayerRequestHeading: 'ಪ್ರಾರ್ಥನಾ ಮನವಿ',
+  prayerRequestNote:
+    'ಈ ಕಾರ್ಯಕ್ರಮದ ಯಶಸ್ಸಿಗಾಗಿ, ಇಡೀ ತಂಡಕ್ಕಾಗಿ ಹಾಗೂ ಈ ಸೇವೆಯ ಮೂಲಕ ಅನೇಕರ ಜೀವನಗಳು ಆಶೀರ್ವದಿಸಲ್ಪಡುವಂತೆ ನಿಮ್ಮ ನಿರಂತರ ಪ್ರಾರ್ಥನೆಗಳನ್ನು ನಾವು ವಿನಂತಿಸುತ್ತೇವೆ.',
+  posterSrc: 'assets/aistudio/1797676685474_19e8d25a.png',
+  posterAlt:
+    'ಜಯಶಾಲಿಗಳು (ಬೆಳಕು ಮತ್ತು ಧ್ವನಿ ಲೈವ್ ಶೋ) — ಇಗೋ ನಾನು ಬೇಗನೆ ಬರುತ್ತೇನೆ, ಪ್ರಕಟಣೆ: 22:12. ದಿನಾಂಕ: 09/01/2027 (ಶನಿವಾರ), ಸಮಯ: ಸಂಜೆ 5:00 ರಿಂದ 8:00 ರವರೆಗೆ, ಸ್ಥಳ: ಕರ್ನಾಟಕ ಕಲಾ ಮಂದಿರ, ಮೈಸೂರು.',
+  whatsappPrayerGroupUrl:
+    'https://chat.whatsapp.com/CZGqKiSofKgLA5T5YOKu1w?s=cl&p=a&iam=2',
+  whatsappPrayerGroupLabel: 'ಪ್ರತಿದಿನದ ಪ್ರಾರ್ಥನಾ ಗುಂಪಿಗೆ ಸೇರಿ',
+  registerCtaLabel: 'ಪಾಸ್‌ಗಳಿಗಾಗಿ ಸಂಪರ್ಕಿಸಿ / ನೋಂದಾಯಿಸಿ',
+  registerSubject:
+    'ಜಯಶಾಲಿಗಳು (The Victorious) — ಪಾಸ್‌ಗಳ ನೋಂದಣಿ ಮತ್ತು ವಿಚಾರಣೆ (09/01/2027)',
+  supportCtaLabel: 'ಸಹಕಾರ ನೀಡಿ / ದೇಣಿಗೆ',
+  supportSubject: 'Support / Donate — ಜಯಶಾಲಿಗಳು / The Victorious (09/01/2027)',
+  passesInfoLabel: 'ಪಾಸ್‌ಗಳು / ಮಾಹಿತಿ:',
+  donateLabel: 'ದೇಣಿಗೆ:',
+  phones: [TRUST_REGISTRY.secondaryPhone, TRUST_REGISTRY.phone],
+  donateEmail: OFFICIAL_DOMAIN_EMAILS.donate.email,
+};
+
 export const SIGNATURE_MEGA_EVENT = {
   eyebrow: 'Upcoming Signature Multi-Media Production',
   title: 'Vijayavantharu (Victorious Ones)',
@@ -615,6 +743,73 @@ export const CORE_OUTREACH_CARDS: OutreachMissionCard[] = [
     title: 'Real-Life Believer Testimonies',
     description:
       'Carefully crafted scripts rooted in Scripture and real-life stories of believers, demonstrating that our attitudes and choices carry eternal consequences and serve as a living witness.',
+  },
+];
+
+export interface CoreMinistryWingCard {
+  id: 'cultural-sound-light' | 'digital-library-audiobooks' | 'online-counselling-centre';
+  indexNumber: string;
+  subtitle: string;
+  title: string;
+  description: string;
+  highlights: string[];
+  contactEmail: string;
+  inquiryMode: ContactRequestTypeKey;
+  inquirySubject: string;
+  ctaLabel: string;
+}
+
+export const THREE_CORE_MINISTRY_WINGS: CoreMinistryWingCard[] = [
+  {
+    id: 'cultural-sound-light',
+    indexNumber: '01',
+    subtitle: 'Kannada & English Dramas · Music & Dance',
+    title: 'Cultural & Sound & Light Ministry',
+    description:
+      'Creative Christian outreach presenting Kannada & English stage dramas, large-scale Sound & Light shows, music, and dance programmes.',
+    highlights: [
+      'Kannada & English biblical and social stage dramas',
+      'Large-scale Sound & Light shows for civic and church gatherings',
+      'Music and dance presentations proclaiming the Gospel',
+    ],
+    contactEmail: OFFICIAL_DOMAIN_EMAILS.media.email,
+    inquiryMode: 'program',
+    inquirySubject: 'Cultural & Sound & Light Ministry Program Inquiry',
+    ctaLabel: 'Inquire About Cultural & Sound & Light',
+  },
+  {
+    id: 'digital-library-audiobooks',
+    indexNumber: '02',
+    subtitle: 'Kannada & English Digitisation & Audio',
+    title: 'Digital Christian Literature Library & Audiobooks',
+    description:
+      'Digitisation of valuable Kannada & English Christian books and high-quality audio recordings so enduring Christian literature remains freely accessible.',
+    highlights: [
+      'Digitisation of rare and foundational Kannada & English Christian books',
+      'Professionally recorded Christian audiobook episodes',
+      'Partnering with authors and copyright holders at zero production cost',
+    ],
+    contactEmail: OFFICIAL_DOMAIN_EMAILS.audiobooks.email,
+    inquiryMode: 'general',
+    inquirySubject: 'Digital Christian Literature Library & Audiobooks Inquiry',
+    ctaLabel: 'Inquire About Digital Library & Audiobooks',
+  },
+  {
+    id: 'online-counselling-centre',
+    indexNumber: '03',
+    subtitle: 'Accessible Care for All Communities',
+    title: 'Online Counselling Centre',
+    description:
+      'Providing accessible emotional, family, relationship, and spiritual counselling for individuals and families across all communities.',
+    highlights: [
+      'Emotional encouragement and family counselling support',
+      'Relationship guidance and marriage strengthening',
+      'Compassionate spiritual counselling open to all communities',
+    ],
+    contactEmail: OFFICIAL_DOMAIN_EMAILS.counselling.email,
+    inquiryMode: 'counselling',
+    inquirySubject: 'Online Counselling Centre Session Request',
+    ctaLabel: 'Request Online Counselling',
   },
 ];
 

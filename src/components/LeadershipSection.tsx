@@ -106,7 +106,7 @@ export function LeadershipSection() {
               <div>
                 <span>Registered Public Charitable Trust</span>
                 <span aria-hidden="true" className="mx-2">·</span>
-                <span>Mysore, Karnataka</span>
+                <span>Mysuru, Karnataka</span>
               </div>
               <a
                 href={`mailto:${OFFICIAL_DOMAIN_EMAILS.office.email}`}
