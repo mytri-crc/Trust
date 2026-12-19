@@ -96,7 +96,12 @@ export function HeroSection({ onExploreMission, onRequestCounselling }: HeroSect
                   <img
                     src={heroEmblemSrc}
                     alt="Mytri Creations Cultural, Religious and Counselling Trust official emblem"
-                    className="w-full h-auto max-h-48 object-contain"
+                    width={1552}
+                    height={640}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
+                    className="w-full h-auto max-h-48 aspect-[1552/640] object-contain"
                   />
                 </div>
 

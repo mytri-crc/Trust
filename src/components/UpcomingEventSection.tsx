@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Calendar,
   Clock,
@@ -27,6 +27,8 @@ export function UpcomingEventSection({
   onSupportDonate,
 }: UpcomingEventSectionProps) {
   const [language, setLanguage] = useState<EventLanguage>('kn');
+  const [posterLoaded, setPosterLoaded] = useState(false);
+  const posterRef = useRef<HTMLImageElement | null>(null);
   const event = language === 'kn' ? UPCOMING_MEGA_EVENT_KN : UPCOMING_MEGA_EVENT;
   const isKannada = language === 'kn';
 
@@ -34,6 +36,14 @@ export function UpcomingEventSection({
     typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/';
   const posterUrl = resolveAssetPath(event.posterSrc, baseUrl);
   const isHome = variant === 'home';
+
+  useEffect(() => {
+    if (posterRef.current?.complete && posterRef.current.naturalWidth > 0) {
+      setPosterLoaded(true);
+    } else {
+      setPosterLoaded(false);
+    }
+  }, [posterUrl]);
 
   const languageToggle = (
     <div
@@ -85,11 +95,20 @@ export function UpcomingEventSection({
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
         {/* Left Column: Uncropped 16:9 Poster + Prayer Request Note */}
         <div className="lg:col-span-7 bg-[#0B1931] p-4 sm:p-5 lg:p-6 flex flex-col justify-between gap-4">
-          <div className="w-full overflow-hidden rounded-lg shadow-[0_14px_34px_-12px_rgba(3,9,20,0.65)] ring-1 ring-[#C59B27]/45 bg-[#071122]">
+          <div className="w-full aspect-video overflow-hidden rounded-lg shadow-[0_14px_34px_-12px_rgba(3,9,20,0.65)] ring-1 ring-[#C59B27]/45 bg-gradient-to-br from-[#071122] via-[#0F2342] to-[#071122]">
             <img
+              ref={posterRef}
               src={posterUrl}
               alt={event.posterAlt}
-              className="block w-full aspect-video object-cover object-center"
+              width={event.posterWidth}
+              height={event.posterHeight}
+              loading={isHome ? 'lazy' : 'eager'}
+              decoding={isHome ? 'async' : 'sync'}
+              fetchPriority={isHome ? undefined : 'high'}
+              onLoad={() => setPosterLoaded(true)}
+              className={`block w-full h-full aspect-video object-cover object-center transition-opacity duration-500 ease-out ${
+                posterLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
             />
           </div>
 

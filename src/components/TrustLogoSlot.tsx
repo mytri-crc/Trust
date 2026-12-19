@@ -6,6 +6,7 @@ interface TrustLogoSlotProps {
   shape?: 'square' | 'circle';
   size?: 'sm' | 'md';
   tone?: 'light' | 'dark';
+  priority?: boolean;
 }
 
 const DEFAULT_CREST_SVG = encodeURIComponent(`
@@ -25,6 +26,7 @@ export function TrustLogoSlot({
   shape = 'square',
   size = 'sm',
   tone = 'light',
+  priority = false,
 }: TrustLogoSlotProps) {
   const baseUrl =
     typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/';
@@ -47,7 +49,12 @@ export function TrustLogoSlot({
         <img
           src={resolvedSrc}
           alt={alt}
-          className="h-full w-auto max-w-full object-contain"
+          width={1552}
+          height={640}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding={priority ? 'sync' : 'async'}
+          fetchPriority={priority ? 'high' : undefined}
+          className="h-full w-auto max-w-full aspect-[1552/640] object-contain"
         />
       </span>
     );
@@ -66,8 +73,13 @@ export function TrustLogoSlot({
       <img
         src={DEFAULT_LOGO_DATA_URI}
         alt={alt}
+        width={64}
+        height={64}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding={priority ? 'sync' : 'async'}
+        fetchPriority={priority ? 'high' : undefined}
         referrerPolicy="no-referrer"
-        className={`w-full h-full object-contain ${shape === 'circle' ? 'rounded-full' : 'rounded-[4px]'}`}
+        className={`w-full h-full aspect-square object-contain ${shape === 'circle' ? 'rounded-full' : 'rounded-[4px]'}`}
       />
     </span>
   );

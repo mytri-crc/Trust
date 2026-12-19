@@ -620,6 +620,8 @@ export interface UpcomingMegaEventData {
   prayerRequestNote: string;
   posterSrc: string;
   posterAlt: string;
+  posterWidth: number;
+  posterHeight: number;
   whatsappPrayerGroupUrl: string;
   whatsappPrayerGroupLabel: string;
   registerCtaLabel: string;
@@ -653,6 +655,8 @@ export const UPCOMING_MEGA_EVENT: UpcomingMegaEventData = {
   posterSrc: 'assets/aistudio/IMG-20261219-WA0028_b450e0fd.jpg',
   posterAlt:
     'The Victorious (Sound and Light Live Show) — Behold I am coming soon, Rev. 22:12. Date: 09/01/2027 (Saturday), Time: 5:00 pm to 8:00 pm, Venue: Karnataka Kala Mandira, Mysore.',
+  posterWidth: 1280,
+  posterHeight: 720,
   whatsappPrayerGroupUrl:
     'https://chat.whatsapp.com/CZGqKiSofKgLA5T5YOKu1w?s=cl&p=a&iam=2',
   whatsappPrayerGroupLabel: 'Join Daily Prayer Group',
@@ -687,6 +691,8 @@ export const UPCOMING_MEGA_EVENT_KN: UpcomingMegaEventData = {
   posterSrc: 'assets/aistudio/1797676685474_19e8d25a.png',
   posterAlt:
     'ಜಯಶಾಲಿಗಳು (ಬೆಳಕು ಮತ್ತು ಧ್ವನಿ ಲೈವ್ ಶೋ) — ಇಗೋ ನಾನು ಬೇಗನೆ ಬರುತ್ತೇನೆ, ಪ್ರಕಟಣೆ: 22:12. ದಿನಾಂಕ: 09/01/2027 (ಶನಿವಾರ), ಸಮಯ: ಸಂಜೆ 5:00 ರಿಂದ 8:00 ರವರೆಗೆ, ಸ್ಥಳ: ಕರ್ನಾಟಕ ಕಲಾ ಮಂದಿರ, ಮೈಸೂರು.',
+  posterWidth: 1344,
+  posterHeight: 756,
   whatsappPrayerGroupUrl:
     'https://chat.whatsapp.com/CZGqKiSofKgLA5T5YOKu1w?s=cl&p=a&iam=2',
   whatsappPrayerGroupLabel: 'ಪ್ರತಿದಿನದ ಪ್ರಾರ್ಥನಾ ಗುಂಪಿಗೆ ಸೇರಿ',

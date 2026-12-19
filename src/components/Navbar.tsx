@@ -62,6 +62,7 @@ export function Navbar({ activePage, onSelectPage, onNavigateContact }: NavbarPr
             shape="square"
             size="sm"
             tone="light"
+            priority
           />
           <span className="font-serif text-base sm:text-lg xl:text-[15px] font-semibold tracking-tight">
             Mytri Creations{' '}

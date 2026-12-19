@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Camera } from 'lucide-react';
 import { resolveAssetPath } from '../utils/trustLogic';
 
@@ -10,6 +10,10 @@ interface EditorialImageProps {
   objectPosition?: 'center' | 'top';
   objectFit?: 'cover' | 'contain';
   loading?: 'lazy' | 'eager';
+  decoding?: 'async' | 'sync' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  width?: number;
+  height?: number;
 }
 
 export function EditorialImage({
@@ -20,8 +24,14 @@ export function EditorialImage({
   objectPosition = 'center',
   objectFit = 'cover',
   loading = 'lazy',
+  decoding = 'async',
+  fetchPriority,
+  width = 800,
+  height = 600,
 }: EditorialImageProps) {
   const [hasError, setHasError] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const baseUrl =
     typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/';
   const resolvedSrc = resolveAssetPath(src, baseUrl);
@@ -29,6 +39,12 @@ export function EditorialImage({
 
   useEffect(() => {
     setHasError(false);
+    // Avoid keeping already-cached images transparent across src swaps
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setIsLoaded(true);
+    } else {
+      setIsLoaded(false);
+    }
   }, [resolvedSrc]);
 
   if (!hasSrc || hasError) {
@@ -56,12 +72,20 @@ export function EditorialImage({
 
   return (
     <img
+      ref={imgRef}
       src={resolvedSrc}
       alt={alt}
+      width={width}
+      height={height}
       loading={loading}
+      decoding={decoding}
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
+      onLoad={() => setIsLoaded(true)}
       onError={() => setHasError(true)}
-      className={`${className} ${fitClass} ${positionClass}`}
+      className={`${className} ${fitClass} ${positionClass} transition-opacity duration-500 ease-out ${
+        isLoaded ? 'opacity-100' : 'opacity-0'
+      }`}
     />
   );
 }

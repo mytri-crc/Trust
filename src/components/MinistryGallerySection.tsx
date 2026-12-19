@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, Image as ImageIcon, X } from 'lucide-react';
 import {
   MINISTRY_GALLERY_DATA,
@@ -17,6 +17,8 @@ import { Reveal } from './Reveal';
 export function MinistryGallerySection() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lightboxImgLoaded, setLightboxImgLoaded] = useState(false);
+  const lightboxImgRef = useRef<HTMLImageElement | null>(null);
 
   const allGalleryItems = useMemo(
     () => getGalleryDisplayItems(MINISTRY_GALLERY_SLOTS, VERIFIED_UPLOADED_PHOTOS),
@@ -38,6 +40,21 @@ export function MinistryGallerySection() {
 
   const activeLightboxItem =
     lightboxIndex !== null && visibleItems[lightboxIndex] ? visibleItems[lightboxIndex] : null;
+  const activeLightboxSrc = activeLightboxItem
+    ? resolveAssetPath(activeLightboxItem.imageSrc, baseUrl)
+    : '';
+
+  useEffect(() => {
+    if (!activeLightboxSrc) {
+      setLightboxImgLoaded(false);
+      return;
+    }
+    if (lightboxImgRef.current?.complete && lightboxImgRef.current.naturalWidth > 0) {
+      setLightboxImgLoaded(true);
+    } else {
+      setLightboxImgLoaded(false);
+    }
+  }, [activeLightboxSrc]);
 
   useEffect(() => {
     if (lightboxIndex === null) {
@@ -281,9 +298,17 @@ export function MinistryGallerySection() {
 
             <div className="bg-[#09172d] flex-1 min-h-[240px] flex items-center justify-center p-3 overflow-hidden relative">
               <img
-                src={resolveAssetPath(activeLightboxItem.imageSrc, baseUrl)}
+                ref={lightboxImgRef}
+                src={activeLightboxSrc}
                 alt={activeLightboxItem.imageAlt}
-                className="max-h-[65vh] w-auto max-w-full object-contain rounded-sm"
+                width={1200}
+                height={900}
+                loading="lazy"
+                decoding="async"
+                onLoad={() => setLightboxImgLoaded(true)}
+                className={`max-h-[65vh] w-auto h-auto max-w-full object-contain rounded-sm transition-opacity duration-300 ease-out ${
+                  lightboxImgLoaded ? 'opacity-100' : 'opacity-0'
+                }`}
               />
 
               {visibleItems.length > 1 && (

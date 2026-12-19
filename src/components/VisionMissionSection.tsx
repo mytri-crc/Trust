@@ -427,7 +427,9 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
                   alt={SIGNATURE_MEGA_EVENT.imageAlt}
                   fallbackTitle={SIGNATURE_MEGA_EVENT.title}
                   objectFit="contain"
-                  className="w-full h-full max-h-[520px]"
+                  width={1054}
+                  height={1492}
+                  className="w-full h-full max-h-[520px] aspect-[1054/1492]"
                 />
               </div>
 

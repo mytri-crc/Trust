@@ -773,6 +773,10 @@ test('UPCOMING_MEGA_EVENT_KN includes verified Kannada poster, exact Kannada tex
 
   // Kannada poster asset must exist in public/ and be non-empty
   assert.equal(UPCOMING_MEGA_EVENT_KN.posterSrc, 'assets/aistudio/1797676685474_19e8d25a.png');
+  assert.equal(UPCOMING_MEGA_EVENT_KN.posterWidth, 1344);
+  assert.equal(UPCOMING_MEGA_EVENT_KN.posterHeight, 756);
+  assert.equal(UPCOMING_MEGA_EVENT.posterWidth, 1280);
+  assert.equal(UPCOMING_MEGA_EVENT.posterHeight, 720);
   const fullPosterPath = path.join(process.cwd(), 'public', UPCOMING_MEGA_EVENT_KN.posterSrc);
   assert.equal(fs.existsSync(fullPosterPath), true);
   assert.ok(fs.statSync(fullPosterPath).size > 0);

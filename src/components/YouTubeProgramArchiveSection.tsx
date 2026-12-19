@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertCircle, ExternalLink, Film, Mail, Video, Youtube } from 'lucide-react';
 import { OFFICIAL_DOMAIN_EMAILS } from '../data/trustContent';
 import {
@@ -24,6 +24,16 @@ interface YouTubeVideoCardProps {
 function YouTubeVideoCard({ video }: YouTubeVideoCardProps) {
   const [embedBlocked, setEmbedBlocked] = useState(!video.embeddable);
   const [thumbSrc, setThumbSrc] = useState(video.thumbnailUrl);
+  const [thumbLoaded, setThumbLoaded] = useState(false);
+  const thumbRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    if (thumbRef.current?.complete && thumbRef.current.naturalWidth > 0) {
+      setThumbLoaded(true);
+    } else {
+      setThumbLoaded(false);
+    }
+  }, [thumbSrc]);
 
   return (
     <article className="bg-[#FAF9F6] border border-[#E6E0D3] rounded-lg overflow-hidden flex flex-col h-full shadow-[0_8px_26px_-12px_rgba(15,35,66,0.08)]">
@@ -31,16 +41,23 @@ function YouTubeVideoCard({ video }: YouTubeVideoCardProps) {
         {embedBlocked ? (
           <div className="relative w-full h-full flex flex-col items-center justify-center p-5 text-center text-[#FAF9F6]">
             <img
+              ref={thumbRef}
               src={thumbSrc}
               alt={video.title}
+              width={480}
+              height={360}
               loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
+              onLoad={() => setThumbLoaded(true)}
               onError={() => {
                 if (thumbSrc !== video.fallbackThumbnailUrl) {
                   setThumbSrc(video.fallbackThumbnailUrl);
                 }
               }}
-              className="absolute inset-0 w-full h-full object-cover opacity-25"
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out ${
+                thumbLoaded ? 'opacity-25' : 'opacity-0'
+              }`}
             />
             <div className="relative z-10 max-w-xs space-y-2.5">
               <div className="w-10 h-10 rounded-full border border-[#D8B142]/60 bg-[#0F2342]/90 flex items-center justify-center mx-auto">
@@ -64,6 +81,7 @@ function YouTubeVideoCard({ video }: YouTubeVideoCardProps) {
           <iframe
             src={video.embedUrl}
             title={video.title}
+            loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
             allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
