@@ -18,6 +18,7 @@ import { ChurchPartnershipSection } from './components/ChurchPartnershipSection'
 import { CounsellingSection } from './components/CounsellingSection';
 import { MinistryGallerySection } from './components/MinistryGallerySection';
 import { YouTubeProgramArchiveSection } from './components/YouTubeProgramArchiveSection';
+import { DonateSection } from './components/DonateSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import {
@@ -32,6 +33,7 @@ const PAGE_LABELS: Record<PageRoute, string> = {
   leadership: 'Leadership',
   'vision-mission': 'Vision & Mission',
   counselling: 'Counselling',
+  donate: 'Donate',
   contact: 'Contact Us',
 };
 
@@ -147,7 +149,7 @@ export default function App() {
               <UpcomingEventSection
                 variant="home"
                 onRegisterPasses={(mode, subject) => navigateToContact(mode, subject)}
-                onSupportDonate={(mode, subject) => navigateToContact(mode, subject)}
+                onSupportDonate={() => navigateToPage('donate')}
               />
               <HomeOverviewSection onNavigateHref={navigateToHref} />
             </>
@@ -171,6 +173,7 @@ export default function App() {
             <>
               <VisionMissionSection
                 onSelectProgramInquiry={(mode, subject) => navigateToContact(mode, subject)}
+                onNavigateDonate={() => navigateToPage('donate')}
               />
               <ChurchPartnershipSection
                 onJoinMission={(mode, subject) => navigateToContact(mode, subject)}
@@ -183,6 +186,8 @@ export default function App() {
               onRequestCounselling={(mode, subject) => navigateToContact(mode, subject)}
             />
           )}
+
+          {activePage === 'donate' && <DonateSection />}
 
           {activePage === 'contact' && (
             <ContactSection

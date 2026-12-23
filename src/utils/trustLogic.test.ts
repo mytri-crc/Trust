@@ -25,6 +25,7 @@ import {
   OFFICIAL_DOMAIN_EMAILS,
   OFFICIAL_EMAIL_DIRECTORY,
   THREE_CORE_MINISTRY_WINGS,
+  DONATION_DATA,
   UPCOMING_MEGA_EVENT,
   UPCOMING_MEGA_EVENT_KN,
 } from '../data/trustContent';
@@ -41,6 +42,8 @@ import {
   createSubmittedRecord,
   resolveRouteFromHash,
   resolveAssetPath,
+  buildDonationWhatsAppUrl,
+  buildContactWhatsAppUrl,
   type InquiryFormValues,
 } from './trustLogic';
 
@@ -780,6 +783,75 @@ test('UPCOMING_MEGA_EVENT_KN includes verified Kannada poster, exact Kannada tex
   const fullPosterPath = path.join(process.cwd(), 'public', UPCOMING_MEGA_EVENT_KN.posterSrc);
   assert.equal(fs.existsSync(fullPosterPath), true);
   assert.ok(fs.statSync(fullPosterPath).size > 0);
+});
+
+test('DONATION_DATA, #donate routing, Canara Bank QR asset, and buildDonationWhatsAppUrl work accurately', () => {
+  assert.equal(DONATION_DATA.heading, 'Support Our Ministry / Donate');
+  assert.equal(DONATION_DATA.upiId, 'mytricreations1009@canara');
+  assert.equal(DONATION_DATA.receiptEmail, 'donate@mytricrctrust.in');
+  assert.equal(DONATION_DATA.qrWidth, 1131);
+  assert.equal(DONATION_DATA.qrHeight, 1600);
+  assert.deepEqual(
+    DONATION_DATA.purposes.map((p) => p.label),
+    ['General Donation', "Event Pass – 'Jayashaligalu'", 'Sponsor a Program']
+  );
+
+  // Verify QR image exists in public/ and is non-empty
+  const qrFullPath = path.join(process.cwd(), 'public', DONATION_DATA.qrImageSrc);
+  assert.equal(fs.existsSync(qrFullPath), true);
+  assert.ok(fs.statSync(qrFullPath).size > 0);
+
+  // Verify hash routing aliases
+  assert.deepEqual(resolveRouteFromHash('#donate'), { page: 'donate' });
+  assert.deepEqual(resolveRouteFromHash('#donation'), { page: 'donate' });
+  assert.deepEqual(resolveRouteFromHash('#support'), { page: 'donate' });
+
+  // Verify WhatsApp confirmation URL formatting
+  const waUrl = buildDonationWhatsAppUrl({
+    fullName: 'Samuel Kumar',
+    phoneNumber: '+91 98450 12345',
+    amountInr: '1500',
+    purpose: "Event Pass – 'Jayashaligalu'",
+    utrNumber: '435678901234',
+  });
+  assert.ok(waUrl.startsWith('https://wa.me/919180149293?text='));
+  const decoded = decodeURIComponent(waUrl.split('?text=')[1]);
+  assert.match(decoded, /Name: Samuel Kumar/);
+  assert.match(decoded, /Phone: \+91 98450 12345/);
+  assert.match(decoded, /Amount: ₹1500/);
+  assert.match(decoded, /Purpose: Event Pass – 'Jayashaligalu'/);
+  assert.match(decoded, /UPI Transaction ID \/ UTR: 435678901234/);
+});
+
+test('buildContactWhatsAppUrl formats pre-filled WhatsApp inquiry message to +919180149293', () => {
+  const fullUrl = buildContactWhatsAppUrl({
+    requestType: 'program',
+    fullName: 'Pastor John Peter',
+    contactInfo: '+91 98450 54321',
+    organizationName: 'Bethel Fellowship, Mysuru',
+    message: 'We would love to invite your Sound & Light team for Christmas.',
+  });
+  assert.ok(fullUrl.startsWith('https://wa.me/919180149293?text='));
+  const decodedFull = decodeURIComponent(fullUrl.split('?text=')[1]);
+  assert.match(decodedFull, /Request Type:/);
+  assert.match(decodedFull, /Full Name: Pastor John Peter/);
+  assert.match(decodedFull, /Phone \/ Email: \+91 98450 54321/);
+  assert.match(decodedFull, /Church \/ Institution: Bethel Fellowship, Mysuru/);
+  assert.match(
+    decodedFull,
+    /Message: We would love to invite your Sound & Light team for Christmas\./
+  );
+
+  const noOrgUrl = buildContactWhatsAppUrl({
+    requestType: 'counselling',
+    fullName: 'Ruth Mary',
+    contactInfo: 'ruth@example.org',
+    organizationName: '',
+    message: 'Requesting confidential family counselling guidance.',
+  });
+  const decodedNoOrg = decodeURIComponent(noOrgUrl.split('?text=')[1]);
+  assert.doesNotMatch(decodedNoOrg, /Church \/ Institution:/);
+  assert.match(decodedNoOrg, /Full Name: Ruth Mary/);
 });
 
 

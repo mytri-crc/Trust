@@ -15,6 +15,7 @@ const QUICK_LINKS = [
   { label: 'Leadership', href: '#leadership' },
   { label: 'Vision & Mission', href: '#vision-mission' },
   { label: 'Counselling', href: '#counselling' },
+  { label: 'Donate', href: '#donate' },
   { label: 'Contact', href: '#contact' },
 ];
 

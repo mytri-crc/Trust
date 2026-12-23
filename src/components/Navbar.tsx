@@ -16,7 +16,7 @@ const NAV_ITEMS: Array<{ page: PageRoute; label: string; href: string }> = [
   { page: 'leadership', label: 'Leadership', href: '#leadership' },
   { page: 'vision-mission', label: 'Vision & Mission', href: '#vision-mission' },
   { page: 'counselling', label: 'Counselling', href: '#counselling' },
-  { page: 'contact', label: 'Contact', href: '#contact' },
+  { page: 'donate', label: 'Donate', href: '#donate' },
 ];
 
 export function Navbar({ activePage, onSelectPage, onNavigateContact }: NavbarProps) {

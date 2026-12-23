@@ -707,6 +707,34 @@ export const UPCOMING_MEGA_EVENT_KN: UpcomingMegaEventData = {
   donateEmail: OFFICIAL_DOMAIN_EMAILS.donate.email,
 };
 
+export interface DonationPurposeOption {
+  value: string;
+  label: string;
+}
+
+export const DONATION_DATA = {
+  eyebrow: 'Official UPI Contribution · Canara Bank',
+  heading: 'Support Our Ministry / Donate',
+  subheading:
+    'Partner voluntarily with Mytri Creations Cultural, Religious and Counselling Trust to support Gospel outreach, Kannada Christian audio literature, stage productions, and compassionate counselling services.',
+  bankName: 'Canara Bank · BHIM UPI',
+  upiId: 'mytricreations1009@canara',
+  qrImageSrc: 'assets/aistudio/mytricreations1009_canara_4aa4b73d.png',
+  qrImageAlt:
+    'Official Canara Bank BHIM UPI QR code for Mytri Creations Trust — UPI ID: mytricreations1009@canara',
+  qrWidth: 1131,
+  qrHeight: 1600,
+  scanNote:
+    'Scan with GPay, PhonePe, Paytm, or any BHIM UPI app to donate directly to Mytri Creations Trust.',
+  receiptEmail: OFFICIAL_DOMAIN_EMAILS.donate.email,
+  whatsappNumberDisplay: '+91 91801 49293',
+  purposes: [
+    { value: 'General Donation', label: 'General Donation' },
+    { value: "Event Pass – 'Jayashaligalu'", label: "Event Pass – 'Jayashaligalu'" },
+    { value: 'Sponsor a Program', label: 'Sponsor a Program' },
+  ] satisfies DonationPurposeOption[],
+};
+
 export const SIGNATURE_MEGA_EVENT = {
   eyebrow: 'Upcoming Signature Multi-Media Production',
   title: 'Vijayavantharu (Victorious Ones)',

@@ -114,9 +114,13 @@ function renderCoreWingIcon(id: CoreMinistryWingCard['id']) {
 
 interface VisionMissionSectionProps {
   onSelectProgramInquiry: (mode: InquiryMode, prefillSubject?: string) => void;
+  onNavigateDonate?: () => void;
 }
 
-export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSectionProps) {
+export function VisionMissionSection({
+  onSelectProgramInquiry,
+  onNavigateDonate,
+}: VisionMissionSectionProps) {
   const [activePillar, setActivePillar] = useState<MinistryPillarKey>('all');
   const visiblePrograms = filterProgramsByPillar(MINISTRY_PROGRAMS, activePillar);
 
@@ -130,7 +134,13 @@ export function VisionMissionSection({ onSelectProgramInquiry }: VisionMissionSe
         <UpcomingEventSection
           variant="featured-card"
           onRegisterPasses={onSelectProgramInquiry}
-          onSupportDonate={onSelectProgramInquiry}
+          onSupportDonate={(mode, subject) => {
+            if (onNavigateDonate) {
+              onNavigateDonate();
+            } else {
+              onSelectProgramInquiry(mode, subject);
+            }
+          }}
         />
 
         {/* Section Heading */}

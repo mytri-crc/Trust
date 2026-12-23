@@ -17,6 +17,7 @@ export type PageRoute =
   | 'leadership'
   | 'vision-mission'
   | 'counselling'
+  | 'donate'
   | 'contact';
 
 export const PAGE_ROUTES: readonly PageRoute[] = [
@@ -25,6 +26,7 @@ export const PAGE_ROUTES: readonly PageRoute[] = [
   'leadership',
   'vision-mission',
   'counselling',
+  'donate',
   'contact',
 ];
 
@@ -48,11 +50,15 @@ export function resolveRouteFromHash(hash: string): { page: PageRoute; anchorId?
   if (normalized === 'events' || normalized === 'programs') {
     return { page: 'vision-mission', anchorId: 'upcoming-event' };
   }
+  if (normalized === 'donate' || normalized === 'donation' || normalized === 'support') {
+    return { page: 'donate' };
+  }
   if (
     normalized === 'legacy' ||
     normalized === 'leadership' ||
     normalized === 'vision-mission' ||
     normalized === 'counselling' ||
+    normalized === 'donate' ||
     normalized === 'contact'
   ) {
     return { page: normalized };
@@ -347,4 +353,66 @@ export function filterGalleryItemsByCategory(
     return [...items];
   }
   return items.filter((item) => item.category === selectedCategory);
+}
+
+export interface DonationConfirmationInput {
+  fullName: string;
+  phoneNumber: string;
+  amountInr: string;
+  purpose: string;
+  utrNumber?: string;
+}
+
+export const DONATION_WHATSAPP_NUMBER = '919180149293';
+
+export function buildDonationWhatsAppUrl(input: DonationConfirmationInput): string {
+  const name = input.fullName.trim() || 'Not provided';
+  const phone = input.phoneNumber.trim() || 'Not provided';
+  const amountRaw = input.amountInr.trim();
+  const amount = amountRaw ? `₹${amountRaw.replace(/^₹\s*/, '')}` : 'Not provided';
+  const purpose = input.purpose.trim() || 'General Donation';
+  const utr = input.utrNumber?.trim() ?? '';
+
+  const lines = [
+    'Hello Mytri Creations Trust,',
+    'I have completed a UPI donation and would like to share my payment confirmation.',
+    '',
+    `Name: ${name}`,
+    `Phone: ${phone}`,
+    `Amount: ${amount}`,
+    `Purpose: ${purpose}`,
+  ];
+
+  if (utr) {
+    lines.push(`UPI Transaction ID / UTR: ${utr}`);
+  }
+
+  lines.push('', 'I am attaching my payment confirmation screenshot here. Please acknowledge and share the receipt. Thank you!');
+
+  return `https://wa.me/${DONATION_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+export function buildContactWhatsAppUrl(values: InquiryFormValues): string {
+  const requestTypeLabel = getRequestTypeLabel(values.requestType);
+  const fullName = values.fullName.trim();
+  const contactInfo = values.contactInfo.trim();
+  const organization = values.organizationName.trim();
+  const message = values.message.trim();
+
+  const lines = [
+    'Hello Mytri Creations Trust,',
+    'I would like to submit an inquiry through your website.',
+    '',
+    `Request Type: ${requestTypeLabel}`,
+    `Full Name: ${fullName}`,
+    `Phone / Email: ${contactInfo}`,
+  ];
+
+  if (organization) {
+    lines.push(`Church / Institution: ${organization}`);
+  }
+
+  lines.push(`Message: ${message}`);
+
+  return `https://wa.me/${DONATION_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
