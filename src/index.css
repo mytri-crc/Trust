@@ -42,4 +42,25 @@
     font-family: var(--font-serif);
     text-wrap: balance;
   }
+
+  html[lang="kn"],
+  html[lang="kn"] body,
+  html[lang="kn"] input,
+  html[lang="kn"] textarea,
+  html[lang="kn"] select,
+  html[lang="kn"] button {
+    font-family: var(--font-kannada);
+  }
+
+  html[lang="kn"] body {
+    line-height: 1.68;
+  }
+
+  html[lang="kn"] h1,
+  html[lang="kn"] h2,
+  html[lang="kn"] h3,
+  html[lang="kn"] h4 {
+    font-family: var(--font-kannada);
+    line-height: 1.32;
+  }
 }

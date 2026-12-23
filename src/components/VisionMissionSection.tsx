@@ -20,6 +20,18 @@ import { filterProgramsByPillar, type InquiryMode } from '../utils/trustLogic';
 import { EditorialImage } from './EditorialImage';
 import { Reveal } from './Reveal';
 import { UpcomingEventSection } from './UpcomingEventSection';
+import { useLanguage } from '../context/LanguageContext';
+import {
+  KN_AUTHORS_INVITATION,
+  KN_CORE_OUTREACH_CARDS,
+  KN_MINISTRY_PROGRAMS,
+  KN_OFFICIAL_OBJECTIVES,
+  KN_PILLAR_FILTERS,
+  KN_SIGNATURE_MEGA_EVENT,
+  KN_THREE_CORE_WINGS,
+  KN_VISION_BANNER,
+  KN_VISION_UI_EXTRA,
+} from '../i18n/kannadaContent';
 
 function CrossVisionEmblem() {
   return (
@@ -115,17 +127,51 @@ function renderCoreWingIcon(id: CoreMinistryWingCard['id']) {
 interface VisionMissionSectionProps {
   onSelectProgramInquiry: (mode: InquiryMode, prefillSubject?: string) => void;
   onNavigateDonate?: () => void;
+  onRegisterEventPass?: () => void;
 }
 
 export function VisionMissionSection({
   onSelectProgramInquiry,
   onNavigateDonate,
+  onRegisterEventPass,
 }: VisionMissionSectionProps) {
+  const { t, language } = useLanguage();
+  const isKn = language === 'kn';
   const [activePillar, setActivePillar] = useState<MinistryPillarKey>('all');
-  const visiblePrograms = filterProgramsByPillar(MINISTRY_PROGRAMS, activePillar);
 
-  const religiousObjective = OFFICIAL_OBJECTIVES.find((o) => o.id === 'religious-activities');
-  const secondaryObjectives = OFFICIAL_OBJECTIVES.filter((o) => o.id !== 'religious-activities');
+  const localizedObjectives = isKn
+    ? OFFICIAL_OBJECTIVES.map((o) => ({ ...o, ...(KN_OFFICIAL_OBJECTIVES[o.id] ?? {}) }))
+    : OFFICIAL_OBJECTIVES;
+  const localizedVisionBanner = isKn
+    ? {
+        ...VISION_BANNER,
+        quote: KN_VISION_BANNER.quote,
+        registrationNote: KN_VISION_BANNER.registrationNote,
+      }
+    : VISION_BANNER;
+  const localizedAuthorInvite = isKn
+    ? { ...AUTHORS_RESEARCHERS_INVITATION, ...KN_AUTHORS_INVITATION }
+    : AUTHORS_RESEARCHERS_INVITATION;
+  const localizedMegaEvent = isKn
+    ? { ...SIGNATURE_MEGA_EVENT, ...KN_SIGNATURE_MEGA_EVENT }
+    : SIGNATURE_MEGA_EVENT;
+  const localizedOutreachCards = isKn
+    ? CORE_OUTREACH_CARDS.map((c) => ({ ...c, ...(KN_CORE_OUTREACH_CARDS[c.id] ?? {}) }))
+    : CORE_OUTREACH_CARDS;
+  const localizedCoreWings = isKn
+    ? THREE_CORE_MINISTRY_WINGS.map((w) => ({ ...w, ...(KN_THREE_CORE_WINGS[w.id] ?? {}) }))
+    : THREE_CORE_MINISTRY_WINGS;
+  const localizedPillarFilters = isKn
+    ? PILLAR_FILTERS.map((f) => ({ ...f, label: KN_PILLAR_FILTERS[f.key] ?? f.label }))
+    : PILLAR_FILTERS;
+  const localizedPrograms = isKn
+    ? MINISTRY_PROGRAMS.map((p) => ({ ...p, ...(KN_MINISTRY_PROGRAMS[p.id] ?? {}) }))
+    : MINISTRY_PROGRAMS;
+
+  const visiblePrograms = filterProgramsByPillar(localizedPrograms, activePillar);
+
+  const religiousObjective = localizedObjectives.find((o) => o.id === 'religious-activities');
+  const secondaryObjectives = localizedObjectives.filter((o) => o.id !== 'religious-activities');
 
   return (
     <section id="vision-mission" className="scroll-mt-16 py-16 sm:py-24 bg-[#FAF9F6]">
@@ -133,7 +179,13 @@ export function VisionMissionSection({
         {/* Top Featured Card: Upcoming Mega Program */}
         <UpcomingEventSection
           variant="featured-card"
-          onRegisterPasses={onSelectProgramInquiry}
+          onRegisterPasses={(mode, subject) => {
+            if (onRegisterEventPass) {
+              onRegisterEventPass();
+            } else {
+              onSelectProgramInquiry(mode, subject);
+            }
+          }}
           onSupportDonate={(mode, subject) => {
             if (onNavigateDonate) {
               onNavigateDonate();
@@ -147,17 +199,16 @@ export function VisionMissionSection({
         <Reveal>
           <div className="max-w-4xl mb-10">
             <p className="text-xs font-semibold tracking-widest uppercase text-[#856108] mb-2">
-              03 · Vision &amp; Official Trust Objectives
+              {t.visionMission.eyebrow}
             </p>
             <p className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#0F2342] mb-3">
-              {TRUST_REGISTRY.fullName} · {TRUST_REGISTRY.registeredShortTitle}
+              {t.brand.fullName} · {TRUST_REGISTRY.registeredShortTitle}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold text-[#0F2342] leading-tight mb-4">
-              Vision &amp; Objectives — Proclaiming Christ &amp; Preserving His Word
+              {t.visionMission.heading}
             </h2>
             <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed mb-5">
-              Anchored in Scripture and dedicated to Christian audio literature, cultural gospel
-              proclamation, and compassionate Biblical counselling.
+              {t.visionMission.subheading}
             </p>
             <div className="w-20 h-0.5 bg-[#C59B27]" aria-hidden="true" />
           </div>
@@ -173,7 +224,7 @@ export function VisionMissionSection({
                   <div className="flex items-center gap-3">
                     <CrossVisionEmblem />
                     <h3 className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-[#D8B142]">
-                      {VISION_BANNER.heading}
+                      {t.visionMission.visionHeading}
                     </h3>
                   </div>
                   <span className="text-xs font-semibold tracking-widest uppercase text-[#E6E0D3]/85">
@@ -182,13 +233,14 @@ export function VisionMissionSection({
                 </div>
 
                 <blockquote className="font-serif italic text-2xl sm:text-3xl lg:text-[2.35rem] leading-snug text-[#FAF9F6]">
-                  “{VISION_BANNER.quote}”
+                  “{localizedVisionBanner.quote}”
                 </blockquote>
 
                 <div className="pt-5 border-t border-[#FAF9F6]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm sm:text-base text-[#E6E0D3]">
-                  <p>{VISION_BANNER.registrationNote}</p>
+                  <p>{localizedVisionBanner.registrationNote}</p>
                   <p className="font-serif italic text-[#D8B142] shrink-0">
-                    “{TRUST_REGISTRY.scriptureMotto.verse}” — {TRUST_REGISTRY.scriptureMotto.reference}
+                    “{isKn ? KN_VISION_BANNER.mottoVerse : TRUST_REGISTRY.scriptureMotto.verse}” —{' '}
+                    {isKn ? KN_VISION_BANNER.mottoReference : TRUST_REGISTRY.scriptureMotto.reference}
                   </p>
                 </div>
               </div>
@@ -202,15 +254,13 @@ export function VisionMissionSection({
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div className="max-w-3xl">
                 <p className="text-xs font-semibold tracking-widest uppercase text-[#856108] mb-1.5">
-                  Core Trust Mandate · Official Objectives
+                  {t.visionMission.mandateEyebrow}
                 </p>
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F2342]">
-                  Three Pillars of Christian Ministry &amp; Service
+                  {t.visionMission.mandateHeading}
                 </h3>
                 <p className="text-sm sm:text-base text-[#4B5563] mt-1.5">
-                  Preserving Kannada Christian literature in audio form, proclaiming the Second
-                  Coming of Lord Jesus Christ through cultural arts, and offering compassionate
-                  Biblical counselling.
+                  {t.visionMission.mandateSubtitle}
                 </p>
               </div>
               <div className="hidden md:block w-24 h-0.5 bg-[#C59B27] mb-2 shrink-0" aria-hidden="true" />
@@ -231,7 +281,8 @@ export function VisionMissionSection({
                     </span>
                     <div>
                       <p className="text-xs font-semibold tracking-widest uppercase text-[#856108] mb-1">
-                        Objective {religiousObjective.indexNumber} · {religiousObjective.badge}
+                        {isKn ? KN_VISION_UI_EXTRA.objectivePrefix : 'Objective'}{' '}
+                        {religiousObjective.indexNumber} · {religiousObjective.badge}
                       </p>
                       <h4 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F2342]">
                         {religiousObjective.title}
@@ -246,7 +297,7 @@ export function VisionMissionSection({
                       className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-[#0F2342] bg-[#FAF9F6] border border-[#C59B27]/75 hover:bg-[#F3F0E8] rounded transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
                     >
                       <Youtube className="w-4 h-4 text-[#C59B27]" aria-hidden="true" />
-                      <span>Visit Our YouTube Channel</span>
+                      <span>{t.visionMission.visitYouTube}</span>
                     </a>
                   )}
                 </div>
@@ -292,16 +343,16 @@ export function VisionMissionSection({
                           id="authors-researchers-heading"
                           className="font-serif text-xl font-semibold text-[#0F2342]"
                         >
-                          {AUTHORS_RESEARCHERS_INVITATION.title}
+                          {localizedAuthorInvite.title}
                         </h5>
                       </div>
 
                       <p className="text-sm sm:text-base leading-relaxed text-[#1F2937]">
-                        {AUTHORS_RESEARCHERS_INVITATION.invitationLead}
+                        {localizedAuthorInvite.invitationLead}
                       </p>
 
                       <p className="text-sm sm:text-base font-medium leading-relaxed text-[#0F2342] bg-white/85 border border-[#E6E0D3] rounded-md p-3.5">
-                        {AUTHORS_RESEARCHERS_INVITATION.noCostPledge}
+                        {localizedAuthorInvite.noCostPledge}
                       </p>
                     </div>
 
@@ -316,12 +367,14 @@ export function VisionMissionSection({
                         }
                         className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 text-sm font-semibold text-[#FAF9F6] bg-[#0F2342] hover:bg-[#17325C] rounded transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
                       >
-                        <span>{AUTHORS_RESEARCHERS_INVITATION.ctaLabel}</span>
+                        <span>{localizedAuthorInvite.ctaLabel}</span>
                         <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                       </button>
 
                       <div className="pt-2 border-t border-[#E6E0D3] flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-                        <span className="font-medium text-[#4B5563]">Audiobooks Desk:</span>
+                        <span className="font-medium text-[#4B5563]">
+                          {t.visionMission.audiobooksDesk}
+                        </span>
                         <a
                           href={`mailto:${OFFICIAL_DOMAIN_EMAILS.audiobooks.email}`}
                           className="inline-flex items-center gap-1.5 font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/70 underline-offset-4 transition-colors break-all"
@@ -343,8 +396,12 @@ export function VisionMissionSection({
                 const isCounselling = objective.id === 'counselling-services';
                 const targetMode: InquiryMode = isCounselling ? 'counselling' : 'program';
                 const ctaText = isCounselling
-                  ? 'Request Biblical Counselling'
-                  : 'Invite Cultural Programme';
+                  ? isKn
+                    ? KN_VISION_UI_EXTRA.requestBiblicalCounselling
+                    : 'Request Biblical Counselling'
+                  : isKn
+                    ? KN_VISION_UI_EXTRA.inviteCulturalProgramme
+                    : 'Invite Cultural Programme';
 
                 return (
                   <article
@@ -361,7 +418,8 @@ export function VisionMissionSection({
                         </span>
                         <div>
                           <p className="text-xs font-semibold tracking-widest uppercase text-[#856108] mb-1">
-                            Objective {objective.indexNumber} · {objective.badge}
+                            {isKn ? KN_VISION_UI_EXTRA.objectivePrefix : 'Objective'}{' '}
+                            {objective.indexNumber} · {objective.badge}
                           </p>
                           <h4 className="font-serif text-2xl font-semibold text-[#0F2342]">
                             {objective.title}
@@ -433,9 +491,9 @@ export function VisionMissionSection({
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
               <div className="lg:col-span-5 bg-[#09172d] min-h-[260px] flex items-center justify-center p-3">
                 <EditorialImage
-                  src={SIGNATURE_MEGA_EVENT.imageSrc}
-                  alt={SIGNATURE_MEGA_EVENT.imageAlt}
-                  fallbackTitle={SIGNATURE_MEGA_EVENT.title}
+                  src={localizedMegaEvent.imageSrc}
+                  alt={localizedMegaEvent.imageAlt}
+                  fallbackTitle={localizedMegaEvent.title}
                   objectFit="contain"
                   width={1054}
                   height={1492}
@@ -447,22 +505,22 @@ export function VisionMissionSection({
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-[#4B5563]">
                     <span className="font-semibold tracking-wider uppercase text-[#856108]">
-                      {SIGNATURE_MEGA_EVENT.eyebrow}
+                      {localizedMegaEvent.eyebrow}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span>{SIGNATURE_MEGA_EVENT.subtitle}</span>
+                    <span>{localizedMegaEvent.subtitle}</span>
                   </div>
 
                   <h3 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#0F2342]">
-                    {SIGNATURE_MEGA_EVENT.title}
+                    {localizedMegaEvent.title}
                   </h3>
 
                   <p className="text-sm sm:text-base leading-relaxed text-[#1F2937]">
-                    {SIGNATURE_MEGA_EVENT.description}
+                    {localizedMegaEvent.description}
                   </p>
 
                   <ul className="pt-1 space-y-2 text-sm sm:text-base text-[#1F2937]">
-                    {SIGNATURE_MEGA_EVENT.disciplines.map((item) => (
+                    {localizedMegaEvent.disciplines.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <span
                           aria-hidden="true"
@@ -477,22 +535,24 @@ export function VisionMissionSection({
                 <div className="pt-5 border-t border-[#E6E0D3] flex flex-wrap items-center justify-between gap-4">
                   <div className="space-y-1">
                     <span className="block text-xs font-serif italic text-[#4B5563]">
-                      {SIGNATURE_MEGA_EVENT.imageCaption}
+                      {localizedMegaEvent.imageCaption}
                     </span>
                     <a
                       href={`mailto:${OFFICIAL_DOMAIN_EMAILS.media.email}`}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
                     >
                       <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
-                      <span>Sound &amp; Light Bookings: {OFFICIAL_DOMAIN_EMAILS.media.email}</span>
+                      <span>
+                        {t.visionMission.soundLightBookings} {OFFICIAL_DOMAIN_EMAILS.media.email}
+                      </span>
                     </a>
                   </div>
                   <button
                     type="button"
-                    onClick={() => onSelectProgramInquiry('program', SIGNATURE_MEGA_EVENT.title)}
+                    onClick={() => onSelectProgramInquiry('program', localizedMegaEvent.title)}
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-[#FAF9F6] bg-[#0F2342] hover:bg-[#17325C] rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
                   >
-                    <span>Invite Flagship Program</span>
+                    <span>{t.visionMission.inviteFlagship}</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
@@ -506,16 +566,17 @@ export function VisionMissionSection({
           <div className="mb-14">
             <div className="mb-7">
               <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F2342]">
-                Our Mission &amp; Core Outreach
+                {isKn ? KN_VISION_UI_EXTRA.ourMissionHeading : 'Our Mission & Core Outreach'}
               </h3>
               <p className="text-sm sm:text-base text-[#4B5563] mt-1">
-                Three foundational commitments guiding every dramatic performance, gathering, and
-                script.
+                {isKn
+                  ? KN_VISION_UI_EXTRA.ourMissionSubtitle
+                  : 'Three foundational commitments guiding every dramatic performance, gathering, and script.'}
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {CORE_OUTREACH_CARDS.map((card) => (
+              {localizedOutreachCards.map((card) => (
                 <article
                   key={card.id}
                   className="bg-white border border-[#E6E0D3] rounded-lg p-6 sm:p-7 flex flex-col justify-between gap-4 shadow-[0_8px_24px_-12px_rgba(15,35,66,0.08)]"
@@ -545,19 +606,18 @@ export function VisionMissionSection({
           <div id="core-ministry-wings" className="scroll-mt-20 mb-14 pt-10 border-t border-[#E6E0D3]">
             <div className="max-w-3xl mb-8">
               <p className="text-xs font-semibold tracking-widest uppercase text-[#856108] mb-1.5">
-                Vision &amp; Mission · Three Core Ministry Wings
+                {t.visionMission.coreWingsEyebrow}
               </p>
               <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F2342]">
-                Three Core Ministry Wings
+                {t.visionMission.coreWingsHeading}
               </h3>
               <p className="text-sm sm:text-base text-[#4B5563] mt-1.5">
-                Cultural &amp; Sound &amp; Light Ministry, Digital Christian Literature Library &amp;
-                Audiobooks, and the Online Counselling Centre serving communities in faith and care.
+                {t.visionMission.coreWingsSubtitle}
               </p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
-              {THREE_CORE_MINISTRY_WINGS.map((wing) => (
+              {localizedCoreWings.map((wing) => (
                 <article
                   key={wing.id}
                   className="bg-white border border-[#C59B27]/55 rounded-xl overflow-hidden flex flex-col justify-between shadow-[0_10px_28px_-14px_rgba(15,35,66,0.1)]"
@@ -571,7 +631,8 @@ export function VisionMissionSection({
                         </span>
                         <div>
                           <p className="text-[11px] font-semibold tracking-widest uppercase text-[#856108]">
-                            Wing {wing.indexNumber} · {wing.subtitle}
+                            {isKn ? KN_VISION_UI_EXTRA.wingPrefix : 'Wing'} {wing.indexNumber} ·{' '}
+                            {wing.subtitle}
                           </p>
                           <h4 className="font-serif text-xl font-semibold text-[#0F2342] mt-0.5 leading-snug">
                             {wing.title}
@@ -625,10 +686,10 @@ export function VisionMissionSection({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-10 pb-6 mb-8 border-t border-b border-[#E6E0D3]">
           <div>
             <h3 className="font-serif text-2xl font-semibold text-[#0F2342]">
-              Active Ministry Wings
+              {t.visionMission.activeWingsHeading}
             </h3>
             <p className="text-sm text-[#4B5563] mt-1">
-              Filter by ministry discipline to review our ongoing public and pastoral programs.
+              {t.visionMission.activeWingsSubtitle}
             </p>
           </div>
 
@@ -637,7 +698,7 @@ export function VisionMissionSection({
             aria-label="Filter ministry programs by pillar"
             className="flex flex-wrap items-center gap-1.5 p-1 bg-[#F3F0E8] border border-[#E6E0D3] rounded-md"
           >
-            {PILLAR_FILTERS.map((filter) => {
+            {localizedPillarFilters.map((filter) => {
               const isSelected = activePillar === filter.key;
               return (
                 <button
@@ -665,8 +726,12 @@ export function VisionMissionSection({
               program.pillar === 'counselling' ? 'counselling' : 'program';
             const actionLabel =
               program.pillar === 'counselling'
-                ? 'Schedule Counselling Session'
-                : 'Invite This Ministry Wing';
+                ? isKn
+                  ? KN_VISION_UI_EXTRA.scheduleCounselling
+                  : 'Schedule Counselling Session'
+                : isKn
+                  ? KN_VISION_UI_EXTRA.inviteMinistryWing
+                  : 'Invite This Ministry Wing';
 
             return (
               <article

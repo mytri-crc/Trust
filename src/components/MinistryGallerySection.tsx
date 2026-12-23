@@ -11,10 +11,11 @@ import {
   X,
 } from 'lucide-react';
 import {
-  MINISTRY_GALLERY_DATA,
   MINISTRY_GALLERY_SLOTS,
   VERIFIED_UPLOADED_PHOTOS,
 } from '../data/trustContent';
+import { useLanguage } from '../context/LanguageContext';
+import { KN_GALLERY_CATEGORIES, KN_PHOTO_COMING_SOON } from '../i18n/kannadaContent';
 import {
   filterGalleryItemsByCategory,
   getGalleryCategoryFilters,
@@ -25,6 +26,10 @@ import { EditorialImage } from './EditorialImage';
 import { Reveal } from './Reveal';
 
 export function MinistryGallerySection() {
+  const { t, language } = useLanguage();
+  const isKn = language === 'kn';
+  const getCategoryLabel = (category: string, fallbackLabel?: string) =>
+    isKn ? KN_GALLERY_CATEGORIES[category] ?? fallbackLabel ?? category : fallbackLabel ?? category;
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -161,7 +166,7 @@ export function MinistryGallerySection() {
                     ) : (
                       <Folder className="w-4 h-4 text-[#C59B27] shrink-0" aria-hidden="true" />
                     )}
-                    <span>Consolidated Photo Archive</span>
+                    <span>{t.gallery.eyebrow}</span>
                   </div>
 
                   <div>
@@ -169,23 +174,25 @@ export function MinistryGallerySection() {
                       id="ministry-gallery-heading"
                       className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F2342] mb-2"
                     >
-                      {MINISTRY_GALLERY_DATA.heading}
+                      {t.gallery.heading}
                     </h2>
                     <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed max-w-2xl">
-                      {MINISTRY_GALLERY_DATA.subheading}
+                      {t.gallery.subheading}
                     </p>
                   </div>
 
                   <p className="text-xs sm:text-sm font-medium text-[#0F2342]">
                     <span>
                       {hasRealPhotos
-                        ? `${uploadedCount} Original Trust Photograph${uploadedCount === 1 ? '' : 's'}`
-                        : 'Archival Photo Gallery'}
+                        ? `${uploadedCount} ${t.gallery.photosUnit}`
+                        : t.gallery.eyebrow}
                     </span>
                     <span aria-hidden="true" className="mx-2 text-[#C59B27]">
                       ·
                     </span>
-                    <span>{Math.max(1, categoryBreakdown.length)} Gallery Categories</span>
+                    <span>
+                      {Math.max(1, categoryBreakdown.length)} {t.gallery.categoriesUnit}
+                    </span>
                   </p>
 
                   <div className="pt-1 flex flex-wrap items-center gap-3">
@@ -199,13 +206,13 @@ export function MinistryGallerySection() {
                       {isExpanded ? (
                         <>
                           <FolderOpen className="w-4 h-4 text-[#D8B142] shrink-0" aria-hidden="true" />
-                          <span>Hide Photo Archive</span>
+                          <span>{t.gallery.hideBtn}</span>
                           <ChevronUp className="w-4 h-4 shrink-0" aria-hidden="true" />
                         </>
                       ) : (
                         <>
                           <Folder className="w-4 h-4 text-[#D8B142] shrink-0" aria-hidden="true" />
-                          <span>Open Ministry in Pictures</span>
+                          <span>{t.gallery.openBtn}</span>
                           <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
                         </>
                       )}
@@ -240,7 +247,7 @@ export function MinistryGallerySection() {
                         ))}
                       </div>
                       <p className="text-[11px] font-medium text-[#4B5563] mt-2 text-left lg:text-right group-hover:text-[#0F2342] transition-colors">
-                        Preview: History, Stage Programs &amp; Sound &amp; Light · Click to browse all
+                        {t.gallery.previewHint}
                       </p>
                     </button>
                   </div>
@@ -251,7 +258,7 @@ export function MinistryGallerySection() {
               {hasRealPhotos && categoryFilters.length > 0 && (
                 <div className="mt-7 pt-6 border-t border-[#E6E0D3]">
                   <p className="text-[11px] font-semibold tracking-widest uppercase text-[#856108] mb-3">
-                    Category Breakdown (Click any category to view)
+                    {t.gallery.categoryBreakdownLabel}
                   </p>
                   <div
                     role="group"
@@ -272,7 +279,7 @@ export function MinistryGallerySection() {
                               : 'bg-[#FAF9F6] border-[#E6E0D3] text-[#1F2937] hover:border-[#C59B27] hover:text-[#0F2342]'
                           }`}
                         >
-                          <span>{tab.label}</span>
+                          <span>{getCategoryLabel(tab.category, tab.label)}</span>
                           <span
                             className={`text-[11px] tabular-nums ${
                               isActive ? 'text-[#D8B142]' : 'text-[#4B5563]'
@@ -298,13 +305,16 @@ export function MinistryGallerySection() {
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#E6E0D3]">
                     <p className="text-xs sm:text-sm font-medium text-[#0F2342]">
                       <span>
-                        {selectedCategory === 'All' ? 'All Categories' : selectedCategory}
+                        {selectedCategory === 'All'
+                          ? t.gallery.allCategories
+                          : getCategoryLabel(selectedCategory)}
                       </span>
                       <span aria-hidden="true" className="mx-2 text-[#C59B27]">
                         ·
                       </span>
                       <span className="text-[#4B5563] tabular-nums">
-                        Showing {visibleItems.length} of {uploadedCount} photos
+                        {t.gallery.showingLabel} {visibleItems.length} {t.gallery.ofLabel}{' '}
+                        {uploadedCount}
                       </span>
                     </p>
                     {selectedCategory !== 'All' && (
@@ -313,7 +323,7 @@ export function MinistryGallerySection() {
                         onClick={() => handleSelectCategory('All')}
                         className="text-xs font-semibold text-[#856108] hover:text-[#0F2342] underline underline-offset-4 cursor-pointer"
                       >
-                        Show all {uploadedCount} photos
+                        {t.gallery.showAllPrefix} {uploadedCount}
                       </button>
                     )}
                   </div>
@@ -360,12 +370,12 @@ export function MinistryGallerySection() {
                           ) : (
                             <div
                               role="img"
-                              aria-label={`${item.imageAlt} — Photo Coming Soon (Trust Original)`}
+                              aria-label={`${item.imageAlt} — ${isKn ? KN_PHOTO_COMING_SOON : 'Photo Coming Soon (Trust Original)'}`}
                               className="w-full h-full p-5 sm:p-6 flex flex-col justify-between text-center"
                             >
                               <div className="flex items-center justify-between text-[11px] font-semibold tracking-widest uppercase text-[#856108]">
                                 <span className="tabular-nums">Frame {item.slotNumber}</span>
-                                <span>{item.category}</span>
+                                <span>{getCategoryLabel(item.category)}</span>
                               </div>
 
                               <div className="border border-[#C59B27]/50 rounded-sm px-4 py-6 flex flex-col items-center justify-center bg-[#FAF9F6]/85">
@@ -376,7 +386,7 @@ export function MinistryGallerySection() {
                                   {item.title}
                                 </p>
                                 <p className="text-[11px] font-medium text-[#856108] mt-1">
-                                  Photo Coming Soon (Trust Original)
+                                  {isKn ? KN_PHOTO_COMING_SOON : 'Photo Coming Soon (Trust Original)'}
                                 </p>
                               </div>
 
@@ -391,7 +401,7 @@ export function MinistryGallerySection() {
                           <div className="space-y-2">
                             <div className="flex items-center gap-2 text-xs font-semibold tracking-wide uppercase text-[#856108]">
                               <span className="tabular-nums">{String(idx + 1).padStart(2, '0')}.</span>
-                              <span>{item.category}</span>
+                              <span>{getCategoryLabel(item.category)}</span>
                             </div>
                             <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#0F2342] text-balance">
                               {item.title}
@@ -402,14 +412,14 @@ export function MinistryGallerySection() {
                           </div>
 
                           <div className="pt-3 border-t border-[#E6E0D3] flex items-center justify-between gap-2 text-xs text-[#4B5563]">
-                            <span>Mytri Creations Trust Archive</span>
+                            <span>{t.gallery.archiveLabel}</span>
                             {hasPhoto && (
                               <button
                                 type="button"
                                 onClick={() => setLightboxIndex(idx)}
                                 className="font-semibold text-[#0F2342] hover:text-[#856108] transition-colors cursor-pointer"
                               >
-                                View Original
+                                {t.gallery.viewOriginal}
                               </button>
                             )}
                           </div>
@@ -426,7 +436,7 @@ export function MinistryGallerySection() {
                     className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#0F2342] bg-white hover:bg-[#F3F0E8] border border-[#D6CEBE] rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
                   >
                     <ChevronUp className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>Collapse Ministry in Pictures</span>
+                    <span>{t.gallery.collapseBtn}</span>
                   </button>
                 </div>
               </div>
@@ -451,7 +461,7 @@ export function MinistryGallerySection() {
             <div className="bg-[#0F2342] text-[#FAF9F6] px-5 py-3.5 flex items-center justify-between gap-4 border-b border-[#C59B27]/30">
               <div className="min-w-0">
                 <p className="text-[11px] font-semibold tracking-widest uppercase text-[#D8B142]">
-                  {activeLightboxItem.category}
+                  {getCategoryLabel(activeLightboxItem.category)}
                 </p>
                 <h3 className="font-serif text-base sm:text-lg font-semibold truncate">
                   {activeLightboxItem.title}

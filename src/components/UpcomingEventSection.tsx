@@ -10,7 +10,12 @@ import {
   Ticket,
 } from 'lucide-react';
 import { UPCOMING_MEGA_EVENT, UPCOMING_MEGA_EVENT_KN } from '../data/trustContent';
-import { resolveAssetPath, type InquiryMode } from '../utils/trustLogic';
+import { useLanguage } from '../context/LanguageContext';
+import {
+  EVENT_PASS_DONATE_HREF,
+  resolveAssetPath,
+  type InquiryMode,
+} from '../utils/trustLogic';
 import { Reveal } from './Reveal';
 
 interface UpcomingEventSectionProps {
@@ -26,9 +31,15 @@ export function UpcomingEventSection({
   onRegisterPasses,
   onSupportDonate,
 }: UpcomingEventSectionProps) {
-  const [language, setLanguage] = useState<EventLanguage>('kn');
+  const { language: globalLanguage } = useLanguage();
+  const [language, setLanguage] = useState<EventLanguage>(globalLanguage);
   const [posterLoaded, setPosterLoaded] = useState(false);
   const posterRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    setLanguage(globalLanguage);
+  }, [globalLanguage]);
+
   const event = language === 'kn' ? UPCOMING_MEGA_EVENT_KN : UPCOMING_MEGA_EVENT;
   const isKannada = language === 'kn';
 
@@ -241,14 +252,17 @@ export function UpcomingEventSection({
                 <span>{event.whatsappPrayerGroupLabel}</span>
               </a>
 
-              <button
-                type="button"
-                onClick={() => onRegisterPasses('program', event.registerSubject)}
+              <a
+                href={EVENT_PASS_DONATE_HREF}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onRegisterPasses('program', event.registerSubject);
+                }}
                 className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 text-sm font-semibold text-[#FAF9F6] bg-[#0F2342] hover:bg-[#17325C] rounded-md transition-colors cursor-pointer text-center leading-snug focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
               >
                 <Ticket className="w-4 h-4 text-[#D8B142] shrink-0" aria-hidden="true" />
                 <span>{event.registerCtaLabel}</span>
-              </button>
+              </a>
 
               <button
                 type="button"

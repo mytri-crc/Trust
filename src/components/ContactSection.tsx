@@ -13,6 +13,8 @@ import {
   OFFICIAL_EMAIL_DIRECTORY,
   TRUST_REGISTRY,
 } from '../data/trustContent';
+import { useLanguage } from '../context/LanguageContext';
+import { KN_CONTACT_REQUEST_TYPES, KN_TRUST_INFO } from '../i18n/kannadaContent';
 import {
   buildContactWhatsAppUrl,
   createSubmittedRecord,
@@ -48,6 +50,8 @@ export function ContactSection({
   prefilledSubject,
   prefillNonce,
 }: ContactSectionProps) {
+  const { t, language } = useLanguage();
+  const isKn = language === 'kn';
   const [formValues, setFormValues] = useState<InquiryFormValues>(() => buildInitialForm(activeMode));
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [submittedRecord, setSubmittedRecord] = useState<SubmittedInquiry | null>(null);
@@ -69,9 +73,15 @@ export function ContactSection({
     setErrors({});
   }, [activeMode, prefilledSubject, prefillNonce]);
 
-  const activeRequestOption =
+  const activeRequestOptionRaw =
     CONTACT_REQUEST_TYPES.find((item) => item.key === formValues.requestType) ??
     CONTACT_REQUEST_TYPES[0];
+  const activeRequestOption = isKn
+    ? {
+        ...activeRequestOptionRaw,
+        ...(KN_CONTACT_REQUEST_TYPES[activeRequestOptionRaw.key] ?? {}),
+      }
+    : activeRequestOptionRaw;
   const activeDirectEmail = getDirectEmailForInquiry(
     formValues.requestType,
     prefilledSubject
@@ -97,17 +107,21 @@ export function ContactSection({
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const validationErrors = validateInquiryForm(formValues);
+    const validationErrors = validateInquiryForm(formValues, language);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
 
-    const whatsappUrl = buildContactWhatsAppUrl(formValues);
+    const whatsappUrl = buildContactWhatsAppUrl(
+      formValues,
+      language,
+      t.contact.requestTypeLabels[formValues.requestType]
+    );
     const record = createSubmittedRecord(
       formValues,
       submissionHistory.length + 1,
-      new Date().toLocaleDateString('en-US', {
+      new Date().toLocaleDateString(isKn ? 'kn-IN' : 'en-US', {
         year: 'numeric',
         month: 'short',
         day: 'numeric',
@@ -149,14 +163,13 @@ export function ContactSection({
         <Reveal>
           <div className="max-w-3xl mb-10">
             <p className="text-xs font-semibold tracking-widest uppercase text-[#856108] mb-3">
-              Contact &amp; Ministry Booking
+              {t.contact.eyebrow}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F2342] mb-3">
-              Contact Us
+              {t.contact.heading}
             </h2>
             <p className="text-base sm:text-lg text-[#4B5563] mb-5">
-              Invite our team for a Sound &amp; Light or Drama program, schedule confidential
-              counselling, or contact the Trust office regarding general support.
+              {t.contact.subheading}
             </p>
             <div className="w-16 h-0.5 bg-[#C59B27]" aria-hidden="true" />
           </div>
@@ -181,54 +194,50 @@ export function ContactSection({
                       />
                       <div>
                         <h3 className="font-serif text-2xl font-semibold text-[#0F2342]">
-                          Your Inquiry Is Ready on WhatsApp
+                          {t.contact.readyHeading}
                         </h3>
                         <p className="text-sm text-[#4B5563] mt-1">
-                          Thank you, {submittedRecord.fullName}. Your{' '}
-                          {submittedRecord.requestType === 'counselling'
-                            ? 'confidential counselling request'
-                            : submittedRecord.requestType === 'program'
-                              ? 'program invitation'
-                              : submittedRecord.requestType === 'volunteer'
-                                ? 'Volunteer / Join Us request'
-                                : submittedRecord.requestType === 'partnership'
-                                  ? 'church partnership inquiry'
-                                  : 'general inquiry'}{' '}
-                          has been prepared for WhatsApp (+91 91801 49293). If WhatsApp did not
-                          open automatically, click the button below.
+                          {t.contact.thankYouPrefix}
+                          {submittedRecord.fullName}.{' '}
+                          {t.contact.requestTypeLabels[submittedRecord.requestType] ??
+                            submittedRecord.requestTypeLabel}{' '}
+                          — {t.contact.preparedSuffix}
                         </p>
                       </div>
                     </div>
 
                     <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-[#E6E0D3] text-sm">
                       <div>
-                        <dt className="text-xs font-medium text-[#4B5563]">Reference Number</dt>
+                        <dt className="text-xs font-medium text-[#4B5563]">{t.contact.refNumber}</dt>
                         <dd className="font-semibold text-[#0F2342] tabular-nums mt-0.5">
                           {submittedRecord.referenceId}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs font-medium text-[#4B5563]">Logged Date</dt>
+                        <dt className="text-xs font-medium text-[#4B5563]">{t.contact.loggedDate}</dt>
                         <dd className="font-semibold text-[#0F2342] mt-0.5">
                           {submittedRecord.submittedAt}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs font-medium text-[#4B5563]">Contact Provided</dt>
+                        <dt className="text-xs font-medium text-[#4B5563]">
+                          {t.contact.contactProvided}
+                        </dt>
                         <dd className="font-medium text-[#1F2937] mt-0.5 break-all">
                           {submittedRecord.contactInfo}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs font-medium text-[#4B5563]">Request Type</dt>
+                        <dt className="text-xs font-medium text-[#4B5563]">{t.contact.requestType}</dt>
                         <dd className="font-medium text-[#1F2937] mt-0.5">
-                          {submittedRecord.requestTypeLabel}
+                          {t.contact.requestTypeLabels[submittedRecord.requestType] ??
+                            submittedRecord.requestTypeLabel}
                         </dd>
                       </div>
                       {submittedRecord.organizationName && (
                         <div className="sm:col-span-2 lg:col-span-4">
                           <dt className="text-xs font-medium text-[#4B5563]">
-                            Church / Institution
+                            {t.contact.churchInstitution}
                           </dt>
                           <dd className="font-medium text-[#1F2937] mt-0.5">
                             {submittedRecord.organizationName}
@@ -246,7 +255,7 @@ export function ContactSection({
                           className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#166534] hover:bg-[#14532D] rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2342]"
                         >
                           <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                          <span>Open WhatsApp Message</span>
+                          <span>{t.contact.openWhatsAppBtn}</span>
                         </a>
                       )}
                       <button
@@ -254,7 +263,7 @@ export function ContactSection({
                         onClick={handleReset}
                         className="px-5 py-2.5 text-sm font-semibold text-[#FAF9F6] bg-[#0F2342] hover:bg-[#17325C] rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
                       >
-                        Submit Another Request
+                        {t.contact.submitAnotherBtn}
                       </button>
                     </div>
                   </div>
@@ -266,7 +275,7 @@ export function ContactSection({
                         htmlFor="contact-request-type"
                         className="block text-sm font-semibold text-[#0F2342] mb-2"
                       >
-                        How Can We Serve You? / Request Type{' '}
+                        {t.contact.howCanWeServe}{' '}
                         <span className="text-[#9A3412]">*</span>
                       </label>
                       <select
@@ -279,7 +288,7 @@ export function ContactSection({
                       >
                         {CONTACT_REQUEST_TYPES.map((option) => (
                           <option key={option.key} value={option.key}>
-                            {option.label}
+                            {t.contact.requestTypeLabels[option.key] ?? option.label}
                           </option>
                         ))}
                       </select>
@@ -290,7 +299,7 @@ export function ContactSection({
                         {activeRequestOption.description}
                       </p>
                       <p className="text-xs text-[#0F2342] mt-1.5 flex flex-wrap items-center gap-1.5">
-                        <span className="font-semibold">Direct Department Email:</span>
+                        <span className="font-semibold">{t.contact.directDepartmentEmail}</span>
                         <a
                           href={`mailto:${activeDirectEmail}`}
                           className="inline-flex items-center gap-1 font-medium text-[#856108] hover:text-[#0F2342] underline decoration-[#C59B27]/70 underline-offset-4 transition-colors break-all"
@@ -307,7 +316,7 @@ export function ContactSection({
                           htmlFor="contact-full-name"
                           className="block text-sm font-medium text-[#0F2342] mb-1.5"
                         >
-                          Full Name <span className="text-[#9A3412]">*</span>
+                          {t.contact.fullNameLabel} <span className="text-[#9A3412]">*</span>
                         </label>
                         <input
                           id="contact-full-name"
@@ -315,7 +324,7 @@ export function ContactSection({
                           type="text"
                           value={formValues.fullName}
                           onChange={(e) => handleFieldChange('fullName', e.target.value)}
-                          placeholder="e.g. Samuel Thomas"
+                          placeholder={t.contact.fullNamePlaceholder}
                           autoComplete="name"
                           aria-invalid={Boolean(errors.fullName)}
                           aria-describedby={errors.fullName ? 'error-contact-full-name' : undefined}
@@ -333,7 +342,7 @@ export function ContactSection({
                           htmlFor="contact-phone-email"
                           className="block text-sm font-medium text-[#0F2342] mb-1.5"
                         >
-                          Phone / Email <span className="text-[#9A3412]">*</span>
+                          {t.contact.phoneEmailLabel} <span className="text-[#9A3412]">*</span>
                         </label>
                         <input
                           id="contact-phone-email"
@@ -341,7 +350,7 @@ export function ContactSection({
                           type="text"
                           value={formValues.contactInfo}
                           onChange={(e) => handleFieldChange('contactInfo', e.target.value)}
-                          placeholder="+91 98450 00000 or name@example.org"
+                          placeholder={t.contact.phoneEmailPlaceholder}
                           aria-invalid={Boolean(errors.contactInfo)}
                           aria-describedby={
                             errors.contactInfo ? 'error-contact-phone-email' : undefined
@@ -364,8 +373,10 @@ export function ContactSection({
                         htmlFor="contact-organization"
                         className="block text-sm font-medium text-[#0F2342] mb-1.5"
                       >
-                        Church or Institution Name{' '}
-                        <span className="text-xs font-normal text-[#4B5563]">(optional)</span>
+                        {t.contact.orgLabel}{' '}
+                        <span className="text-xs font-normal text-[#4B5563]">
+                          {t.contact.optionalTag}
+                        </span>
                       </label>
                       <input
                         id="contact-organization"
@@ -373,7 +384,7 @@ export function ContactSection({
                         type="text"
                         value={formValues.organizationName}
                         onChange={(e) => handleFieldChange('organizationName', e.target.value)}
-                        placeholder="e.g. St. John’s Parish or College Fellowship"
+                        placeholder={t.contact.orgPlaceholder}
                         className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#D6CEBE] rounded-md focus:outline-none focus:ring-2 focus:ring-[#C59B27]/50 focus:border-[#0F2342] text-[#1F2937]"
                       />
                     </div>
@@ -383,7 +394,7 @@ export function ContactSection({
                         htmlFor="contact-message"
                         className="block text-sm font-medium text-[#0F2342] mb-1.5"
                       >
-                        Message <span className="text-[#9A3412]">*</span>
+                        {t.contact.messageLabel} <span className="text-[#9A3412]">*</span>
                       </label>
                       <textarea
                         id="contact-message"
@@ -409,11 +420,10 @@ export function ContactSection({
                         className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 text-sm font-semibold text-[#0F2342] bg-[#C59B27] hover:bg-[#D8B142] rounded-md shadow-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2342]"
                       >
                         <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                        <span>Send a Message</span>
+                        <span>{t.contact.sendMessageBtn}</span>
                       </button>
                       <span className="text-xs text-[#4B5563]">
-                        Opens WhatsApp (+91 91801 49293) with your inquiry pre-filled · Handled
-                        confidentially
+                        {t.contact.whatsAppNote}
                       </span>
                     </div>
                   </form>
@@ -423,7 +433,7 @@ export function ContactSection({
               {submissionHistory.length > 0 && (
                 <div className="mt-6 pt-4 border-t border-[#E6E0D3]">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] mb-2">
-                    Recent Requests Logged This Session
+                    {t.contact.recentRequestsHeading}
                   </p>
                   <ul className="space-y-1.5 text-xs text-[#1F2937]">
                     {submissionHistory.slice(0, 3).map((item) => (
@@ -450,10 +460,10 @@ export function ContactSection({
             <div className="bg-white border border-[#E6E0D3] rounded-xl p-6 sm:p-8 lg:p-10 shadow-[0_8px_28px_-12px_rgba(15,35,66,0.08)]">
               <div className="mb-6 pb-5 border-b border-[#E6E0D3]">
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F2342]">
-                  Trust Information
+                  {t.contact.trustInfoHeading}
                 </h3>
                 <p className="text-sm text-[#4B5563] mt-1">
-                  {TRUST_REGISTRY.fullName}
+                  {t.brand.fullName}
                 </p>
               </div>
 
@@ -463,7 +473,9 @@ export function ContactSection({
                   <div className="flex items-start gap-3 pb-3 border-b border-[#E6E0D3]/80">
                     <ShieldCheck className="w-4 h-4 text-[#C59B27] mt-1 shrink-0" aria-hidden="true" />
                     <div>
-                      <dt className="font-semibold text-[#0F2342]">Registered Title</dt>
+                      <dt className="font-semibold text-[#0F2342]">
+                        {t.contact.registeredTitleLabel}
+                      </dt>
                       <dd className="text-[#4B5563] mt-0.5 leading-relaxed">
                         {TRUST_REGISTRY.registeredShortTitle}
                       </dd>
@@ -474,7 +486,9 @@ export function ContactSection({
                     <div className="flex items-start gap-3 pb-3 border-b border-[#E6E0D3]/80">
                       <ShieldCheck className="w-4 h-4 text-[#0F2342] mt-1 shrink-0" aria-hidden="true" />
                       <div>
-                        <dt className="font-semibold text-[#0F2342]">Trust Registration No.</dt>
+                        <dt className="font-semibold text-[#0F2342]">
+                          {t.contact.registrationNoLabel}
+                        </dt>
                         <dd className="text-[#4B5563] tabular-nums mt-0.5 leading-relaxed">
                           {TRUST_REGISTRY.registrationNumber}
                         </dd>
@@ -485,9 +499,11 @@ export function ContactSection({
                   <div className="flex items-start gap-3 pb-3 border-b border-[#E6E0D3]/80">
                     <MapPin className="w-4 h-4 text-[#0F2342] mt-1 shrink-0" aria-hidden="true" />
                     <div>
-                      <dt className="font-semibold text-[#0F2342]">Office Address</dt>
+                      <dt className="font-semibold text-[#0F2342]">
+                        {t.contact.officeAddressLabel}
+                      </dt>
                       <dd className="text-[#4B5563] mt-0.5 leading-relaxed">
-                        {TRUST_REGISTRY.officialAddress}
+                        {isKn ? KN_TRUST_INFO.officialAddress : TRUST_REGISTRY.officialAddress}
                       </dd>
                     </div>
                   </div>
@@ -495,7 +511,9 @@ export function ContactSection({
                   <div className="flex items-start gap-3 pb-3 border-b border-[#E6E0D3]/80">
                     <Mail className="w-4 h-4 text-[#0F2342] mt-1 shrink-0" aria-hidden="true" />
                     <div>
-                      <dt className="font-semibold text-[#0F2342]">Official Email</dt>
+                      <dt className="font-semibold text-[#0F2342]">
+                        {t.contact.officialEmailLabel}
+                      </dt>
                       <dd className="text-[#4B5563] mt-0.5">
                         <a
                           href={`mailto:${TRUST_REGISTRY.email}`}
@@ -510,7 +528,9 @@ export function ContactSection({
                   <div className="flex items-start gap-3">
                     <Phone className="w-4 h-4 text-[#0F2342] mt-1 shrink-0" aria-hidden="true" />
                     <div>
-                      <dt className="font-semibold text-[#0F2342]">Contact Numbers</dt>
+                      <dt className="font-semibold text-[#0F2342]">
+                        {t.contact.contactNumbersLabel}
+                      </dt>
                       <dd className="text-[#4B5563] tabular-nums mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                         <a
                           href={`tel:${TRUST_REGISTRY.secondaryPhone.replace(/\s+/g, '')}`}
@@ -534,7 +554,7 @@ export function ContactSection({
                 <div className="lg:col-span-7 space-y-6 lg:pl-8 lg:border-l lg:border-[#E6E0D3]">
                   <div className="space-y-3">
                     <h4 className="text-xs font-semibold tracking-wider uppercase text-[#856108]">
-                      Official Department Emails
+                      {t.contact.departmentEmailsHeading}
                     </h4>
                     <dl className="space-y-2.5 text-xs sm:text-sm">
                       {OFFICIAL_EMAIL_DIRECTORY.map((entry) => (
@@ -543,7 +563,9 @@ export function ContactSection({
                           className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 pb-2 border-b border-[#E6E0D3]/60 last:border-b-0 last:pb-0"
                         >
                           <dt className="font-medium text-[#0F2342] shrink-0">
-                            {entry.department}
+                            {isKn
+                              ? KN_TRUST_INFO.departmentLabels[entry.key] ?? entry.department
+                              : entry.department}
                           </dt>
                           <dd className="min-w-0">
                             <a
@@ -561,7 +583,7 @@ export function ContactSection({
 
                   <div className="pt-5 border-t border-[#E6E0D3] space-y-3">
                     <h4 className="text-xs font-semibold tracking-wider uppercase text-[#856108]">
-                      Media &amp; Social Channels
+                      {t.contact.socialChannelsHeading}
                     </h4>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                       {TRUST_REGISTRY.socialChannels.map((channel) => (
@@ -579,7 +601,9 @@ export function ContactSection({
                           )}
                           <div>
                             <span className="font-semibold text-[#0F2342] block">
-                              {channel.label}
+                              {isKn
+                                ? KN_TRUST_INFO.socialChannels[channel.id]?.label ?? channel.label
+                                : channel.label}
                             </span>
                             <a
                               href={channel.href}
@@ -587,7 +611,9 @@ export function ContactSection({
                               rel={channel.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                               className="text-xs sm:text-sm text-[#4B5563] hover:text-[#0F2342] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors"
                             >
-                              {channel.handle}
+                              {isKn
+                                ? KN_TRUST_INFO.socialChannels[channel.id]?.handle ?? channel.handle
+                                : channel.handle}
                             </a>
                           </div>
                         </li>
@@ -600,9 +626,11 @@ export function ContactSection({
               <div className="mt-8 pt-5 border-t border-[#E6E0D3] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#4B5563]">
                 <div className="flex items-center gap-2 text-[#0F2342] font-semibold">
                   <ShieldCheck className="w-4 h-4 text-[#C59B27] shrink-0" aria-hidden="true" />
-                  <span>{TRUST_REGISTRY.registrationLabel}</span>
+                  <span>{t.brand.registrationLabel}</span>
                 </div>
-                <p className="font-medium text-[#0F2342]">{TRUST_REGISTRY.officeHours}</p>
+                <p className="font-medium text-[#0F2342]">
+                  {isKn ? KN_TRUST_INFO.officeHours : TRUST_REGISTRY.officeHours}
+                </p>
               </div>
             </div>
           </Reveal>

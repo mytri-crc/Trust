@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Camera } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { KN_PHOTO_COMING_SOON } from '../i18n/kannadaContent';
 import { resolveAssetPath } from '../utils/trustLogic';
 
 interface EditorialImageProps {
@@ -29,9 +31,12 @@ export function EditorialImage({
   width = 800,
   height = 600,
 }: EditorialImageProps) {
+  const { language } = useLanguage();
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const comingSoonText =
+    language === 'kn' ? KN_PHOTO_COMING_SOON : 'Photo Coming Soon (Trust Original)';
   const baseUrl =
     typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/';
   const resolvedSrc = resolveAssetPath(src, baseUrl);
@@ -51,14 +56,14 @@ export function EditorialImage({
     return (
       <div
         role="img"
-        aria-label={`${alt} — Photo Coming Soon (Trust Original)`}
+        aria-label={`${alt} — ${comingSoonText}`}
         className="w-full h-full min-h-[220px] flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#EAE4D7] via-[#E5DEC9] to-[#DDD5C2] text-[#0F2342] border border-[#D6CEBE]"
       >
         <div className="w-12 h-12 rounded-full border border-[#C59B27]/60 bg-[#FAF9F6] flex items-center justify-center mb-3">
           <Camera className="w-5 h-5 text-[#856108]" aria-hidden="true" />
         </div>
         <p className="text-xs font-semibold tracking-widest uppercase text-[#856108] mb-1.5">
-          Photo Coming Soon (Trust Original)
+          {comingSoonText}
         </p>
         <p className="font-serif text-base font-semibold text-[#0F2342] max-w-xs text-balance">
           {fallbackTitle}

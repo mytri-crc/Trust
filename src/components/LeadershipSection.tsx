@@ -7,24 +7,12 @@ import {
 } from '../data/trustContent';
 import { EditorialImage } from './EditorialImage';
 import { Reveal } from './Reveal';
-
-const STEWARDSHIP_PILLARS = [
-  {
-    title: 'Registered Charitable Governance',
-    detail:
-      'Operates under a formal public charitable trust deed with transparent financial oversight and trustee accountability.',
-  },
-  {
-    title: 'Biblical & Doctrinal Integrity',
-    detail:
-      'All dramatic scripts, television broadcasts, and teaching assemblies remain faithful to historic Christian Scripture.',
-  },
-  {
-    title: 'Accessible Pastoral Care',
-    detail:
-      'Counselling services are delivered with strict confidentiality and compassionate access regardless of economic background.',
-  },
-];
+import { useLanguage } from '../context/LanguageContext';
+import {
+  KN_LEADERSHIP_OFFICE_BEARERS,
+  KN_LEADERSHIP_TRUSTEE_ROLE,
+  KN_PHOTO_COMING_SOON,
+} from '../i18n/kannadaContent';
 
 interface PortraitPlaceholderProps {
   imageSrc: string;
@@ -41,7 +29,10 @@ function PortraitPlaceholder({
   role,
   aspectClass = 'aspect-[4/3]',
 }: PortraitPlaceholderProps) {
+  const { language } = useLanguage();
   const hasPhoto = Boolean(imageSrc && imageSrc.trim().length > 0);
+  const comingSoonText =
+    language === 'kn' ? KN_PHOTO_COMING_SOON : 'Photo Coming Soon (Trust Original)';
 
   if (hasPhoto) {
     return (
@@ -60,7 +51,7 @@ function PortraitPlaceholder({
   return (
     <div
       role="img"
-      aria-label={`${imageAlt} — Photo Coming Soon (Trust Original)`}
+      aria-label={`${imageAlt} — ${comingSoonText}`}
       className={`${aspectClass} w-full bg-gradient-to-b from-[#EAE4D7] to-[#DDD5C2] border-b border-[#E6E0D3] p-5 flex flex-col items-center justify-between text-center`}
     >
       <span className="text-[10px] font-semibold tracking-widest uppercase text-[#856108]">
@@ -72,7 +63,7 @@ function PortraitPlaceholder({
           <UserRound className="w-8 h-8 sm:w-9 sm:h-9 text-[#0F2342]" aria-hidden="true" />
         </div>
         <span className="text-xs font-semibold tracking-wide text-[#0F2342]">
-          Photo Coming Soon (Trust Original)
+          {comingSoonText}
         </span>
       </div>
 
@@ -84,6 +75,20 @@ function PortraitPlaceholder({
 }
 
 export function LeadershipSection() {
+  const { t, language } = useLanguage();
+  const isKn = language === 'kn';
+  const officeBearers = isKn
+    ? EXECUTIVE_OFFICE_BEARERS.map((bearer) => ({
+        ...bearer,
+        ...(KN_LEADERSHIP_OFFICE_BEARERS[bearer.id] ?? {}),
+      }))
+    : EXECUTIVE_OFFICE_BEARERS;
+  const trustees = isKn
+    ? BOARD_OF_TRUSTEES.map((trustee) => ({
+        ...trustee,
+        role: KN_LEADERSHIP_TRUSTEE_ROLE,
+      }))
+    : BOARD_OF_TRUSTEES;
   return (
     <section id="leadership" className="scroll-mt-16 py-16 sm:py-24 bg-[#F3F0E8] border-y border-[#E6E0D3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -92,28 +97,29 @@ export function LeadershipSection() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-widest uppercase text-[#856108] mb-3">
-                02 · Leadership &amp; Governance
+                {t.leadership.eyebrow}
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F2342] mb-4">
-                Office Bearers &amp; Board of Trustees
+                {t.leadership.heading}
               </h2>
               <p className="text-base text-[#1F2937] leading-relaxed">
-                Guided by visionary spiritual leadership, trained dramatic artists, and dedicated
-                trustees stewarding {TRUST_REGISTRY.fullName}.
+                {t.leadership.subheading}
               </p>
             </div>
             <div className="flex flex-col items-start lg:items-end gap-1.5 text-xs sm:text-sm text-[#4B5563] border-t lg:border-t-0 pt-3 lg:pt-0 border-[#E6E0D3]">
               <div>
-                <span>Registered Public Charitable Trust</span>
+                <span>{t.leadership.registeredNote}</span>
                 <span aria-hidden="true" className="mx-2">·</span>
-                <span>Mysuru, Karnataka</span>
+                <span>{t.leadership.location}</span>
               </div>
               <a
                 href={`mailto:${OFFICIAL_DOMAIN_EMAILS.office.email}`}
                 className="inline-flex items-center gap-1.5 font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
               >
                 <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
-                <span>Office &amp; Governance: {OFFICIAL_DOMAIN_EMAILS.office.email}</span>
+                <span>
+                  {t.leadership.officeGovernanceLabel} {OFFICIAL_DOMAIN_EMAILS.office.email}
+                </span>
               </a>
             </div>
           </div>
@@ -125,17 +131,17 @@ export function LeadershipSection() {
             <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-[#D6CEBE]">
               <div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F2342]">
-                  Executive Office Bearers
+                  {t.leadership.executiveHeading}
                 </h3>
                 <p className="text-sm text-[#4B5563] mt-1">
-                  President, Secretary, and Treasurer leading ministry operations and Trust stewardship.
+                  {t.leadership.executiveSubtitle}
                 </p>
               </div>
-              <span className="text-xs font-medium text-[#856108]">3 Executive Officers</span>
+              <span className="text-xs font-medium text-[#856108]">{t.leadership.executiveCount}</span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-              {EXECUTIVE_OFFICE_BEARERS.map((bearer) => {
+              {officeBearers.map((bearer) => {
                 const telHref = `tel:${bearer.phone.replace(/\s+/g, '')}`;
                 return (
                   <article
@@ -185,7 +191,9 @@ export function LeadershipSection() {
                       </div>
 
                       <div className="pt-4 border-t border-[#E6E0D3] flex items-center justify-between gap-3 text-sm">
-                        <span className="text-xs font-medium text-[#4B5563]">Direct Phone</span>
+                        <span className="text-xs font-medium text-[#4B5563]">
+                          {t.leadership.directPhone}
+                        </span>
                         <a
                           href={telHref}
                           className="inline-flex items-center gap-1.5 font-semibold text-[#0F2342] hover:text-[#856108] tabular-nums transition-colors"
@@ -208,17 +216,17 @@ export function LeadershipSection() {
             <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-[#D6CEBE]">
               <div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F2342]">
-                  Board of Trustees
+                  {t.leadership.trusteesHeading}
                 </h3>
                 <p className="text-sm text-[#4B5563] mt-1">
-                  Trustees upholding prayerful counsel, accountability, and community outreach.
+                  {t.leadership.trusteesSubtitle}
                 </p>
               </div>
-              <span className="text-xs font-medium text-[#856108]">4 Trustees</span>
+              <span className="text-xs font-medium text-[#856108]">{t.leadership.trusteesCount}</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-              {BOARD_OF_TRUSTEES.map((trustee) => (
+              {trustees.map((trustee) => (
                 <article
                   key={trustee.id}
                   className="bg-white border border-[#E6E0D3] rounded-lg overflow-hidden flex flex-col h-full shadow-[0_8px_26px_-12px_rgba(15,35,66,0.08)]"
@@ -258,7 +266,7 @@ export function LeadershipSection() {
               <div className="flex items-center gap-2.5">
                 <ShieldCheck className="w-5 h-5 text-[#C59B27] shrink-0" aria-hidden="true" />
                 <h3 className="font-serif text-xl font-semibold text-[#0F2342]">
-                  Charitable Stewardship &amp; Accountability Charter
+                  {t.leadership.charterHeading}
                 </h3>
               </div>
               <a
@@ -270,7 +278,7 @@ export function LeadershipSection() {
               </a>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {STEWARDSHIP_PILLARS.map((item) => (
+              {t.leadership.stewardshipPillars.map((item) => (
                 <div key={item.title} className="space-y-2">
                   <h4 className="font-serif text-base font-semibold text-[#0F2342]">{item.title}</h4>
                   <p className="text-sm leading-relaxed text-[#4B5563]">{item.detail}</p>

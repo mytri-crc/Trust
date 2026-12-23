@@ -4,6 +4,8 @@ import {
   OFFICIAL_DOMAIN_EMAILS,
   type JoinMinistryRoleCard,
 } from '../data/trustContent';
+import { useLanguage } from '../context/LanguageContext';
+import { KN_CHURCH_PARTNERSHIP } from '../i18n/kannadaContent';
 import type { InquiryMode } from '../utils/trustLogic';
 import { Reveal } from './Reveal';
 
@@ -25,6 +27,15 @@ function renderRoleIcon(id: JoinMinistryRoleCard['id']) {
 }
 
 export function ChurchPartnershipSection({ onJoinMission }: ChurchPartnershipSectionProps) {
+  const { language } = useLanguage();
+  const isKn = language === 'kn';
+  const roles = isKn
+    ? CHURCH_PARTNERSHIP_JOIN_DATA.roles.map((r) => ({
+        ...r,
+        ...(KN_CHURCH_PARTNERSHIP.roles[r.id] ?? {}),
+      }))
+    : CHURCH_PARTNERSHIP_JOIN_DATA.roles;
+
   return (
     <section
       id="partnership"
@@ -38,16 +49,22 @@ export function ChurchPartnershipSection({ onJoinMission }: ChurchPartnershipSec
               <div className="lg:col-span-8 space-y-3">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#856108]">
                   <Church className="w-4 h-4 text-[#C59B27]" aria-hidden="true" />
-                  <span>{CHURCH_PARTNERSHIP_JOIN_DATA.eyebrow}</span>
+                  <span>
+                    {isKn ? KN_CHURCH_PARTNERSHIP.eyebrow : CHURCH_PARTNERSHIP_JOIN_DATA.eyebrow}
+                  </span>
                 </div>
                 <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F2342]">
-                  {CHURCH_PARTNERSHIP_JOIN_DATA.heading}
+                  {isKn ? KN_CHURCH_PARTNERSHIP.heading : CHURCH_PARTNERSHIP_JOIN_DATA.heading}
                 </h2>
                 <p className="text-base sm:text-lg leading-relaxed text-[#1F2937]">
-                  {CHURCH_PARTNERSHIP_JOIN_DATA.churchPartnershipNote}
+                  {isKn
+                    ? KN_CHURCH_PARTNERSHIP.churchPartnershipNote
+                    : CHURCH_PARTNERSHIP_JOIN_DATA.churchPartnershipNote}
                 </p>
                 <p className="text-sm sm:text-base leading-relaxed text-[#4B5563]">
-                  {CHURCH_PARTNERSHIP_JOIN_DATA.supporterPartnershipNote}
+                  {isKn
+                    ? KN_CHURCH_PARTNERSHIP.supporterPartnershipNote
+                    : CHURCH_PARTNERSHIP_JOIN_DATA.supporterPartnershipNote}
                 </p>
               </div>
 
@@ -59,7 +76,11 @@ export function ChurchPartnershipSection({ onJoinMission }: ChurchPartnershipSec
                   }
                   className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#0F2342] border border-[#0F2342] hover:bg-[#0F2342] hover:text-[#FAF9F6] rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
                 >
-                  <span>Church Partnership Inquiry</span>
+                  <span>
+                    {isKn
+                      ? KN_CHURCH_PARTNERSHIP.churchInquiryCta
+                      : 'Church Partnership Inquiry'}
+                  </span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
 
@@ -68,7 +89,10 @@ export function ChurchPartnershipSection({ onJoinMission }: ChurchPartnershipSec
                   className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/70 underline-offset-4 transition-colors break-all"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
-                  <span>Donations &amp; Support: {OFFICIAL_DOMAIN_EMAILS.donate.email}</span>
+                  <span>
+                    {isKn ? KN_CHURCH_PARTNERSHIP.donationsSupportLabel : 'Donations & Support:'}{' '}
+                    {OFFICIAL_DOMAIN_EMAILS.donate.email}
+                  </span>
                 </a>
               </div>
             </div>
@@ -80,16 +104,19 @@ export function ChurchPartnershipSection({ onJoinMission }: ChurchPartnershipSec
           <div>
             <div className="max-w-2xl mb-8">
               <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F2342] mb-2">
-                {CHURCH_PARTNERSHIP_JOIN_DATA.inviteHeading}
+                {isKn
+                  ? KN_CHURCH_PARTNERSHIP.inviteHeading
+                  : CHURCH_PARTNERSHIP_JOIN_DATA.inviteHeading}
               </h3>
               <p className="text-sm sm:text-base text-[#4B5563]">
-                Believers gifted in Christian writing, drama, audio reading, or pastoral care are
-                warmly invited to serve alongside the Trust.
+                {isKn
+                  ? KN_CHURCH_PARTNERSHIP.inviteSubtitle
+                  : 'Believers gifted in Christian writing, drama, audio reading, or pastoral care are warmly invited to serve alongside the Trust.'}
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10 items-stretch">
-              {CHURCH_PARTNERSHIP_JOIN_DATA.roles.map((role, index) => (
+              {roles.map((role, index) => (
                 <article
                   key={role.id}
                   className="bg-white border border-[#E6E0D3] rounded-lg p-6 flex flex-col justify-between gap-4 shadow-[0_8px_24px_-12px_rgba(15,35,66,0.08)]"
@@ -138,7 +165,11 @@ export function ChurchPartnershipSection({ onJoinMission }: ChurchPartnershipSec
             {/* Highlighted Quote + Join Our Mission CTA */}
             <div className="bg-[#0F2342] text-[#FAF9F6] border border-[#17325C] rounded-md p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <blockquote className="font-serif italic text-xl sm:text-2xl text-[#D8B142]">
-                “{CHURCH_PARTNERSHIP_JOIN_DATA.highlightedQuote}”
+                “
+                {isKn
+                  ? KN_CHURCH_PARTNERSHIP.highlightedQuote
+                  : CHURCH_PARTNERSHIP_JOIN_DATA.highlightedQuote}
+                ”
               </blockquote>
 
               <button
@@ -146,7 +177,7 @@ export function ChurchPartnershipSection({ onJoinMission }: ChurchPartnershipSec
                 onClick={() => onJoinMission('volunteer', 'Volunteer / Join Our Mission')}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm sm:text-base font-semibold text-[#0F2342] bg-[#C59B27] hover:bg-[#D8B142] rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F6]"
               >
-                <span>Join Our Mission</span>
+                <span>{isKn ? KN_CHURCH_PARTNERSHIP.joinMissionCta : 'Join Our Mission'}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>

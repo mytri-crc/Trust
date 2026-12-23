@@ -1,13 +1,26 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Mail } from 'lucide-react';
-import { LEGACY_INTRO, LEGACY_MILESTONES, OFFICIAL_DOMAIN_EMAILS } from '../data/trustContent';
+import { LEGACY_MILESTONES, OFFICIAL_DOMAIN_EMAILS } from '../data/trustContent';
+import { useLanguage } from '../context/LanguageContext';
+import { KN_LEGACY_MILESTONES } from '../i18n/kannadaContent';
 import { getMilestoneById } from '../utils/trustLogic';
 import { EditorialImage } from './EditorialImage';
 import { Reveal } from './Reveal';
 
 export function LegacySection() {
+  const { t, language } = useLanguage();
   const [selectedId, setSelectedId] = useState<string>(LEGACY_MILESTONES[0].id);
-  const activeMilestone = getMilestoneById(LEGACY_MILESTONES, selectedId);
+  const milestones = useMemo(
+    () =>
+      language === 'kn'
+        ? LEGACY_MILESTONES.map((m) => ({
+            ...m,
+            ...(KN_LEGACY_MILESTONES[m.id] ?? {}),
+          }))
+        : LEGACY_MILESTONES,
+    [language]
+  );
+  const activeMilestone = getMilestoneById(milestones, selectedId);
 
   return (
     <section id="legacy" className="scroll-mt-16 py-16 sm:py-24 bg-[#FAF9F6]">
@@ -17,22 +30,28 @@ export function LegacySection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-12 pb-10 border-b border-[#E6E0D3]">
             <div className="lg:col-span-6">
               <p className="text-xs font-semibold tracking-widest uppercase text-[#856108] mb-3">
-                {LEGACY_INTRO.eyebrow}
+                {t.legacy.eyebrow}
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F2342] mb-5">
-                {LEGACY_INTRO.heading}
+                {t.legacy.heading}
               </h2>
               <div className="w-16 h-0.5 bg-[#C59B27]" aria-hidden="true" />
             </div>
 
             <div className="lg:col-span-6 space-y-4 text-base leading-relaxed text-[#1F2937] max-w-prose">
-              <p className="first-letter:text-[3.1rem] first-letter:font-serif first-letter:font-semibold first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:leading-[0.82] first-letter:text-[#0F2342]">
-                {LEGACY_INTRO.leadParagraph}
+              <p
+                className={
+                  language === 'kn'
+                    ? 'text-base leading-relaxed'
+                    : 'first-letter:text-[3.1rem] first-letter:font-serif first-letter:font-semibold first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:leading-[0.82] first-letter:text-[#0F2342]'
+                }
+              >
+                {t.legacy.leadParagraph}
               </p>
               <p className="text-sm sm:text-base text-[#0F2342] font-medium border-l-2 border-[#C59B27] pl-4">
-                {LEGACY_INTRO.heritageNote}
+                {t.legacy.heritageNote}
               </p>
-              <p className="text-sm sm:text-base text-[#4B5563]">{LEGACY_INTRO.supportingParagraph}</p>
+              <p className="text-sm sm:text-base text-[#4B5563]">{t.legacy.supportingParagraph}</p>
             </div>
           </div>
         </Reveal>
@@ -41,8 +60,8 @@ export function LegacySection() {
         <Reveal delay={0.08}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: All 3 Key Historical Milestones with Clean Year Badges */}
-          <div className="lg:col-span-7 space-y-5" role="list" aria-label="Historical milestones">
-            {LEGACY_MILESTONES.map((milestone, index) => {
+          <div className="lg:col-span-7 space-y-5" role="list" aria-label={t.legacy.milestonesAria}>
+            {milestones.map((milestone, index) => {
               const isSelected = milestone.id === activeMilestone.id;
               return (
                 <article
@@ -115,7 +134,7 @@ export function LegacySection() {
                   {activeMilestone.impactContext}
                 </span>
                 <div className="pt-2 mt-1 border-t border-[#E6E0D3]/70 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-medium text-[#4B5563]">Media &amp; Broadcast Inquiries</span>
+                  <span className="font-medium text-[#4B5563]">{t.legacy.mediaInquiries}</span>
                   <a
                     href={`mailto:${OFFICIAL_DOMAIN_EMAILS.media.email}`}
                     className="inline-flex items-center gap-1.5 font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"

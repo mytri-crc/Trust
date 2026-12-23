@@ -8,6 +8,8 @@ import {
   type TimelineMilestone,
   type UploadedGalleryPhoto,
 } from '../data/trustContent';
+import { KN_VALIDATION_ERRORS } from '../i18n/kannadaContent';
+import type { Language } from './languageLogic';
 
 export type InquiryMode = ContactRequestTypeKey;
 
@@ -30,8 +32,53 @@ export const PAGE_ROUTES: readonly PageRoute[] = [
   'contact',
 ];
 
-export function resolveRouteFromHash(hash: string): { page: PageRoute; anchorId?: string } {
-  const normalized = hash.replace(/^#/, '').trim().toLowerCase();
+export interface ResolvedRoute {
+  page: PageRoute;
+  anchorId?: string;
+  donationPurpose?: string;
+}
+
+export const EVENT_PASS_PURPOSE_VALUE = "Event Pass – 'Jayashaligalu'";
+export const EVENT_PASS_DONATE_HREF = '#donate?purpose=event-pass#payment-confirmation';
+
+export function resolveDonationPurposeParam(rawParam?: string | null): string | undefined {
+  const normalized = rawParam?.trim().toLowerCase() ?? '';
+  if (!normalized) {
+    return undefined;
+  }
+  if (normalized === 'event-pass' || normalized === 'jayashaligalu') {
+    return EVENT_PASS_PURPOSE_VALUE;
+  }
+  if (normalized === 'general' || normalized === 'general-donation') {
+    return 'General Donation';
+  }
+  if (normalized === 'sponsor' || normalized === 'sponsor-program') {
+    return 'Sponsor a Program';
+  }
+  return undefined;
+}
+
+export function resolveRouteFromHash(hash: string, search: string = ''): ResolvedRoute {
+  const rawHash = hash.replace(/^#/, '').trim();
+  const [firstSegment, ...restSegments] = rawHash.split('#');
+  const [routePartRaw, hashQueryRaw] = (firstSegment ?? '').split('?');
+  const normalized = (routePartRaw ?? '').trim().toLowerCase();
+  const subAnchorRaw = restSegments.length > 0 ? restSegments[restSegments.length - 1] : '';
+  const [subAnchorPart, subAnchorQuery] = subAnchorRaw.split('?');
+  const subAnchor = subAnchorPart?.trim().toLowerCase() || undefined;
+
+  const combinedQuery = [
+    search.replace(/^\?/, '').trim(),
+    hashQueryRaw?.trim() ?? '',
+    subAnchorQuery?.trim() ?? '',
+  ]
+    .filter(Boolean)
+    .join('&');
+  const purposeParam = combinedQuery
+    ? new URLSearchParams(combinedQuery).get('purpose')
+    : null;
+  const donationPurpose = resolveDonationPurposeParam(purposeParam);
+
   if (normalized === 'media-archive') {
     return { page: 'legacy', anchorId: 'media-archive' };
   }
@@ -50,15 +97,27 @@ export function resolveRouteFromHash(hash: string): { page: PageRoute; anchorId?
   if (normalized === 'events' || normalized === 'programs') {
     return { page: 'vision-mission', anchorId: 'upcoming-event' };
   }
+  if (normalized === 'payment-confirmation') {
+    return {
+      page: 'donate',
+      anchorId: 'payment-confirmation',
+      ...(donationPurpose ? { donationPurpose } : {}),
+    };
+  }
   if (normalized === 'donate' || normalized === 'donation' || normalized === 'support') {
-    return { page: 'donate' };
+    const resolvedAnchor =
+      subAnchor === 'payment-confirmation' ? 'payment-confirmation' : undefined;
+    return {
+      page: 'donate',
+      ...(resolvedAnchor ? { anchorId: resolvedAnchor } : {}),
+      ...(donationPurpose ? { donationPurpose } : {}),
+    };
   }
   if (
     normalized === 'legacy' ||
     normalized === 'leadership' ||
     normalized === 'vision-mission' ||
     normalized === 'counselling' ||
-    normalized === 'donate' ||
     normalized === 'contact'
   ) {
     return { page: normalized };
@@ -159,19 +218,31 @@ export function getDirectEmailForInquiry(
   return matched ? matched.directEmail : OFFICIAL_DOMAIN_EMAILS.info.email;
 }
 
-export function validateInquiryForm(values: InquiryFormValues): ValidationErrors {
+export function validateInquiryForm(
+  values: InquiryFormValues,
+  language: Language = 'en'
+): ValidationErrors {
   const errors: ValidationErrors = {};
 
   if (values.fullName.trim().length < 2) {
-    errors.fullName = 'Please enter your full name (at least 2 characters).';
+    errors.fullName =
+      language === 'kn'
+        ? KN_VALIDATION_ERRORS.fullName
+        : 'Please enter your full name (at least 2 characters).';
   }
 
   if (!isValidContactInfo(values.contactInfo)) {
-    errors.contactInfo = 'Please enter a valid phone number or email address.';
+    errors.contactInfo =
+      language === 'kn'
+        ? KN_VALIDATION_ERRORS.contactInfo
+        : 'Please enter a valid phone number or email address.';
   }
 
   if (values.message.trim().length < 12) {
-    if (values.requestType === 'counselling') {
+    if (language === 'kn') {
+      errors.message =
+        KN_VALIDATION_ERRORS.message[values.requestType] ?? KN_VALIDATION_ERRORS.message.general;
+    } else if (values.requestType === 'counselling') {
       errors.message =
         'Please share a brief overview of how our counselling team may support you (at least 12 characters).';
     } else if (values.requestType === 'program') {
@@ -365,54 +436,99 @@ export interface DonationConfirmationInput {
 
 export const DONATION_WHATSAPP_NUMBER = '919180149293';
 
-export function buildDonationWhatsAppUrl(input: DonationConfirmationInput): string {
-  const name = input.fullName.trim() || 'Not provided';
-  const phone = input.phoneNumber.trim() || 'Not provided';
+export function buildDonationWhatsAppUrl(
+  input: DonationConfirmationInput,
+  language: Language = 'en',
+  displayPurposeLabel?: string
+): string {
+  const isKn = language === 'kn';
+  const name = input.fullName.trim() || (isKn ? 'ನಮೂದಿಸಿಲ್ಲ' : 'Not provided');
+  const phone = input.phoneNumber.trim() || (isKn ? 'ನಮೂದಿಸಿಲ್ಲ' : 'Not provided');
   const amountRaw = input.amountInr.trim();
-  const amount = amountRaw ? `₹${amountRaw.replace(/^₹\s*/, '')}` : 'Not provided';
-  const purpose = input.purpose.trim() || 'General Donation';
+  const amount = amountRaw
+    ? `₹${amountRaw.replace(/^₹\s*/, '')}`
+    : isKn
+      ? 'ನಮೂದಿಸಿಲ್ಲ'
+      : 'Not provided';
+  const rawPurpose = input.purpose.trim() || 'General Donation';
+  const purpose = displayPurposeLabel || rawPurpose;
   const utr = input.utrNumber?.trim() ?? '';
 
-  const lines = [
-    'Hello Mytri Creations Trust,',
-    'I have completed a UPI donation and would like to share my payment confirmation.',
-    '',
-    `Name: ${name}`,
-    `Phone: ${phone}`,
-    `Amount: ${amount}`,
-    `Purpose: ${purpose}`,
-  ];
+  const lines = isKn
+    ? [
+        'ನಮಸ್ಕಾರ Mytri Creations Trust,',
+        'ನಾನು UPI ಮೂಲಕ ದೇಣಿಗೆ ಪಾವತಿಸಿದ್ದು, ಅದರ ದೃಢೀಕರಣ ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ.',
+        '',
+        `ಹೆಸರು (Name): ${name}`,
+        `ದೂರವಾಣಿ (Phone): ${phone}`,
+        `ಮೊತ್ತ (Amount): ${amount}`,
+        `ಉದ್ದೇಶ (Purpose): ${purpose}`,
+      ]
+    : [
+        'Hello Mytri Creations Trust,',
+        'I have completed a UPI donation and would like to share my payment confirmation.',
+        '',
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Amount: ${amount}`,
+        `Purpose: ${purpose}`,
+      ];
 
   if (utr) {
-    lines.push(`UPI Transaction ID / UTR: ${utr}`);
+    lines.push(
+      isKn ? `UPI ವಹಿವಾಟು ID / UTR: ${utr}` : `UPI Transaction ID / UTR: ${utr}`
+    );
   }
 
-  lines.push('', 'I am attaching my payment confirmation screenshot here. Please acknowledge and share the receipt. Thank you!');
+  lines.push(
+    '',
+    isKn
+      ? 'ನನ್ನ ಪಾವತಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅನ್ನು ಇಲ್ಲಿ ಲಗತ್ತಿಸುತ್ತಿದ್ದೇನೆ. ದಯವಿಟ್ಟು ದೃಢೀಕರಿಸಿ ರಶೀದಿ ನೀಡಿ. ಧನ್ಯವಾದಗಳು!'
+      : 'I am attaching my payment confirmation screenshot here. Please acknowledge and share the receipt. Thank you!'
+  );
 
   return `https://wa.me/${DONATION_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
-export function buildContactWhatsAppUrl(values: InquiryFormValues): string {
-  const requestTypeLabel = getRequestTypeLabel(values.requestType);
+export function buildContactWhatsAppUrl(
+  values: InquiryFormValues,
+  language: Language = 'en',
+  displayRequestTypeLabel?: string
+): string {
+  const isKn = language === 'kn';
+  const requestTypeLabel = displayRequestTypeLabel || getRequestTypeLabel(values.requestType);
   const fullName = values.fullName.trim();
   const contactInfo = values.contactInfo.trim();
   const organization = values.organizationName.trim();
   const message = values.message.trim();
 
-  const lines = [
-    'Hello Mytri Creations Trust,',
-    'I would like to submit an inquiry through your website.',
-    '',
-    `Request Type: ${requestTypeLabel}`,
-    `Full Name: ${fullName}`,
-    `Phone / Email: ${contactInfo}`,
-  ];
+  const lines = isKn
+    ? [
+        'ನಮಸ್ಕಾರ Mytri Creations Trust,',
+        'ನಿಮ್ಮ ವೆಬ್‌ಸೈಟ್ ಮೂಲಕ ನಾನು ಈ ವಿಚಾರಣೆಯನ್ನು ಸಲ್ಲಿಸುತ್ತಿದ್ದೇನೆ.',
+        '',
+        `ವಿನಂತಿಯ ವಿಧ (Request Type): ${requestTypeLabel}`,
+        `ಪೂರ್ಣ ಹೆಸರು (Full Name): ${fullName}`,
+        `ದೂರವಾಣಿ / ಇಮೇಲ್ (Phone / Email): ${contactInfo}`,
+      ]
+    : [
+        'Hello Mytri Creations Trust,',
+        'I would like to submit an inquiry through your website.',
+        '',
+        `Request Type: ${requestTypeLabel}`,
+        `Full Name: ${fullName}`,
+        `Phone / Email: ${contactInfo}`,
+      ];
 
   if (organization) {
-    lines.push(`Church / Institution: ${organization}`);
+    lines.push(
+      isKn
+        ? `ಚರ್ಚ್ / ಸಂಸ್ಥೆ (Church / Institution): ${organization}`
+        : `Church / Institution: ${organization}`
+    );
   }
 
-  lines.push(`Message: ${message}`);
+  lines.push(isKn ? `ಸಂದೇಶ (Message): ${message}` : `Message: ${message}`);
 
   return `https://wa.me/${DONATION_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
 }

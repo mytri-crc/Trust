@@ -10,6 +10,11 @@ import {
   Youtube,
 } from 'lucide-react';
 import { OFFICIAL_DOMAIN_EMAILS } from '../data/trustContent';
+import { useLanguage } from '../context/LanguageContext';
+import {
+  KN_YOUTUBE_PROGRAMME_LABELS,
+  KN_YOUTUBE_UI_EXTRA,
+} from '../i18n/kannadaContent';
 import {
   OFFICIAL_YOUTUBE_CHANNEL,
   OFFICIAL_YOUTUBE_VIDEOS_RAW,
@@ -34,6 +39,11 @@ interface VideoThumbnailCardProps {
 }
 
 function VideoThumbnailCard({ video, isActive, onPlay }: VideoThumbnailCardProps) {
+  const { t, language } = useLanguage();
+  const isKn = language === 'kn';
+  const displayProgrammeLabel = isKn
+    ? KN_YOUTUBE_PROGRAMME_LABELS[video.programme] ?? video.programmeLabel
+    : video.programmeLabel;
   const [thumbSrc, setThumbSrc] = useState(video.thumbnailUrl);
   const [thumbLoaded, setThumbLoaded] = useState(false);
   const thumbRef = useRef<HTMLImageElement | null>(null);
@@ -100,7 +110,7 @@ function VideoThumbnailCard({ video, isActive, onPlay }: VideoThumbnailCardProps
 
         {isActive && (
           <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-sm bg-[#C59B27] text-[#0F2342] text-[10px] font-bold tracking-wider uppercase">
-            Now Playing
+            {t.videos.nowPlaying}
           </span>
         )}
       </button>
@@ -108,7 +118,7 @@ function VideoThumbnailCard({ video, isActive, onPlay }: VideoThumbnailCardProps
       <div className="p-4 flex-1 flex flex-col justify-between gap-3">
         <div className="space-y-1.5">
           <span className="inline-block text-[10px] font-semibold tracking-wider uppercase text-[#856108]">
-            {video.programmeLabel}
+            {displayProgrammeLabel}
           </span>
           <h4 className="font-serif text-[15px] sm:text-base font-semibold text-[#0F2342] leading-snug line-clamp-2">
             {video.title}
@@ -122,7 +132,7 @@ function VideoThumbnailCard({ video, isActive, onPlay }: VideoThumbnailCardProps
             className="inline-flex items-center gap-1 font-semibold text-[#0F2342] hover:text-[#856108] transition-colors cursor-pointer"
           >
             <Play className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
-            <span>{isActive ? 'Playing Above' : 'Watch Here'}</span>
+            <span>{isActive ? t.videos.nowPlaying : t.videos.watchHere}</span>
           </button>
 
           <a
@@ -131,7 +141,7 @@ function VideoThumbnailCard({ video, isActive, onPlay }: VideoThumbnailCardProps
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-medium text-[#4B5563] hover:text-[#0F2342] transition-colors"
           >
-            <span>YouTube</span>
+            <span>{t.videos.youTubeShort}</span>
             <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
           </a>
         </div>
@@ -147,6 +157,12 @@ interface VideoGroup {
 }
 
 export function YouTubeProgramArchiveSection() {
+  const { t, language } = useLanguage();
+  const isKn = language === 'kn';
+  const getProgrammeLabel = (key: string, fallbackLabel?: string) =>
+    isKn
+      ? KN_YOUTUBE_PROGRAMME_LABELS[key] ?? fallbackLabel ?? key
+      : fallbackLabel ?? key;
   const [selectedCategory, setSelectedCategory] = useState<ProgrammeFilterKey>('all');
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
   const [isPlayerOpen, setIsPlayerOpen] = useState<boolean>(false);
@@ -182,16 +198,17 @@ export function YouTubeProgramArchiveSection() {
       if (list && list.length > 0) {
         groups.push({
           key,
-          label:
-            key === 'other-verified'
-              ? 'Other Official Programmes'
+          label: isKn
+            ? KN_YOUTUBE_PROGRAMME_LABELS[key] ?? t.videos.otherProgrammes
+            : key === 'other-verified'
+              ? t.videos.otherProgrammes
               : CORE_PROGRAMME_LABELS[key],
           videos: list,
         });
       }
     }
     return groups;
-  }, [filteredVideos]);
+  }, [filteredVideos, isKn, t.videos.otherProgrammes]);
 
   const activeVideo = useMemo(() => {
     if (activeVideoId) {
@@ -229,16 +246,16 @@ export function YouTubeProgramArchiveSection() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 pb-8 border-b border-[#E6E0D3]">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-widest uppercase text-[#856108] mb-3">
-                {YOUTUBE_ARCHIVE_META.eyebrow}
+                {t.videos.eyebrow}
               </p>
               <h2
                 id="official-videos-heading"
                 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F2342] mb-3"
               >
-                {YOUTUBE_ARCHIVE_META.heading}
+                {t.videos.heading}
               </h2>
               <p className="text-base text-[#4B5563] leading-relaxed">
-                {YOUTUBE_ARCHIVE_META.subheading}
+                {t.videos.subheading}
               </p>
             </div>
 
@@ -252,17 +269,17 @@ export function YouTubeProgramArchiveSection() {
                     className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-[#FAF9F6] bg-[#0F2342] hover:bg-[#17325C] rounded transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
                   >
                     <Youtube className="w-4 h-4 text-[#D8B142]" aria-hidden="true" />
-                    <span>Visit Our YouTube Channel</span>
+                    <span>{t.videos.visitChannel}</span>
                   </a>
                 )}
                 <p className="text-xs sm:text-sm text-[#4B5563]">
                   <span>
                     {verifiedVideos.length > 0
-                      ? `${verifiedVideos.length} Verified Video${verifiedVideos.length === 1 ? '' : 's'}`
-                      : 'Verified YouTube Archive'}
+                      ? `${verifiedVideos.length} ${t.videos.verifiedLabel}`
+                      : t.videos.verifiedLabel}
                   </span>
                   <span aria-hidden="true" className="mx-2">·</span>
-                  <span>Embedded Player</span>
+                  <span>{t.videos.embeddedLabel}</span>
                 </p>
               </div>
 
@@ -271,7 +288,9 @@ export function YouTubeProgramArchiveSection() {
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F2342] hover:text-[#856108] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
               >
                 <Mail className="w-3.5 h-3.5 text-[#C59B27] shrink-0" aria-hidden="true" />
-                <span>Media &amp; Broadcasts: {OFFICIAL_DOMAIN_EMAILS.media.email}</span>
+                <span>
+                  {t.videos.mediaBroadcastsLabel} {OFFICIAL_DOMAIN_EMAILS.media.email}
+                </span>
               </a>
             </div>
           </div>
@@ -299,7 +318,11 @@ export function YouTubeProgramArchiveSection() {
                         : 'text-[#1F2937] hover:bg-[#FAF9F6]'
                     }`}
                   >
-                    <span>{tab.label}</span>
+                    <span>
+                      {tab.key === 'all'
+                        ? t.videos.allProgrammes
+                        : getProgrammeLabel(tab.key, tab.label)}
+                    </span>
                     {verifiedVideos.length > 0 && (
                       <span
                         className={`ml-1.5 text-[11px] tabular-nums ${
@@ -344,7 +367,9 @@ export function YouTubeProgramArchiveSection() {
                               <AlertCircle className="w-5 h-5 text-[#D8B142]" aria-hidden="true" />
                             </div>
                             <p className="text-sm font-medium leading-snug text-[#FAF9F6]">
-                              Embedded playback is restricted by YouTube for this video.
+                              {isKn
+                                ? KN_YOUTUBE_UI_EXTRA.embedBlocked
+                                : 'Embedded playback is restricted by YouTube for this video.'}
                             </p>
                             <a
                               href={activeVideo.originalUrl}
@@ -352,7 +377,9 @@ export function YouTubeProgramArchiveSection() {
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-[#0F2342] bg-[#C59B27] hover:bg-[#D8B142] rounded transition-colors"
                             >
-                              <span>Watch on YouTube</span>
+                              <span>
+                                {isKn ? KN_YOUTUBE_UI_EXTRA.watchOnYouTube : 'Watch on YouTube'}
+                              </span>
                               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                             </a>
                           </div>
@@ -408,15 +435,14 @@ export function YouTubeProgramArchiveSection() {
                   <div className="lg:col-span-4 p-6 sm:p-7 flex flex-col justify-between gap-6 text-[#FAF9F6]">
                     <div className="space-y-3">
                       <span className="inline-block px-2.5 py-1 text-[11px] font-semibold tracking-wider uppercase bg-[#C59B27]/15 border border-[#C59B27]/50 text-[#D8B142] rounded-sm">
-                        {isPlayerOpen ? 'Now Playing' : 'Selected Programme'} ·{' '}
-                        {activeVideo.programmeLabel}
+                        {isPlayerOpen ? t.videos.nowPlaying : t.videos.selectedPrefix} ·{' '}
+                        {getProgrammeLabel(activeVideo.programme, activeVideo.programmeLabel)}
                       </span>
                       <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#FAF9F6] leading-snug text-balance">
                         {activeVideo.title}
                       </h3>
                       <p className="text-sm text-[#E6E0D3]/80 leading-relaxed">
-                        Watch directly inside this page or select any grouped programme episode
-                        below from the official {OFFICIAL_YOUTUBE_CHANNEL.channelHandle} channel.
+                        {t.videos.stageHint}
                       </p>
                     </div>
 
@@ -428,7 +454,7 @@ export function YouTubeProgramArchiveSection() {
                           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#0F2342] bg-[#C59B27] hover:bg-[#D8B142] rounded-md transition-colors cursor-pointer"
                         >
                           <Play className="w-4 h-4 fill-current shrink-0" aria-hidden="true" />
-                          <span>Play Embedded Video</span>
+                          <span>{t.videos.playEmbedded}</span>
                         </button>
                       ) : (
                         <button
@@ -437,7 +463,7 @@ export function YouTubeProgramArchiveSection() {
                           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#FAF9F6] bg-[#FAF9F6]/10 hover:bg-[#FAF9F6]/20 border border-[#FAF9F6]/25 rounded-md transition-colors cursor-pointer"
                         >
                           <X className="w-4 h-4 shrink-0" aria-hidden="true" />
-                          <span>Close Player</span>
+                          <span>{t.videos.closePlayer}</span>
                         </button>
                       )}
 
@@ -447,7 +473,7 @@ export function YouTubeProgramArchiveSection() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#D8B142] hover:text-[#FAF9F6] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors"
                       >
-                        <span>Open on YouTube</span>
+                        <span>{t.videos.openOnYouTube}</span>
                         <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       </a>
                     </div>
@@ -472,7 +498,8 @@ export function YouTubeProgramArchiveSection() {
                         </h3>
                       </div>
                       <span className="text-xs font-semibold text-[#856108] tabular-nums shrink-0">
-                        {group.videos.length} Video{group.videos.length === 1 ? '' : 's'}
+                        {group.videos.length}{' '}
+                        {group.videos.length === 1 ? t.videos.videoSingular : t.videos.videoPlural}
                       </span>
                     </div>
 

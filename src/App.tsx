@@ -21,44 +21,57 @@ import { YouTubeProgramArchiveSection } from './components/YouTubeProgramArchive
 import { DonateSection } from './components/DonateSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import {
+  EVENT_PASS_DONATE_HREF,
+  EVENT_PASS_PURPOSE_VALUE,
   resolveRouteFromHash,
   type InquiryMode,
   type PageRoute,
 } from './utils/trustLogic';
 
-const PAGE_LABELS: Record<PageRoute, string> = {
-  home: 'Home',
-  legacy: 'Legacy & Archive',
-  leadership: 'Leadership',
-  'vision-mission': 'Vision & Mission',
-  counselling: 'Counselling',
-  donate: 'Donate',
-  contact: 'Contact Us',
-};
-
-export default function App() {
+function AppShell() {
+  const { t } = useLanguage();
   const [activePage, setActivePage] = useState<PageRoute>(() => {
     if (typeof window === 'undefined') {
       return 'home';
     }
-    return resolveRouteFromHash(window.location.hash).page;
+    const resolved = resolveRouteFromHash(window.location.hash, window.location.search);
+    if (
+      resolved.page === 'home' &&
+      !window.location.hash &&
+      /\/donate\/?$/i.test(window.location.pathname)
+    ) {
+      return 'donate';
+    }
+    return resolved.page;
   });
   const [pendingAnchor, setPendingAnchor] = useState<string | undefined>(() => {
     if (typeof window === 'undefined') {
       return undefined;
     }
-    return resolveRouteFromHash(window.location.hash).anchorId;
+    return resolveRouteFromHash(window.location.hash, window.location.search).anchorId;
   });
+  const [donationPurpose, setDonationPurpose] = useState<string | undefined>(() => {
+    if (typeof window === 'undefined') {
+      return undefined;
+    }
+    return resolveRouteFromHash(window.location.hash, window.location.search).donationPurpose;
+  });
+  const [donationPurposeNonce, setDonationPurposeNonce] = useState<number>(0);
   const [inquiryMode, setInquiryMode] = useState<InquiryMode>('program');
   const [prefilledSubject, setPrefilledSubject] = useState<string | undefined>(undefined);
   const [prefillNonce, setPrefillNonce] = useState<number>(0);
 
   useEffect(() => {
     const handleHashChange = () => {
-      const resolved = resolveRouteFromHash(window.location.hash);
+      const resolved = resolveRouteFromHash(window.location.hash, window.location.search);
       setActivePage(resolved.page);
       setPendingAnchor(resolved.anchorId);
+      if (resolved.donationPurpose) {
+        setDonationPurpose(resolved.donationPurpose);
+        setDonationPurposeNonce((n) => n + 1);
+      }
       if (!resolved.anchorId) {
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
@@ -72,24 +85,32 @@ export default function App() {
       return;
     }
     const targetId = pendingAnchor;
-    const rafId = window.requestAnimationFrame(() => {
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.scrollIntoView({
-          behavior: 'auto',
-          block: 'start',
-        });
-      }
-      setPendingAnchor(undefined);
+    let rafInner = 0;
+    const rafOuter = window.requestAnimationFrame(() => {
+      rafInner = window.requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({
+            behavior: targetId === 'payment-confirmation' ? 'smooth' : 'auto',
+            block: 'start',
+          });
+        }
+        setPendingAnchor(undefined);
+      });
     });
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      window.cancelAnimationFrame(rafOuter);
+      if (rafInner) {
+        window.cancelAnimationFrame(rafInner);
+      }
+    };
   }, [activePage, pendingAnchor]);
 
-  const navigateToPage = (page: PageRoute, anchorId?: string) => {
+  const navigateToPage = (page: PageRoute, anchorId?: string, nextHashOverride?: string) => {
     setActivePage(page);
     setPendingAnchor(anchorId);
 
-    const nextHash = anchorId ? `#${anchorId}` : `#${page}`;
+    const nextHash = nextHashOverride ?? (anchorId ? `#${anchorId}` : `#${page}`);
     if (typeof window !== 'undefined' && window.history?.replaceState) {
       window.history.replaceState(null, '', nextHash);
     }
@@ -100,7 +121,21 @@ export default function App() {
 
   const navigateToHref = (href: string) => {
     const resolved = resolveRouteFromHash(href);
-    navigateToPage(resolved.page, resolved.anchorId);
+    if (resolved.donationPurpose) {
+      setDonationPurpose(resolved.donationPurpose);
+      setDonationPurposeNonce((n) => n + 1);
+    }
+    navigateToPage(
+      resolved.page,
+      resolved.anchorId,
+      resolved.donationPurpose ? href : undefined
+    );
+  };
+
+  const navigateToDonateEventPass = () => {
+    setDonationPurpose(EVENT_PASS_PURPOSE_VALUE);
+    setDonationPurposeNonce((n) => n + 1);
+    navigateToPage('donate', 'payment-confirmation', EVENT_PASS_DONATE_HREF);
   };
 
   const navigateToContact = (mode: InquiryMode, subject?: string) => {
@@ -129,12 +164,12 @@ export default function App() {
                   className="inline-flex items-center gap-1.5 font-medium text-[#0F2342] hover:text-[#856108] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Back to Home</span>
+                  <span>{t.nav.backToHome}</span>
                 </button>
                 <div className="text-[#4B5563]">
-                  <span>Home</span>
+                  <span>{t.nav.homeBreadcrumb}</span>
                   <span aria-hidden="true" className="mx-2">/</span>
-                  <span className="font-medium text-[#0F2342]">{PAGE_LABELS[activePage]}</span>
+                  <span className="font-medium text-[#0F2342]">{t.nav.pageLabels[activePage]}</span>
                 </div>
               </div>
             </div>
@@ -148,7 +183,7 @@ export default function App() {
               />
               <UpcomingEventSection
                 variant="home"
-                onRegisterPasses={(mode, subject) => navigateToContact(mode, subject)}
+                onRegisterPasses={() => navigateToDonateEventPass()}
                 onSupportDonate={() => navigateToPage('donate')}
               />
               <HomeOverviewSection onNavigateHref={navigateToHref} />
@@ -174,6 +209,7 @@ export default function App() {
               <VisionMissionSection
                 onSelectProgramInquiry={(mode, subject) => navigateToContact(mode, subject)}
                 onNavigateDonate={() => navigateToPage('donate')}
+                onRegisterEventPass={() => navigateToDonateEventPass()}
               />
               <ChurchPartnershipSection
                 onJoinMission={(mode, subject) => navigateToContact(mode, subject)}
@@ -187,7 +223,12 @@ export default function App() {
             />
           )}
 
-          {activePage === 'donate' && <DonateSection />}
+          {activePage === 'donate' && (
+            <DonateSection
+              initialPurpose={donationPurpose}
+              purposeNonce={donationPurposeNonce}
+            />
+          )}
 
           {activePage === 'contact' && (
             <ContactSection
@@ -202,5 +243,13 @@ export default function App() {
         <Footer onNavigateHref={navigateToHref} />
       </div>
     </MotionConfig>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppShell />
+    </LanguageProvider>
   );
 }

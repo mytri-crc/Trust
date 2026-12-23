@@ -9,6 +9,7 @@ import {
   Users,
 } from 'lucide-react';
 import { HOME_WELCOME_CONTENT, type HomeQuickLinkCard } from '../data/trustContent';
+import { useLanguage } from '../context/LanguageContext';
 import { Reveal } from './Reveal';
 
 interface HomeOverviewSectionProps {
@@ -33,6 +34,8 @@ function renderCardIcon(id: HomeQuickLinkCard['id']) {
 }
 
 export function HomeOverviewSection({ onNavigateHref }: HomeOverviewSectionProps) {
+  const { t } = useLanguage();
+
   return (
     <section
       aria-labelledby="home-welcome-heading"
@@ -44,16 +47,16 @@ export function HomeOverviewSection({ onNavigateHref }: HomeOverviewSectionProps
           <div className="max-w-3xl mb-14 pb-8 border-b border-[#E6E0D3]">
             <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#856108] mb-3">
               <BookOpen className="w-3.5 h-3.5 text-[#C59B27]" aria-hidden="true" />
-              <span>{HOME_WELCOME_CONTENT.eyebrow}</span>
+              <span>{t.homeOverview.eyebrow}</span>
             </div>
             <h2
               id="home-welcome-heading"
               className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F2342] mb-4 text-balance"
             >
-              {HOME_WELCOME_CONTENT.heading}
+              {t.homeOverview.heading}
             </h2>
             <p className="text-base sm:text-lg leading-relaxed text-[#4B5563]">
-              {HOME_WELCOME_CONTENT.welcomeSummary}
+              {t.homeOverview.welcomeSummary}
             </p>
           </div>
         </Reveal>
@@ -64,11 +67,10 @@ export function HomeOverviewSection({ onNavigateHref }: HomeOverviewSectionProps
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F2342]">
-                  Explore Sections of the Trust
+                  {t.homeOverview.exploreHeading}
                 </h3>
                 <p className="text-sm sm:text-base text-[#4B5563] mt-1">
-                  Select any section below to view detailed history, leadership profiles, outreach
-                  programs, counselling guidance, or archival media.
+                  {t.homeOverview.exploreSubtitle}
                 </p>
               </div>
               <div className="hidden sm:block w-20 h-0.5 bg-[#C59B27]/80 shrink-0 mb-2" aria-hidden="true" />
@@ -77,6 +79,7 @@ export function HomeOverviewSection({ onNavigateHref }: HomeOverviewSectionProps
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
               {HOME_WELCOME_CONTENT.cards.map((card) => {
                 const isPrimaryMandate = card.id === 'vision-mission';
+                const cardCopy = t.homeOverview.cards[card.id];
                 return (
                   <article
                     key={card.id}
@@ -115,16 +118,16 @@ export function HomeOverviewSection({ onNavigateHref }: HomeOverviewSectionProps
                         </span>
                         <div>
                           <p className="text-xs font-semibold tracking-wider uppercase text-[#856108]">
-                            {card.kicker}
+                            {cardCopy.kicker}
                           </p>
                           <h4 className="font-serif text-xl font-semibold text-[#0F2342]">
-                            {card.title}
+                            {cardCopy.title}
                           </h4>
                         </div>
                       </div>
 
                       <p className="text-sm sm:text-base leading-relaxed text-[#1F2937]">
-                        {card.summary}
+                        {cardCopy.summary}
                       </p>
                     </div>
 
@@ -134,7 +137,7 @@ export function HomeOverviewSection({ onNavigateHref }: HomeOverviewSectionProps
                         onClick={() => onNavigateHref(card.href)}
                         className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F2342] hover:text-[#856108] transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
                       >
-                        <span>{card.actionLabel}</span>
+                        <span>{cardCopy.actionLabel}</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </div>

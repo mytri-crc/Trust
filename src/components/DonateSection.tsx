@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  Calendar,
   Check,
   Copy,
   HeartHandshake,
@@ -8,21 +9,41 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { DONATION_DATA, TRUST_REGISTRY } from '../data/trustContent';
+import { useLanguage } from '../context/LanguageContext';
 import { buildDonationWhatsAppUrl, resolveAssetPath } from '../utils/trustLogic';
 import { Reveal } from './Reveal';
 
-export function DonateSection() {
+interface DonateSectionProps {
+  initialPurpose?: string;
+  purposeNonce?: number;
+}
+
+export function DonateSection({ initialPurpose, purposeNonce = 0 }: DonateSectionProps) {
+  const { t, language } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const [qrLoaded, setQrLoaded] = useState(false);
   const qrImgRef = useRef<HTMLImageElement | null>(null);
   const copyTimerRef = useRef<number | null>(null);
 
+  const validInitialPurpose =
+    initialPurpose && DONATION_DATA.purposes.some((p) => p.value === initialPurpose)
+      ? initialPurpose
+      : DONATION_DATA.purposes[0].value;
+
   const [fullName, setFullName] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [amountInr, setAmountInr] = useState('');
-  const [purpose, setPurpose] = useState(DONATION_DATA.purposes[0].value);
+  const [purpose, setPurpose] = useState(validInitialPurpose);
   const [utrNumber, setUtrNumber] = useState('');
+
+  useEffect(() => {
+    if (initialPurpose && DONATION_DATA.purposes.some((p) => p.value === initialPurpose)) {
+      setPurpose(initialPurpose);
+    }
+  }, [initialPurpose, purposeNonce]);
+
+  const isEventPassSelected = purpose === DONATION_DATA.eventPassPurposeValue;
 
   const baseUrl =
     typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/';
@@ -86,13 +107,17 @@ export function DonateSection() {
     }
   };
 
-  const whatsappUrl = buildDonationWhatsAppUrl({
-    fullName,
-    phoneNumber,
-    amountInr,
-    purpose,
-    utrNumber,
-  });
+  const whatsappUrl = buildDonationWhatsAppUrl(
+    {
+      fullName,
+      phoneNumber,
+      amountInr,
+      purpose,
+      utrNumber,
+    },
+    language,
+    t.donate.purposeLabels[purpose] ?? purpose
+  );
 
   return (
     <section
@@ -104,16 +129,16 @@ export function DonateSection() {
         <Reveal>
           <div className="max-w-3xl mb-12 pb-8 border-b border-[#E6E0D3]">
             <p className="text-xs font-semibold tracking-widest uppercase text-[#856108] mb-3">
-              {DONATION_DATA.eyebrow}
+              {t.donate.eyebrow}
             </p>
             <h1
               id="donate-section-heading"
               className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#0F2342] leading-tight mb-4"
             >
-              {DONATION_DATA.heading}
+              {t.donate.heading}
             </h1>
             <p className="text-base sm:text-lg leading-relaxed text-[#4B5563]">
-              {DONATION_DATA.subheading}
+              {t.donate.subheading}
             </p>
           </div>
         </Reveal>
@@ -129,7 +154,7 @@ export function DonateSection() {
               <div className="p-6 sm:p-8 flex flex-col items-center text-center">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#0F2342] text-[#D8B142] text-[11px] font-semibold tracking-widest uppercase mb-5">
                   <HeartHandshake className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{DONATION_DATA.bankName}</span>
+                  <span>{t.donate.bankName}</span>
                 </div>
 
                 {/* Crisp White QR Frame with Exact Aspect Ratio */}
@@ -152,7 +177,7 @@ export function DonateSection() {
                 {/* UPI ID & Copy Button */}
                 <div className="w-full mt-6 pt-5 border-t border-[#E6E0D3] space-y-3">
                   <p className="text-xs font-semibold tracking-widest uppercase text-[#856108]">
-                    Official UPI ID
+                    {t.donate.officialUpiLabel}
                   </p>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
                     <code className="px-3.5 py-2 rounded-md bg-[#F3F0E8] border border-[#E6E0D3] text-sm sm:text-[15px] font-semibold text-[#0F2342] tracking-wide select-all break-all">
@@ -170,24 +195,24 @@ export function DonateSection() {
                       {copied ? (
                         <>
                           <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
-                          <span>Copied!</span>
+                          <span>{t.donate.copied}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-4 h-4 text-[#D8B142] shrink-0" aria-hidden="true" />
-                          <span>Copy UPI ID</span>
+                          <span>{t.donate.copyUpi}</span>
                         </>
                       )}
                     </button>
                   </div>
                   {copyError && (
                     <p role="alert" className="text-xs text-[#6E141D]">
-                      Please select and copy the UPI ID manually: {DONATION_DATA.upiId}
+                      {t.donate.copyError} {DONATION_DATA.upiId}
                     </p>
                   )}
 
                   <p className="text-sm text-[#4B5563] leading-relaxed pt-1">
-                    {DONATION_DATA.scanNote}
+                    {t.donate.scanNote}
                   </p>
                 </div>
               </div>
@@ -196,20 +221,45 @@ export function DonateSection() {
 
           {/* Right Column: Payment Confirmation Helper + Official Receipt Email */}
           <Reveal delay={0.06} className="lg:col-span-7 space-y-6">
-            <div className="bg-white border border-[#E6E0D3] rounded-xl p-6 sm:p-8 shadow-[0_12px_34px_-16px_rgba(15,35,66,0.12)]">
+            <div
+              id="payment-confirmation"
+              className="scroll-mt-20 bg-white border border-[#E6E0D3] rounded-xl p-6 sm:p-8 shadow-[0_12px_34px_-16px_rgba(15,35,66,0.12)]"
+            >
               <div className="pb-5 mb-6 border-b border-[#E6E0D3]">
                 <p className="text-xs font-semibold tracking-widest uppercase text-[#856108] mb-1.5">
-                  After Completing Payment
+                  {t.donate.helperEyebrow}
                 </p>
                 <h2 className="font-serif text-2xl sm:text-[1.75rem] font-semibold text-[#0F2342] mb-2">
-                  Payment Confirmation Helper
+                  {t.donate.helperHeading}
                 </h2>
                 <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
-                  Enter your contribution details below, then tap{' '}
-                  <strong className="font-semibold text-[#0F2342]">Confirm on WhatsApp</strong> to
-                  open a pre-filled message where you can attach your payment screenshot easily.
+                  {t.donate.helperIntroBefore}
+                  <strong className="font-semibold text-[#0F2342]">
+                    {t.donate.helperIntroStrong}
+                  </strong>
+                  {t.donate.helperIntroAfter}
                 </p>
               </div>
+
+              {isEventPassSelected && (
+                <div
+                  role="status"
+                  className="mb-6 flex items-start gap-3 rounded-lg bg-[#F3F0E8] border border-[#C59B27]/70 border-l-4 border-l-[#6E141D] px-4 py-3 text-sm text-[#0F2342]"
+                >
+                  <Calendar
+                    className="w-4 h-4 text-[#6E141D] mt-0.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 leading-snug">
+                    <span className="font-semibold text-[#6E141D] uppercase tracking-wider text-[11px] mr-2">
+                      {t.donate.selectedEventLabel}:
+                    </span>
+                    <span className="font-medium text-[#0F2342]">
+                      {t.donate.selectedEventDetails}
+                    </span>
+                  </div>
+                </div>
+              )}
 
               <div className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -218,14 +268,14 @@ export function DonateSection() {
                       htmlFor="donate-full-name"
                       className="block text-sm font-semibold text-[#0F2342]"
                     >
-                      Full Name
+                      {t.donate.fullNameLabel}
                     </label>
                     <input
                       id="donate-full-name"
                       type="text"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Enter your full name"
+                      placeholder={t.donate.fullNamePlaceholder}
                       autoComplete="name"
                       className="w-full px-3.5 py-2.5 text-sm text-[#1F2937] bg-[#FAF9F6] border border-[#D6CEBE] rounded-md focus:outline-none focus:ring-2 focus:ring-[#C59B27]/55 focus:border-[#C59B27] transition-colors"
                     />
@@ -236,14 +286,14 @@ export function DonateSection() {
                       htmlFor="donate-phone"
                       className="block text-sm font-semibold text-[#0F2342]"
                     >
-                      Phone Number
+                      {t.donate.phoneLabel}
                     </label>
                     <input
                       id="donate-phone"
                       type="tel"
                       value={phoneNumber}
                       onChange={(e) => setPhoneNumber(e.target.value)}
-                      placeholder="+91 98XXXXXXXX"
+                      placeholder={t.donate.phonePlaceholder}
                       autoComplete="tel"
                       className="w-full px-3.5 py-2.5 text-sm text-[#1F2937] bg-[#FAF9F6] border border-[#D6CEBE] rounded-md focus:outline-none focus:ring-2 focus:ring-[#C59B27]/55 focus:border-[#C59B27] transition-colors tabular-nums"
                     />
@@ -256,7 +306,7 @@ export function DonateSection() {
                       htmlFor="donate-amount"
                       className="block text-sm font-semibold text-[#0F2342]"
                     >
-                      Amount (₹)
+                      {t.donate.amountLabel}
                     </label>
                     <div className="relative">
                       <span
@@ -273,7 +323,7 @@ export function DonateSection() {
                         inputMode="numeric"
                         value={amountInr}
                         onChange={(e) => setAmountInr(e.target.value)}
-                        placeholder="1000"
+                        placeholder={t.donate.amountPlaceholder}
                         className="w-full pl-8 pr-3.5 py-2.5 text-sm text-[#1F2937] bg-[#FAF9F6] border border-[#D6CEBE] rounded-md focus:outline-none focus:ring-2 focus:ring-[#C59B27]/55 focus:border-[#C59B27] transition-colors tabular-nums"
                       />
                     </div>
@@ -284,7 +334,7 @@ export function DonateSection() {
                       htmlFor="donate-purpose"
                       className="block text-sm font-semibold text-[#0F2342]"
                     >
-                      Purpose
+                      {t.donate.purposeLabel}
                     </label>
                     <select
                       id="donate-purpose"
@@ -294,7 +344,7 @@ export function DonateSection() {
                     >
                       {DONATION_DATA.purposes.map((item) => (
                         <option key={item.value} value={item.value}>
-                          {item.label}
+                          {t.donate.purposeLabels[item.value] ?? item.label}
                         </option>
                       ))}
                     </select>
@@ -306,15 +356,15 @@ export function DonateSection() {
                     htmlFor="donate-utr"
                     className="block text-sm font-semibold text-[#0F2342]"
                   >
-                    UPI Transaction ID / UTR Number{' '}
-                    <span className="font-normal text-[#4B5563]">(optional)</span>
+                    {t.donate.utrLabel}{' '}
+                    <span className="font-normal text-[#4B5563]">{t.donate.optionalTag}</span>
                   </label>
                   <input
                     id="donate-utr"
                     type="text"
                     value={utrNumber}
                     onChange={(e) => setUtrNumber(e.target.value)}
-                    placeholder="e.g., 4356XXXXXXXX"
+                    placeholder={t.donate.utrPlaceholder}
                     className="w-full px-3.5 py-2.5 text-sm text-[#1F2937] bg-[#FAF9F6] border border-[#D6CEBE] rounded-md focus:outline-none focus:ring-2 focus:ring-[#C59B27]/55 focus:border-[#C59B27] transition-colors tabular-nums"
                   />
                 </div>
@@ -327,11 +377,15 @@ export function DonateSection() {
                     className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-6 py-3 text-sm sm:text-base font-semibold text-white bg-[#166534] hover:bg-[#14532D] rounded-md shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2342]"
                   >
                     <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
-                    <span>Confirm on WhatsApp</span>
+                    <span>{t.donate.confirmWhatsApp}</span>
                   </a>
                   <p className="text-xs text-[#4B5563] mt-2.5">
-                    Opens WhatsApp ({DONATION_DATA.whatsappNumberDisplay}) with your details
-                    pre-filled so you can attach your screenshot directly.
+                    {t.donate.whatsAppHintPrefix}
+                    {DONATION_DATA.whatsappNumberDisplay}
+                    {t.donate.whatsAppHintSuffix}
+                  </p>
+                  <p className="text-xs text-[#4B5563] leading-relaxed mt-3 pt-3 border-t border-[#E6E0D3]/80">
+                    {t.donate.refundNote}
                   </p>
                 </div>
               </div>
@@ -342,11 +396,12 @@ export function DonateSection() {
               <div className="space-y-1.5">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#D8B142]">
                   <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Official Receipts &amp; Inquiries</span>
+                  <span>{t.donate.receiptsHeading}</span>
                 </div>
                 <p className="text-sm text-[#E6E0D3]/90 leading-relaxed max-w-md">
-                  For official donation receipts and stewardship inquiries regarding{' '}
-                  {TRUST_REGISTRY.registeredShortTitle}, please email us at:
+                  {t.donate.receiptsTextPrefix}
+                  {TRUST_REGISTRY.registeredShortTitle}
+                  {t.donate.receiptsTextSuffix}
                 </p>
               </div>
               <a

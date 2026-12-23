@@ -44,6 +44,9 @@ import {
   resolveAssetPath,
   buildDonationWhatsAppUrl,
   buildContactWhatsAppUrl,
+  EVENT_PASS_DONATE_HREF,
+  EVENT_PASS_PURPOSE_VALUE,
+  resolveDonationPurposeParam,
   type InquiryFormValues,
 } from './trustLogic';
 
@@ -821,6 +824,46 @@ test('DONATION_DATA, #donate routing, Canara Bank QR asset, and buildDonationWha
   assert.match(decoded, /Amount: ₹1500/);
   assert.match(decoded, /Purpose: Event Pass – 'Jayashaligalu'/);
   assert.match(decoded, /UPI Transaction ID \/ UTR: 435678901234/);
+});
+
+test('Jayashaligalu event-pass CTA routing, purpose param parsing, and context banner copy work accurately', () => {
+  assert.equal(EVENT_PASS_PURPOSE_VALUE, "Event Pass – 'Jayashaligalu'");
+  assert.equal(EVENT_PASS_DONATE_HREF, '#donate?purpose=event-pass#payment-confirmation');
+  assert.equal(DONATION_DATA.eventPassPurposeValue, "Event Pass – 'Jayashaligalu'");
+  assert.equal(
+    DONATION_DATA.eventPassContextDetails,
+    'Jayashaligalu — 09/01/2027, Karnataka Kala Mandira, Mysuru'
+  );
+
+  assert.equal(resolveDonationPurposeParam('event-pass'), "Event Pass – 'Jayashaligalu'");
+  assert.equal(resolveDonationPurposeParam('jayashaligalu'), "Event Pass – 'Jayashaligalu'");
+  assert.equal(resolveDonationPurposeParam('general'), 'General Donation');
+  assert.equal(resolveDonationPurposeParam('sponsor'), 'Sponsor a Program');
+  assert.equal(resolveDonationPurposeParam('unknown'), undefined);
+
+  assert.deepEqual(resolveRouteFromHash(EVENT_PASS_DONATE_HREF), {
+    page: 'donate',
+    anchorId: 'payment-confirmation',
+    donationPurpose: "Event Pass – 'Jayashaligalu'",
+  });
+  assert.deepEqual(resolveRouteFromHash('#payment-confirmation'), {
+    page: 'donate',
+    anchorId: 'payment-confirmation',
+  });
+  assert.deepEqual(resolveRouteFromHash('#payment-confirmation?purpose=event-pass'), {
+    page: 'donate',
+    anchorId: 'payment-confirmation',
+    donationPurpose: "Event Pass – 'Jayashaligalu'",
+  });
+  assert.deepEqual(resolveRouteFromHash('#payment-confirmation', '?purpose=event-pass'), {
+    page: 'donate',
+    anchorId: 'payment-confirmation',
+    donationPurpose: "Event Pass – 'Jayashaligalu'",
+  });
+  assert.deepEqual(resolveRouteFromHash('#donate?purpose=event-pass'), {
+    page: 'donate',
+    donationPurpose: "Event Pass – 'Jayashaligalu'",
+  });
 });
 
 test('buildContactWhatsAppUrl formats pre-filled WhatsApp inquiry message to +919180149293', () => {

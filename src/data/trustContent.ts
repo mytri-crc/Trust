@@ -733,6 +733,9 @@ export const DONATION_DATA = {
     { value: "Event Pass – 'Jayashaligalu'", label: "Event Pass – 'Jayashaligalu'" },
     { value: 'Sponsor a Program', label: 'Sponsor a Program' },
   ] satisfies DonationPurposeOption[],
+  eventPassPurposeValue: "Event Pass – 'Jayashaligalu'",
+  eventPassContextLabel: 'Selected Event',
+  eventPassContextDetails: 'Jayashaligalu — 09/01/2027, Karnataka Kala Mandira, Mysuru',
 };
 
 export const SIGNATURE_MEGA_EVENT = {

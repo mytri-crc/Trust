@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -19,6 +19,12 @@ import {
   type MediaCentreCategoryItem,
 } from '../data/trustContent';
 import { OFFICIAL_YOUTUBE_CHANNEL } from '../data/youtubeCatalog';
+import { useLanguage } from '../context/LanguageContext';
+import {
+  KN_MEDIA_ARCHIVE_PILLARS,
+  KN_MEDIA_ARCHIVE_UI,
+  KN_MEDIA_CENTRE_SECTIONS,
+} from '../i18n/kannadaContent';
 import type { InquiryMode } from '../utils/trustLogic';
 import { Reveal } from './Reveal';
 
@@ -57,11 +63,33 @@ export function MediaArchiveStrip({
   onInquireArchive,
   onNavigateHref,
 }: MediaArchiveStripProps) {
+  const { language } = useLanguage();
+  const isKn = language === 'kn';
   const [activeCentreId, setActiveCentreId] = useState<MediaCentreCategoryItem['id']>(
     MEDIA_CENTRE_SECTIONS[0].id
   );
+  const archivePillars = useMemo(
+    () =>
+      isKn
+        ? MEDIA_ARCHIVE_PILLARS.map((item) => ({
+            ...item,
+            ...(KN_MEDIA_ARCHIVE_PILLARS[item.id] ?? {}),
+          }))
+        : MEDIA_ARCHIVE_PILLARS,
+    [isKn]
+  );
+  const centreSections = useMemo(
+    () =>
+      isKn
+        ? MEDIA_CENTRE_SECTIONS.map((item) => ({
+            ...item,
+            ...(KN_MEDIA_CENTRE_SECTIONS[item.id] ?? {}),
+          }))
+        : MEDIA_CENTRE_SECTIONS,
+    [isKn]
+  );
   const activeCentreItem =
-    MEDIA_CENTRE_SECTIONS.find((item) => item.id === activeCentreId) ?? MEDIA_CENTRE_SECTIONS[0];
+    centreSections.find((item) => item.id === activeCentreId) ?? centreSections[0];
   const officialChannelUrl = OFFICIAL_YOUTUBE_CHANNEL.channelUrl.trim();
 
   const handleCentreAction = (item: MediaCentreCategoryItem) => {
@@ -92,16 +120,22 @@ export function MediaArchiveStrip({
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pb-6 border-b border-[#FAF9F6]/15">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-widest uppercase text-[#D8B142] mb-2">
-                Media Centre &amp; Productions Archive
+                {isKn ? KN_MEDIA_ARCHIVE_UI.eyebrow : 'Media Centre & Productions Archive'}
               </p>
               <h2
                 id="media-archive-heading"
                 className="font-serif text-2xl sm:text-3xl font-semibold text-[#FAF9F6]"
               >
-                Three Pillars of Stage, Broadcast &amp; Tele-Film Ministry
+                {isKn
+                  ? KN_MEDIA_ARCHIVE_UI.heading
+                  : 'Three Pillars of Stage, Broadcast & Tele-Film Ministry'}
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-[#E6E0D3]/90 flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span>Media &amp; Broadcast Inquiries:</span>
+                <span>
+                  {isKn
+                    ? KN_MEDIA_ARCHIVE_UI.mediaInquiriesLabel
+                    : 'Media & Broadcast Inquiries:'}
+                </span>
                 <a
                   href={`mailto:${OFFICIAL_DOMAIN_EMAILS.media.email}`}
                   className="inline-flex items-center gap-1.5 font-semibold text-[#D8B142] hover:text-[#FAF9F6] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
@@ -121,7 +155,7 @@ export function MediaArchiveStrip({
                   className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-[#FAF9F6] border border-[#C59B27]/70 hover:bg-[#17325C] rounded transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B27]"
                 >
                   <Youtube className="w-4 h-4 text-[#D8B142]" aria-hidden="true" />
-                  <span>Visit Our YouTube Channel</span>
+                  <span>{isKn ? KN_MEDIA_ARCHIVE_UI.visitYouTube : 'Visit Our YouTube Channel'}</span>
                 </a>
               )}
 
@@ -132,7 +166,7 @@ export function MediaArchiveStrip({
                 }
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-[#0F2342] bg-[#C59B27] hover:bg-[#D8B142] rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F6]"
               >
-                <span>Inquire About Archive</span>
+                <span>{isKn ? KN_MEDIA_ARCHIVE_UI.inquireArchive : 'Inquire About Archive'}</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
@@ -140,7 +174,7 @@ export function MediaArchiveStrip({
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          {MEDIA_ARCHIVE_PILLARS.map((item, idx) => (
+          {archivePillars.map((item, idx) => (
             <Reveal key={item.id} delay={idx * 0.08} className="h-full">
               <article className="h-full bg-[#17325C]/45 border border-[#FAF9F6]/15 rounded-md p-6 sm:p-7 flex flex-col justify-between gap-5">
                 <div className="space-y-4">
@@ -180,14 +214,16 @@ export function MediaArchiveStrip({
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
                 <p className="text-xs font-semibold tracking-widest uppercase text-[#D8B142] mb-1.5">
-                  Official Media Centre
+                  {isKn ? KN_MEDIA_ARCHIVE_UI.officialMediaCentre : 'Official Media Centre'}
                 </p>
                 <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#FAF9F6]">
-                  Explore Official Videos, Audio, Stage &amp; Television Programmes
+                  {isKn
+                    ? KN_MEDIA_ARCHIVE_UI.exploreHeading
+                    : 'Explore Official Videos, Audio, Stage & Television Programmes'}
                 </h3>
               </div>
               <p className="text-xs sm:text-sm text-[#E6E0D3]/80">
-                5 Verified Media Divisions
+                {isKn ? KN_MEDIA_ARCHIVE_UI.divisionsCount : '5 Verified Media Divisions'}
               </p>
             </div>
 
@@ -195,9 +231,9 @@ export function MediaArchiveStrip({
               <div
                 className="lg:col-span-5 flex flex-col gap-2.5"
                 role="tablist"
-                aria-label="Media Centre categories"
+                aria-label={isKn ? KN_MEDIA_ARCHIVE_UI.tablistAria : 'Media Centre categories'}
               >
-                {MEDIA_CENTRE_SECTIONS.map((item) => {
+                {centreSections.map((item) => {
                   const isActive = item.id === activeCentreItem.id;
                   return (
                     <button
@@ -271,7 +307,11 @@ export function MediaArchiveStrip({
 
                 <div className="pt-5 border-t border-[#FAF9F6]/15 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span className="text-[#E6E0D3]/85">Direct Email for {activeCentreItem.title}:</span>
+                    <span className="text-[#E6E0D3]/85">
+                      {isKn
+                        ? `${KN_MEDIA_ARCHIVE_UI.directEmailPrefix} (${activeCentreItem.title}):`
+                        : `Direct Email for ${activeCentreItem.title}:`}
+                    </span>
                     <a
                       href={`mailto:${activeCentreItem.contactEmail}`}
                       className="inline-flex items-center gap-1.5 font-semibold text-[#D8B142] hover:text-[#FAF9F6] underline decoration-[#C59B27]/60 underline-offset-4 transition-colors break-all"
@@ -299,7 +339,7 @@ export function MediaArchiveStrip({
                         className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#FAF9F6] border border-[#FAF9F6]/40 hover:border-[#C59B27] rounded transition-colors whitespace-nowrap shrink-0"
                       >
                         <Youtube className="w-4 h-4 text-[#D8B142]" aria-hidden="true" />
-                        <span>Visit Our YouTube Channel</span>
+                        <span>{isKn ? KN_MEDIA_ARCHIVE_UI.visitYouTube : 'Visit Our YouTube Channel'}</span>
                       </a>
                     )}
                   </div>
